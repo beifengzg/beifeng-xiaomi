@@ -10,6 +10,24 @@
 export const CYCLE = 7
 export const REVIEW_IN_CYCLE = 6   // 每周期第 7 天（下标 6）是复习日
 
+// ---- List 模型（新）----
+// 词表自带 80 个 List（源表 day 列）。改成「按 List 顺序学」：每学完 6 个 List，
+// 第 7 个日历日自动是复习日（不学新 List，只还前 6 个 List 到期的词）。
+// 于是 List k 落在日历第 d 天，d = k + ⌊(k-1)/6⌋。反过来，日历第 d 天该学到第几个
+// List = learnOrdinal(d)（就是「到 d 为止过了几个学习日」）。总长约 93 个日历日。
+export const LIST_COUNT = 80
+
+export function dayOfList(k) {
+  return k + Math.floor((k - 1) / (CYCLE - 1))
+}
+
+export function currentList(planDay) {
+  return learnOrdinal(planDay)
+}
+
+// 最后一个 List 落在第几天 = 整个计划的日历长度
+export const PLAN_DAYS = dayOfList(LIST_COUNT)
+
 // 可选的总天数。28 天 = 每天 100 个新词，84 天 = 每天 34 个
 export const PICKS = [28, 35, 42, 49, 56, 63, 70, 77, 84]
 export const DEFAULT_TOTAL = 84

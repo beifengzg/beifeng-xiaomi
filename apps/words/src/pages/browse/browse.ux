@@ -237,9 +237,9 @@
 import router from '@system.router'
 import vibrator from '@system.vibrator'
 import * as store from '../../common/store.js'
-import { F, WORDS, wordByNo } from '../../common/words.js'
+import { F, WORDS, wordByNo, dayWords } from '../../common/words.js'
 import { planDay, markedCount } from '../../common/queue.js'
-import { dayNos } from '../../common/plan.js'
+import { currentList } from '../../common/plan.js'
 
 const RING = '#4a5568'
 
@@ -309,12 +309,10 @@ export default {
   buildList() {
     const st = this.st
     if (this.scope === SCOPE_TODAY) {
-      // 「今天」按当前总天数现算，不再用生成时烘死的 80 天平铺。
-      // 复习日没有新词，就回到上一批
-      const pd = planDay(this.td)
-      let list = dayNos(pd, st.td)
-      if (!list.length) list = dayNos(pd - 1, st.td)
-      return list
+      // 「今天」= 当前正在学的那个 List 的词。复习日 currentList 仍指回
+      // 上一个学完的 List，所以那天翻的就是这批
+      const cur = currentList(planDay(this.td))
+      return dayWords(cur).map((x) => x.no)
     }
     if (this.scope === SCOPE_MARKS) {
       const out = []

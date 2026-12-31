@@ -8,10 +8,11 @@
 // 欠账的新词（那天没背完）会一直留在队列里，不会因为日期滑走就消失。
 
 import STARS from '../data/stars.js'
+import NO2DAY from '../data/no2day.js'
 // 同上：只要词数，不要词库
 import { TOTAL as WORDS } from '../data/meta.js'
 import { GAP, isDue, STAGE_MAX, STAGE_STAR } from './srs.js'
-import { planOf, dayOfNo, isReviewDay, DEFAULT_TOTAL } from './plan.js'
+import { isReviewDay, currentList } from './plan.js'
 
 // 平时一天最多复习这么多。到期数超过它时按逾期天数排前，剩下的顺延到之后几天，
 // 免得某天抬腕看见「还剩 300 个」直接放弃。只一人用，这个数不合适就改这里。
@@ -33,12 +34,12 @@ export function build(st, td, total) {
   const learn = []
   const review = []
   const pd = planDay(td)
-  const perDay = planOf(total || DEFAULT_TOTAL).perDay
+  const cur = currentList(pd)
   for (let i = 0; i < WORDS; i += 1) {
     const no = i + 1
     const stage = st.stages[i]
     if (stage === 0) {
-      if (dayOfNo(no, total || DEFAULT_TOTAL) <= pd) learn.push(no)
+      if (NO2DAY[no] <= cur) learn.push(no)
     } else if (isDue(stage, st.lasts[i], td, STARS[i] === '1')) {
       review.push(no)
     }
@@ -51,7 +52,7 @@ export function build(st, td, total) {
   if (capped) review.length = cap
   // 复习日：新词一律压到下一个周期，队列只剩欠账
   const rev = isReviewDay(pd)
-  return { learn: rev ? [] : learn, review, dueAll, capped, pd, reviewDay: rev, perDay }
+  return { learn: rev ? [] : learn, review, dueAll, capped, pd, cur, reviewDay: rev }
 }
 
 function overdue(st, no, td) {

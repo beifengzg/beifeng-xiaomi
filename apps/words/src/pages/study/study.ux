@@ -18,9 +18,9 @@
     <div if="{{mode==='learn' || mode==='answer'}}" class="slot s-rec">
       <text class="rec" style="{{sRec}}">{{rec}}</text>
     </div>
-    <div if="{{mode==='ask'}}" class="slot s-rec">
-      <text class="hint2">心里先想一下意思</text>
-    </div>
+
+    <!-- 复习题面（ask）不再显示任何提示句：还没背，"心里想意思"没意义。
+         只显示单词 + 词性，左滑看答案 -->
 
     <!-- 弧钮删了。翻页改成左右滑动，底部只留一行手势提示。
          左滑 = 前进 / 肯定，右滑 = 后退 / 否定，和翻阅页一致 -->
@@ -85,45 +85,47 @@
 .kicker {
   position: absolute;
   left: 125px;
-  top: 48px;
+  top: 92px;
   width: 216px;
   height: 24px;
   font-size: 18px;
   color: #8e8e93;
   text-align: center;
   lines: 1;
+  animation: cardIn 0.32s ease-out both;
 }
 
 .slot {
   position: absolute;
   justify-content: center;
   align-items: center;
+  animation: cardIn 0.32s ease-out both;
 }
 
 .s-sub {
   left: 113px;
-  top: 74px;
+  top: 118px;
   width: 240px;
   height: 22px;
 }
 
 .s-word {
   left: 89px;
-  top: 100px;
+  top: 150px;
   width: 288px;
   height: 84px;
 }
 
 .s-pos {
   left: 153px;
-  top: 186px;
+  top: 236px;
   width: 160px;
   height: 24px;
 }
 
 .s-rec {
   left: 89px;
-  top: 210px;
+  top: 262px;
   width: 288px;
   height: 82px;
 }
@@ -185,12 +187,25 @@
 .swipehint {
   position: absolute;
   left: 113px;
-  top: 330px;
+  top: 352px;
   width: 240px;
   font-size: 17px;
   color: #636366;
   text-align: center;
   lines: 1;
+  animation: cardIn 0.32s ease-out both;
+}
+
+/* 开场动画：卡片内容淡入 + 轻微上浮。只在 class 里做（行内 transform 会触发 S3 重启，见 docs） */
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* 开场 / 完成这两屏没有弧钮，能用到 y=390，居中流式排。

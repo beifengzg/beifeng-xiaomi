@@ -6,7 +6,7 @@
 import { F, WORDS, DAY_COUNT, dayWords, wordByNo, dayOf } from '../src/common/words.js'
 import { GAP, STAGE_MAX, STAGE_STAR, encodeProgress, decodeProgress, isDue, nextStage } from '../src/common/srs.js'
 import { build, planDay, learnedCount, isStar, nextGap, MAX_REVIEW, MAX_REVIEW_DAY } from '../src/common/queue.js'
-import { PICKS, CYCLE, DEFAULT_TOTAL, planOf, isReviewDay, dayNos, dayOfNo, WORDS_TOTAL } from '../src/common/plan.js'
+import { DEFAULT_TOTAL, isReviewDay, learnOrdinal, LIST_COUNT, PLAN_DAYS, dayOfList, currentList, WORDS_TOTAL } from '../src/common/plan.js'
 
 let fail = 0
 const eq = (a, b, msg) => {
@@ -75,46 +75,41 @@ eq(nextStage(6, true), 7, '★ 词可到 7')
 eq(nextStage(7, true), 7, '★ 词封顶 7')
 eq(GAP[nextStage(6, true)], 60, '★ 最后一档 60 天')
 
-// ---- 4. 排期不变量：每个可选天数都要成立 ----
-// 词不重不漏、复习日不排新词、dayOfNo 与 dayNos 互为逆、编号单调
-for (const total of PICKS) {
-  const p = planOf(total)
-  eq(p.total, total, total + ' 天：planOf 回读')
-  eq(p.cycles, Math.floor(total / CYCLE), total + ' 天：周期数')
-  eq(p.learnDays, total - p.cycles, total + ' 天：学习日数')
-  const seen = new Set()
-  let dup = 0
-  let last = 0
-  let monotone = true
-  for (let d = 1; d <= total; d += 1) {
-    const list = dayNos(d, total)
-    if (isReviewDay(d)) { if (list.length) { console.error('FAIL', total, '天第', d, '天是复习日却有新词'); fail += 1 } continue }
-    if (list.length !== p.perDay && list.length !== Math.ceil(WORDS_TOTAL / p.learnDays)) {
-      // 最后一天可能不满
-      if (list.length > p.perDay) { console.error('FAIL', total, '天第', d, '天超出 perDay'); fail += 1 }
-    }
-    for (const no of list) {
-      if (seen.has(no)) dup += 1
-      seen.add(no)
-      if (no <= last) monotone = false
-      last = no
-      if (dayOfNo(no, total) !== d) { console.error('FAIL 逆运算不符', total, no, d, dayOfNo(no, total)); fail += 1 }
-    }
+// ---- 4. List 排期不变量：dayOfList / currentList 互逆、复习日不占 List ----
+eq(LIST_COUNT, 80, 'List 数')
+eq(PLAN_DAYS, dayOfList(LIST_COUNT), '总日历长度 = 最后一个 List 落在第几天')
+let prevDay = 0
+let revHit = 0
+let mono = true
+for (let k = 1; k <= LIST_COUNT; k += 1) {
+  const d = dayOfList(k)
+  if (d <= prevDay) mono = false
+  prevDay = d
+  if (isReviewDay(d)) { console.error('FAIL List ' + k + ' 落在复习日 ' + d); fail += 1 }
+  eq(currentList(d), k, 'List ' + k + ' 的日历日回读')
+  if (isReviewDay(d + 1)) {
+    revHit += 1
+    eq(currentList(d + 1), k, '复习日 ' + (d + 1) + ' 不推进 List')
+    eq(learnOrdinal(d + 1), k, '复习日学习日序号仍为 ' + k)
   }
-  eq(dup, 0, total + ' 天：没有词被排两次')
-  eq(seen.size, WORDS_TOTAL, total + ' 天：2380 词全覆盖')
-  eq(monotone, true, total + ' 天：编号按天递增')
-  console.log('  ', total, '天 =', p.cycles, '周期 ·', p.learnDays, '个学习日 · 每天', p.perDay, '个新词')
 }
-eq(planOf(80).total, DEFAULT_TOTAL, '非 7 倍数的天数退回默认值')
-eq(planOf(30).total, DEFAULT_TOTAL, '不在档位里的天数同样退回默认值')
-eq(planOf(undefined).total, DEFAULT_TOTAL, '没设过天数时用默认值')
+eq(mono, true, 'List 落在的日历日严格递增')
 eq(isReviewDay(0), false, '第 0 天不是复习日')
 eq(isReviewDay(7), true, '第 7 天是复习日')
-eq(dayNos(0, 84).length, 0, '第 0 天没有新词')
+eq(revHit, 13, '80 个 List 之间插入 13 个复习日')
+eq(PLAN_DAYS - LIST_COUNT, 13, '日历长度减去 List 数 = 复习日数')
+let cov = 0
+let maxListSize = 0
+for (let k = 1; k <= LIST_COUNT; k += 1) {
+  const c = dayWords(k).length
+  cov += c
+  if (c > maxListSize) maxListSize = c
+}
+eq(cov, WORDS_TOTAL, '80 个 List 覆盖全部 2380 词')
+console.log('  ', LIST_COUNT, 'List 排在', PLAN_DAYS, '个日历日（含', PLAN_DAYS - LIST_COUNT, '个复习日），单个 List 最多', maxListSize, '词')
 
 // ---- 5. 全周期模拟：按天清空队列，看到期会不会失控 ----
-function simulate(total) {
+function simulate(horizon) {
   const stages = new Array(WORDS).fill(0)
   const lasts = new Array(WORDS).fill(0)
   const fake = { stages, lasts, marks: new Array(WORDS).fill(0) }
@@ -122,9 +117,9 @@ function simulate(total) {
   let totalActions = 0
   let maxReviewDay = 0
   const seen = new Set()
-  for (let td = 0; td < total; td += 1) {
+  for (let td = 0; td < horizon; td += 1) {
     // 和页面一致：一天只 build 一次，按快照走完，没做完的顺延到明天
-    const q = build(fake, td, total)
+    const q = build(fake, td, DEFAULT_TOTAL)
     const all = q.review.concat(q.learn)
     for (const no of all) {
       seen.add(no)
@@ -133,28 +128,28 @@ function simulate(total) {
       lasts[no - 1] = td
       totalActions += 1
     }
-    perDay.push([q.pd, q.learn.length, q.review.length, q.learn.length + q.review.length, q.reviewDay])
+    perDay.push([q.pd, q.learn.length, q.review.length, q.learn.length + q.review.length, q.reviewDay, q.cur])
     if (q.reviewDay) maxReviewDay = Math.max(maxReviewDay, q.review.length)
   }
-  const left = build(fake, total, total)
+  const left = build(fake, horizon, DEFAULT_TOTAL)
   return { perDay, totalActions, seen, learned: learnedCount(fake), maxReviewDay, left }
 }
 
-const sim = simulate(DEFAULT_TOTAL)
-eq(sim.learned, WORDS, DEFAULT_TOTAL + ' 天后全部词都学过')
-eq(sim.seen.size, WORDS, DEFAULT_TOTAL + ' 天内每个词都进过队列')
+const sim = simulate(PLAN_DAYS)
+eq(sim.learned, WORDS, PLAN_DAYS + ' 天后全部词都学过')
+eq(sim.seen.size, WORDS, PLAN_DAYS + ' 天内每个词都进过队列')
 eq(sim.left.learn.length, 0, '计划走完不再欠新词')
 const tot = sim.perDay.map((x) => x[3])
 const sorted = tot.slice().sort((a, b) => a - b)
-console.log('\n' + DEFAULT_TOTAL + ' 天计划（每天 新词 / 复习 / 合计）：')
+console.log('\n' + PLAN_DAYS + ' 天计划（每天 新词 / 复习 / 合计）：')
 for (const row of sim.perDay.slice(0, 8)) {
-  console.log('  第', row[0], '天' + (row[4] ? ' [复习日]' : ''), row[1], '/', row[2], '/', row[3])
+  console.log('  第', row[0], '天' + (row[4] ? ' [复习日]' : ''), row[1], '/', row[2], '/', row[3], 'List', row[5])
 }
 console.log('  复习日峰值：', sim.maxReviewDay)
 console.log('  单日最少 / 中位 / 最多：', sorted[0], sorted[Math.floor(sorted.length / 2)], sorted[sorted.length - 1])
-console.log('  总点击：', sim.totalActions, '（平均每天', Math.round(sim.totalActions / DEFAULT_TOTAL), '下）')
-if (sorted[sorted.length - 1] > MAX_REVIEW_DAY + planOf(DEFAULT_TOTAL).perDay) {
-  console.error('FAIL 单日点击超出封顶 + 新词')
+console.log('  总点击：', sim.totalActions, '（平均每天', Math.round(sim.totalActions / PLAN_DAYS), '下）')
+if (sorted[sorted.length - 1] > MAX_REVIEW_DAY + maxListSize) {
+  console.error('FAIL 单日点击超出封顶 + 单个 List')
   fail += 1
 }
 

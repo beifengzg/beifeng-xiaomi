@@ -62,38 +62,40 @@
 .kicker {
   position: absolute;
   left: 125px;
-  top: 48px;
+  top: 92px;
   width: 216px;
   height: 24px;
   font-size: 18px;
   color: #8e8e93;
   text-align: center;
   lines: 1;
+  animation: cardIn 0.32s ease-out both;
 }
 
 .slot {
   position: absolute;
   justify-content: center;
   align-items: center;
+  animation: cardIn 0.32s ease-out both;
 }
 
 .s-sub {
   left: 113px;
-  top: 74px;
+  top: 118px;
   width: 240px;
   height: 22px;
 }
 
 .s-word {
   left: 89px;
-  top: 100px;
+  top: 150px;
   width: 288px;
   height: 84px;
 }
 
 .s-rec {
   left: 89px;
-  top: 210px;
+  top: 262px;
   width: 288px;
   height: 82px;
 }
@@ -153,12 +155,24 @@
 .swipehint {
   position: absolute;
   left: 113px;
-  top: 330px;
+  top: 352px;
   width: 240px;
   font-size: 17px;
   color: #636366;
   text-align: center;
   lines: 1;
+  animation: cardIn 0.32s ease-out both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .stack {
@@ -239,9 +253,8 @@ import router from '@system.router'
 import vibrator from '@system.vibrator'
 import * as store from '../../common/store.js'
 import * as queue from '../../common/queue.js'
-import { F, wordByNo } from '../../common/words.js'
+import { F, wordByNo, dayWords } from '../../common/words.js'
 import { nextStage } from '../../common/srs.js'
-import { dayNos } from '../../common/plan.js'
 import { wordPx, recPx } from '../../common/layout.js'
 
 const ACCENT = '#0a84ff'
@@ -283,9 +296,10 @@ export default {
       this.ready = true
       this.st = st
       this.td = td
-      // 测的就是「今天该背那批词」。复习日没有新词，就测上一批
-      let list = q.learn.length ? q.learn : dayNos(q.pd - 1, st.td)
-      if (!list.length) list = dayNos(q.pd, st.td)
+      // 测的就是「今天该背这批词」。欠账的新词优先；复习日没有新词，
+      // 就测当前这个 List
+      const cur = dayWords(q.cur).map((x) => x.no)
+      const list = q.learn.length ? q.learn : cur
       this.list = list
       this.total = list.length
       this.at = 0

@@ -14,6 +14,8 @@ import { execSync } from 'node:child_process'
 import { F, WORDS, wordByNo } from '../src/common/words.js'
 import { build, learnedCount, markedCount, streakNow, nextGap } from '../src/common/queue.js'
 import { wordPx, recPx } from '../src/common/layout.js'
+import { DAYS } from '../src/data/meta.js'
+import { LIST_COUNT } from '../src/common/plan.js'
 
 const OUT = '/data/mock/words4'
 const ARC = 'file:///data/vela-words/src/common'
@@ -52,7 +54,13 @@ const STREAK = streakNow(ST, TODAY)
 const Q = build(ST, TODAY, ST.td)
 const ITEMS = Q.review.concat(Q.learn)
 const PD = Q.pd
+const CUR = Q.cur
 const CYC = '第 ' + Math.ceil(PD / 7) + ' 周期 · 第 ' + ((PD - 1) % 7 + 1) + ' 天'
+// List k 覆盖的词号范围（DAYS[k-1] = [k, 起始词号, 词数]）
+const rangeText = (k) => {
+  const d = DAYS[k - 1]
+  return d ? '第 ' + d[1] + '–' + (d[1] + d[2] - 1) + ' 词' : ''
+}
 
 function longest(field) {
   let best = [0, 1]
@@ -75,12 +83,12 @@ html,body{margin:0;padding:0;background:transparent}
 body{font-family:'Noto Sans CJK SC','Noto Sans',sans-serif}
 .wrap{position:relative;width:466px;height:466px;background:#000;color:#fff;overflow:hidden;border-radius:50%}
 /* 钉死的槽位 */
-.kicker{position:absolute;left:125px;top:48px;width:216px;height:24px;font-size:18px;color:#8e8e93;text-align:center;white-space:nowrap}
+.kicker{position:absolute;left:125px;top:92px;width:216px;height:24px;font-size:18px;color:#8e8e93;text-align:center;white-space:nowrap}
 .slot{position:absolute;display:flex;align-items:center;justify-content:center}
-.s-sub{left:113px;top:74px;width:240px;height:22px}
-.s-word{left:89px;top:100px;width:288px;height:84px}
-.s-pos{left:153px;top:186px;width:160px;height:24px}
-.s-rec{left:89px;top:210px;width:288px;height:82px}
+.s-sub{left:113px;top:118px;width:240px;height:22px}
+.s-word{left:89px;top:150px;width:288px;height:84px}
+.s-pos{left:153px;top:236px;width:160px;height:24px}
+.s-rec{left:89px;top:262px;width:288px;height:82px}
 .sub{width:240px;font-size:17px;line-height:22px;color:#636366;text-align:center;white-space:nowrap}
 .word{width:288px;font-weight:bold;line-height:84px;color:#fff;text-align:center;white-space:nowrap}
 .rec{width:288px;font-weight:bold;line-height:82px;color:#fff;text-align:center;white-space:nowrap}
@@ -89,7 +97,7 @@ body{font-family:'Noto Sans CJK SC','Noto Sans',sans-serif}
 .flash{width:160px;font-size:18px;line-height:24px;color:#34c759;text-align:center;white-space:nowrap}
 .hint2{width:288px;font-size:21px;line-height:82px;color:#636366;text-align:center;white-space:nowrap}
 /* 滑动提示（弧钮已删） */
-.swipehint{position:absolute;left:113px;top:330px;width:240px;font-size:17px;color:#636366;text-align:center;white-space:nowrap}
+.swipehint{position:absolute;left:113px;top:352px;width:240px;font-size:17px;color:#636366;text-align:center;white-space:nowrap}
 /* 居中流 */
 .stack{position:absolute;left:101px;top:76px;width:264px;height:314px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .stack3{position:absolute;left:101px;top:80px;width:264px;height:306px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -174,52 +182,35 @@ frames.push(['01-menu', flow(ring(LEARNED / WORDS, '#4a5568'),
   D('menu',
     D('mrow', T('mrow-t', '背诵') + T('mrow-s', `今天 ${ITEMS.length} 个`)) +
     D('mrow', T('mrow-t', '测试') + T('mrow-s', '按天自测')) +
-    D('mrow', T('mrow-t', '设置') + T('mrow-s', '84 天'))) +
-  T('foot', '第 2 周期 · 每天 34 个新词')
+    D('mrow', T('mrow-t', '设置') + T('mrow-s', '背到第 ' + CUR + ' List'))) +
+  T('foot', '第 ' + Math.ceil(PD / 7) + ' 周期 · 共 ' + LIST_COUNT + ' 个 List')
 )])
 
-// 02 设置列表（5 行）
+// 02 设置列表（4 行）
 frames.push(['02-settings', flow(ring(0, '#4a5568'),
   T('top', '设置') +
   D('menu',
-    D('srow', T('srow-t', '背诵天数') + T('srow-v', '84 天')) +
-    D('srow', T('srow-t', '今天是第几天') + T('srow-v', '第 ' + PD + ' 天')) +
+    D('srow', T('srow-t', '今天背第几个 List') + T('srow-v', '第 ' + CUR + ' List')) +
     D('srow', T('srow-t', '周期') + T('srow-v', '7 天 · 末天复习')) +
     D('srow', T('srow-t', '平时背') + T('srow-v', '生词本 ' + MARKS + ' 词')) +
     D('srow', T('srow-t', '清空重来') + T('srow-v', '确认一下'))) +
   T('foot', '点一下改 · 下滑返回')
 )])
 
-// 03 选天数滚轮
-function dayWheel(center) {
-  const PICKS = [28, 35, 42, 49, 56, 63, 70, 77, 84]
-  const at = PICKS.indexOf(center)
+// 03 选「今天背第几个 List」滚轮（中间 = CUR）
+function listWheel(center) {
   let o = ''
   for (let i = -2; i <= 2; i += 1) {
-    const k = at + i
-    if (k < 0 || k >= PICKS.length) { o += D('drow'); continue }
-    const d = PICKS[k]
-    const per = Math.ceil(WORDS / (d - d / 7))
+    const k = center + i
+    if (k < 1 || k > LIST_COUNT) { o += D('drow'); continue }
     o += D('drow' + (i === 0 ? ' drow-on' : ''),
-      T('dno', d + ' 天') + T('dmeta', `每天 ${per} 个 · 复习 ${d / 7} 天`))
+      T('dno', 'List ' + k) + T('dmeta', rangeText(k)))
   }
   return o
 }
-frames.push(['03-pick-days', flow(ring(0.62, '#0a84ff'),
-  T('top', '选背诵天数') + D('dlist', dayWheel(56)) +
-  T('foot', '只能 7 的倍数 · 上下滑选')
-)])
-
-// 04 挪「今天是第几天」
-frames.push(['04-pick-day', flow(ring(0, '#0a84ff'),
-  T('top', '今天是第几天') +
-  D('dlist',
-    D('drow', T('dno', '往前 10 天')) +
-    D('drow', T('dno', '往前 1 天')) +
-    D('drow drow-on', T('dno', '第 10 天') + T('dmeta', '起始 12-20')) +
-    D('drow', T('dno', '往后 1 天')) +
-    D('drow', T('dno', '往后 10 天'))) +
-  T('foot', '第 2 周期 · 第 3 天 · 背过的词不动')
+frames.push(['03-pick-list', flow(ring(CUR / LIST_COUNT, '#0a84ff'),
+  T('top', '今天背第几个 List') + D('dlist', listWheel(CUR)) +
+  T('foot', '共 ' + LIST_COUNT + ' 个 List · 上下滑选')
 )])
 
 // 05 背诵·首学
@@ -240,10 +231,10 @@ pushArc('07-learn-longest', page(card(CYC,
   W(rw), T('pos', rw[F.POS]), R(rw[F.REC]),
   '左滑下一个 · 右滑上一个')))
 
-// 08 背诵·复习题面
+// 08 背诵·复习题面（删了「心里先想一下意思」，只显示单词+词性，左滑看答案）
 pushArc('08-review-ask', page(card(CYC,
   '复习 · 第 3 天 · 还剩 ' + ITEMS.length,
-  W(r2), T('pos', r2[F.POS]), T('hint2', '心里先想一下意思'),
+  W(r2), T('pos', r2[F.POS]), '',
   '左滑看答案 · 右滑上一个')))
 
 // 09 背诵·答案

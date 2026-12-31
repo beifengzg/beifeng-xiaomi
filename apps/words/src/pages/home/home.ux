@@ -21,7 +21,7 @@
           </div>
           <div class="mrow" onclick="goSetting">
             <text class="mrow-t">设置</text>
-            <text class="mrow-s">{{totalDays}} 天</text>
+            <text class="mrow-s">背到第 {{cur}} List</text>
           </div>
         </div>
 
@@ -125,7 +125,7 @@ import router from '@system.router'
 import * as store from '../../common/store.js'
 import * as queue from '../../common/queue.js'
 import { TOTAL as WORDS } from '../../data/meta.js'
-import { planOf, isReviewDay } from '../../common/plan.js'
+import { LIST_COUNT } from '../../common/plan.js'
 
 export default {
   private: {
@@ -134,7 +134,7 @@ export default {
     learned: 0,
     streak: 0,
     totalWords: WORDS,
-    totalDays: 84,
+    cur: 1,
     todayText: '',
     cycleText: '',
     sRing: ''
@@ -152,19 +152,17 @@ export default {
   refresh() {
     store.load((st) => {
       const td = store.today()
-      const total = st.td
-      const q = queue.build(st, td, total)
-      const p = planOf(total)
+      const q = queue.build(st, td, st.td)
       this.ready = true
-      this.totalDays = p.total
       this.learned = queue.learnedCount(st)
       this.streak = queue.streakNow(st, td)
       this.percent = Math.round((this.learned / WORDS) * 100)
+      this.cur = q.cur
       this.todayText = '今天 ' + (q.review.length + q.learn.length) + ' 个'
       const cyc = Math.ceil(q.pd / 7)
-      this.cycleText = isReviewDay(q.pd)
+      this.cycleText = q.reviewDay
         ? '第 ' + cyc + ' 周期 · 今天是复习日'
-        : '第 ' + cyc + ' 周期 · 每天 ' + p.perDay + ' 个新词'
+        : '当前第 ' + this.cur + ' / ' + LIST_COUNT + ' List'
     })
   },
 
