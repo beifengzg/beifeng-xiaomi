@@ -1,0 +1,45 @@
+{
+  "package": "com.beifengzg.gaokao",
+  "name": "备考倒计时",
+  "versionName": "2.0.0",
+  "versionCode": 200,
+  "minPlatformVersion": 1200,
+  "icon": "/common/icon.png",
+  "deviceTypeList": [
+    "watch"
+  ],
+  "features": [
+    {
+      "name": "system.router"
+    },
+    {
+      "name": "system.storage"
+    },
+    {
+      "name": "system.device"
+    },
+    {
+      "name": "system.prompt"
+    },
+    {
+      "name": "system.vibrator"
+    }
+  ],
+  "config": {
+    "logLevel": "log",
+    "designWidth": 466
+  },
+  "router": {
+    "entry": "pages/index",
+    "pages": {
+      "pages/index": {
+        "component": "index",
+        "launchMode": "singleTask"
+      },
+      "pages/goal": {
+        "component": "goal",
+        "launchMode": "singleTop"
+      }
+    }
+  }
+}

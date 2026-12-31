@@ -1,0 +1,10 @@
+<script>
+export default {
+  onCreate() {
+    console.log('[tomato] app created')
+  },
+  onDestroy() {
+    console.log('[tomato] app destroyed')
+  }
+}
+</script>

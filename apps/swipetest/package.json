@@ -1,0 +1,14 @@
+{
+  "name": "vela-swipetest",
+  "version": "0.1.0",
+  "description": "swiper 过渡动画验证 - Xiaomi Watch S3 (Vela 快应用)",
+  "private": true,
+  "scripts": {
+    "build": "aiot build",
+    "release": "aiot release",
+    "server": "aiot server"
+  },
+  "devDependencies": {
+    "aiot-toolkit": "^2.0.5"
+  }
+}

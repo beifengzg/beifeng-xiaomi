@@ -1,0 +1,1453 @@
+<template>
+  <div class="page" onswipe="onSwipe">
+
+    <!-- 首页 ↔ 本月页 ↔ 设置页用原生 swiper 承载，左右滑自带切换动画。
+         庆祝层不进 swiper，始终覆盖在最上层。
+         duration：文档里默认值是"按手指速度动态计算"，慢拖就慢 —— 真机反馈"流畅但就是那个速度"，
+         精简版（节点少一大半）手感一模一样，说明不是掉帧而是动画时长本身。这里写死 200ms。 -->
+    <swiper if="{{!splash}}" class="pager" index="0" vertical="false" loop="false" indicator="false" duration="200" onchange="onPage">
+
+    <!-- ================= 视图一：今天 ================= -->
+    <div class="layer">
+
+      <!-- 状态环。整圈闭合，不表示任何进度，唯一的作用是跟着今天的状态变色：
+           白 = 还没定 / 蓝 = 已打卡 / 绿 = 休息。
+           跟第二页那圈主题色进度环是两回事，别混在一起看。
+           （第二轮我误把这条删成固定主题色了 —— 他要的就是白→打卡变色，已恢复。见 §20.24） -->
+      <progress
+        if="{{round}}"
+        class="ring"
+        type="arc"
+        percent="{{ringPercent}}"
+        style="{{sRing}}">
+      </progress>
+
+      <div class="stack">
+        <text class="kicker">{{kicker}}</text>
+
+        <!-- 大数字：Teko-600 预渲染成数字 PNG（0-9 各一张，按真实字宽拼成一行）。
+             真机实测 @font-face 不生效，数字会回落成系统字体，所以直接用图，保证每台表都是 Teko。
+             ghost 是同一排图再画一遍、往右下偏几 px + 低不透明度，纯靠位置差造厚度。
+             numwrap 在竖排流里占固定高度 220，按钮排在它下面，永远不会被数字压到。 -->
+        <div class="numwrap">
+          <div if="{{numOn}}" class="numrow ghostrow">
+            <image for="{{numGhost}}" src="{{$item.src}}" style="{{$item.st}}"></image>
+          </div>
+          <div if="{{numOn}}" class="numrow">
+            <image for="{{numImgs}}" src="{{$item.src}}" style="{{$item.st}}"></image>
+          </div>
+          <text if="{{!numOn}}" class="wishnum" style="{{sNum}}">{{bigText}}</text>
+        </div>
+
+        <!-- 两颗按钮：大胶囊打卡，小圆休息。横排一行，整体居中 -->
+        <div class="btnrow">
+          <div class="mainbtn" style="{{sMain}}" onclick="onDone">
+            <text class="main-i" style="{{sMainI}}">{{mainIcon}}</text>
+            <text class="main-t" style="{{sMainT}}">{{mainText}}</text>
+          </div>
+          <div class="restbtn" style="{{sRest}}" onclick="onRest">
+            <text class="rest-t" style="{{sRestT}}">休</text>
+          </div>
+        </div>
+
+        <!-- 最底下一行：日期 + 节日挤在一排 -->
+        <div class="dateline">
+          <text class="dl-a">{{dateLine}}</text>
+          <text if="{{holOn}}" class="dl-s">·</text>
+          <text if="{{holOn}}" class="dl-h">{{holoPre}}</text>
+          <text if="{{holOn}}" class="dl-n" style="{{sHoloNum}}">{{holoNum}}</text>
+          <text if="{{holOn}}" class="dl-h">{{holoPost}}</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 视图二：本月 ================= -->
+    <div class="layer">
+      <!-- 这一圈吃主题色，弧长 = 高考已走完多少（建档日 → 考试日）。
+           以前画的是本月过了多少，页面上又没写，他一看环走了 3/4
+           就以为高考只剩 1/4 —— 和首页的 165 天根本对不上。见 §20.21 -->
+      <progress
+        if="{{round}}"
+        class="ring"
+        type="arc"
+        percent="{{percent}}"
+        style="{{sRing2}}">
+      </progress>
+
+      <!-- 刻度小球：一根一天，位置纯靠 left/top 算，零 transform。
+           颜色走状态色，不跟主题走 —— 球是数据，环是框 -->
+      <div for="{{dots}}" class="dot" style="{{ $item.st }}"></div>
+      <div if="{{todayDot}}" class="dot-today" style="{{todayDot}}"></div>
+      <div if="{{monthDot}}" class="m-dot" style="{{monthDot}}"></div>
+
+      <div class="title2row">
+        <text class="t2-lab" style="{{sTitleLab}}">{{title2Lab}}</text>
+        <div class="t2-num">
+          <image for="{{title2Imgs}}" src="{{$item.src}}" style="{{$item.st}}"></image>
+          <text class="t2-pct" style="{{sTitleNum}}">%</text>
+        </div>
+      </div>
+      <text class="hint-in" style="{{sHint}}">{{hint2}}</text>
+      <div class="num2row">
+        <image for="{{num2Imgs}}" src="{{$item.src}}" style="{{$item.st}}"></image>
+      </div>
+      <text class="lab2" style="{{sLab2}}">{{lab2}}</text>
+
+      <!-- 连续/休息不再写字，用一枚向上箭头 + 数字，颜色即含义（橙=连续、紫=休息） -->
+      <div class="stat2">
+        <div class="grp">
+          <image class="st-ic" src="/common/celebrate/chev_done.png"></image>
+          <div class="numrow-s">
+            <image for="{{streakImgs}}" src="{{$item.src}}" style="{{$item.st}}"></image>
+          </div>
+        </div>
+        <text class="st-sep">·</text>
+        <div class="grp">
+          <image class="st-ic" src="/common/celebrate/chev_rest.png"></image>
+          <div class="numrow-s">
+            <image for="{{restImgs}}" src="{{$item.src}}" style="{{$item.st}}"></image>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 视图三：设置 ================= -->
+    <!-- 设置从独立页搬进来，做成第三屏。理由：
+         1) 原来靠 onSwipe 的方向判断跳页，斜着滑会同时触发翻页 + 跳设置，误触代价还很大
+            （跳过去是一次页面切换，回不来）；现在最多是滑过头看见设置，往回一划就回来。
+         2) 同一套 swiper 动画，比 router.push 新开一页快也顺。
+         元素全部直接挂在这一层下、各自 if 兜住（庆祝层那条"零尺寸外壳裁掉子元素"的
+         坑见上面注释，这里不再套壳）。setOn = 第一次滑到才建，建完留着。 -->
+    <div class="layer">
+      <text if="{{setOn}}" class="set-title">设置</text>
+
+      <text if="{{setOn}}" class="set-label set-lg">{{gradeLabel}}</text>
+      <text if="{{setOn}}" class="set-grade" onclick="editGoal">{{gradeText}}</text>
+      <text if="{{setOn}}" class="set-preview" style="{{sSetDim}}">{{setPreview}}</text>
+
+      <text if="{{setOn}}" class="set-label set-ltheme">主题色</text>
+      <div if="{{setOn}}" class="set-dots">
+        <div for="{{d in setDots}}" class="set-dot" style="{{ d.st }}" onclick="pickTheme($idx)"></div>
+      </div>
+
+      <text if="{{setOn}}" class="set-label set-lholi">节日提醒</text>
+      <div if="{{setOn}}" class="set-chips">
+        <div for="{{c in setChips}}" class="set-chip" style="{{ c.st }}" onclick="toggleHoliday($idx)">
+          <text class="set-chip-t" style="{{ c.ts }}">{{ c.t }}</text>
+        </div>
+      </div>
+
+    </div>
+
+    </swiper>
+
+    <!-- ================= 开屏庆祝层 ================= -->
+    <!-- 只在特定日子渲染。放在最后，天然盖住上面两层；点一下换下一张，
+         队列走完自己消失。两种版式：图标型（打卡/休息/节日/考试日）、数字型（里程碑）。
+         刻度圈靠一堆小点摆位（复用第二页那套 left/top，零 transform）。 -->
+    <div if="{{showGreet}}" class="greet" onclick="nextGreet">
+      <div for="{{gDots}}" class="g-dot" style="{{ $item.st }}"></div>
+
+      <!-- 图标型。所有元素直接挂在 .greet 下、各自 if 控制，
+           不再套零尺寸外壳 —— 上一版套了 <div if> 壳，LVGL 把壳里
+           的 absolute 子元素全裁掉了，真机上中间一片空白只剩刻度点。 -->
+      <image if="{{gIsIcon && gIconSrc}}" class="g-icon" src="{{gIconSrc}}"></image>
+      <text if="{{gIsIcon}}" class="g-head" style="{{sGHead}}">{{gHead}}</text>
+      <text if="{{gIsIcon}}" class="g-big" style="{{sGBig}}">{{gBig}}</text>
+      <div if="{{gIsIcon}}" class="g-subrow">
+        <text if="{{gSubA}}" class="g-sub">{{gSubA}}</text>
+        <image for="{{gNumA}}" src="{{$item.src}}" style="{{$item.st}}"></image>
+        <text if="{{gSubB}}" class="g-sub">{{gSubB}}</text>
+        <image for="{{gNumB}}" src="{{$item.src}}" style="{{$item.st}}"></image>
+        <text if="{{gSubC}}" class="g-sub">{{gSubC}}</text>
+      </div>
+
+      <!-- 数字型：里程碑。同样不套壳 -->
+      <text if="{{gIsNum}}" class="g-mhead" style="{{sGHead}}">{{gHead}}</text>
+      <div if="{{gIsNum}}" class="g-numwrap" style="{{sGWrap}}">
+        <image for="{{gNumImgs}}" src="{{$item.src}}" style="{{$item.st}}"></image>
+        <text class="g-unit" style="{{sGUnit}}">{{gUnit}}</text>
+      </div>
+      <text if="{{gIsNum}}" class="g-phrase" style="{{sGPhrase}}">{{gPhrase}}</text>
+
+      <text class="g-hint">{{gHint}}</text>
+    </div>
+
+    <!-- ================= 开机页 ================= -->
+    <!-- 首帧只有两张预渲染图，不建 swiper、不读档、不算日期。
+         内容是像素牌匾「金榜题名」+ 作者名（fusion-pixel 12px 字库渲染后裁成 PNG，
+         真机 @font-face 不生效，所以字必须在图里）。约 450ms 后撤掉它、再建 swiper 和首页。
+         test18：两张图从 /common/splash_title.png、splash_author.png 换名换目录，
+         旧包里的老开屏图（白色「备考」）在新包里已经不存在，真机却还画着它 ——
+         只能是按资源路径命中的旧位图缓存。换路径是最干脆的绕法。 -->
+    <div if="{{splash}}" class="splash">
+      <image class="sp-title" src="/common/splash/plaque.png"></image>
+      <image class="sp-author" src="/common/splash/author.png"></image>
+    </div>
+
+    <!-- 素材预热：2×2 几乎看不见，只为让庆祝页的图标/小数字提前解码进缓存 -->
+    <div if="{{warmOn}}" class="warm">
+      <image for="{{warmImgs}}" src="{{$item.src}}" class="warm-i"></image>
+    </div>
+
+  </div>
+</template>
+
+<script>
+import router from '@system.router'
+import prompt from '@system.prompt'
+import vibrator from '@system.vibrator'
+import { loadScreen } from '../../common/screen.js'
+import { load, save, blank } from '../../common/store.js'
+import { ORDER, THEMES, themeOf, INK, ALERT, tint, STATE, stateColor } from '../../common/palette.js'
+import { daysBetween, examProgress, weekdayName, formatTarget } from '../../common/datecalc.js'
+import { nextHoliday, holidayList, DISPLAY } from '../../common/holidays.js'
+import { examName, kickerText, goalLabel, unpackDate, defaultDate } from '../../common/goal.js'
+import { dialStyles, dotStyleAt, DOT_TODAY, ringDotStyles } from '../../common/arc.js'
+import { syncRed, decide, monthView, mainLabel, todayCode, dayNo, NONE, DONE, REST } from '../../common/track.js'
+import { screens, celebrate } from '../../common/greet.js'
+
+// 第二页那圈进度环的粗细，沿用真机验证过的 14
+const STROKE = 14
+// 第一页状态环细一档：它是个状态灯不是量尺，细一点更像描边，也不跟大数字抢
+const RING_STROKE = 10
+
+// 数字墨迹中心。Oswald 的 cap 高 0.831em、hhea 上升 1.193 / 下降 0.289。
+// 注意 Chrome 和 Vela/LVGL 的「em」不是一个东西：Chrome 的 font-size 是 em 框，
+// Vela 的是行框 —— 同一个字号，表上的墨迹只有预览图的 ~0.76 高、墨迹中心也不是 0.5615。
+// 拿真机照按环径归一化 1:1 量（字号 215）：墨迹高 135px（预览图里是 178px），
+// 墨迹中心落在 top + 0.424em（Chrome 是 0.5615em，见 render-preview.mjs）。
+// 他原话「图片上数字那么大、表上这么小」——所以表上按预览图反推：
+// 要 178px 墨迹，字号 = 215 × 178/135 ≈ 283；预览图那边再乘 0.76 折回 215，两边从此一个样。
+// 数字改成「竖排自动流」后，不再靠绝对定位猜设备基线（那正是真机数字压到打卡胶囊的根因）。
+// 数字块固定高度 NUM_H，用 line-height 把字垂直居中；打卡按钮排在它下面，
+// 结构上就不可能重叠——设备字体偏高偏低都撞不到胶囊。
+// 数字块尺寸回退到 test 最初验证过、不撞环的那一组。
+// 上一版擅自撑到 280 / 放宽到 360，真机首页数字直接撞环，已撤回。
+const NUM_H = 220
+const NUM_MIN = 92  // 祝福语（中文系统字体）字号
+
+// 数字 PNG 字库：7 套尺寸，每套 0-9 十张（由 fonts-src/Teko-600.ttf 预渲染，见 common/digits/meta.json）
+// 宽 = 字宽 × 字号（保持真字距），高 = 行盒高（墨迹垂直居中）
+const DIGITS = {
+  d320: { h: 220, w: { '0': 147, '1': 93, '2': 133, '3': 138, '4': 145, '5': 142, '6': 145, '7': 119, '8': 146, '9': 144 } },
+  d260: { h: 220, w: { '0': 119, '1': 75, '2': 108, '3': 112, '4': 118, '5': 116, '6': 118, '7': 97, '8': 119, '9': 117 } },
+  d116: { h: 120, w: { '0': 53, '1': 34, '2': 48, '3': 50, '4': 53, '5': 52, '6': 52, '7': 43, '8': 53, '9': 52 } },
+  d40: { h: 40, w: { '0': 18, '1': 12, '2': 17, '3': 17, '4': 18, '5': 18, '6': 18, '7': 15, '8': 18, '9': 18 } },
+  d175: { h: 158, w: { '0': 80, '1': 51, '2': 73, '3': 75, '4': 79, '5': 78, '6': 79, '7': 65, '8': 80, '9': 79 } },
+  d150: { h: 135, w: { '0': 69, '1': 44, '2': 62, '3': 65, '4': 68, '5': 67, '6': 68, '7': 56, '8': 69, '9': 68 } },
+  d120: { h: 108, w: { '0': 55, '1': 35, '2': 50, '3': 52, '4': 54, '5': 53, '6': 54, '7': 45, '8': 55, '9': 54 } },
+  d26: { h: 26, w: { '0': 12, '1': 8, '2': 11, '3': 11, '4': 12, '5': 12, '6': 12, '7': 10, '8': 12, '9': 12 } }
+}
+
+// 把数字串拆成一行 <image> 的描述。scale<1 时整体等比缩小（超宽兜底）
+function digitItems(str, set, scale, extraCss) {
+  const def = DIGITS[set]
+  const out = []
+  const k = scale || 1
+  for (let i = 0; i < str.length; i += 1) {
+    const ch = str[i]
+    const w = def.w[ch]
+    if (!w) continue
+    const ww = Math.round(w * k)
+    const hh = Math.round(def.h * k)
+    out.push({
+      src: '/common/digits/' + set + '_' + ch + '.png',
+      st: 'width:' + ww + 'px;height:' + hh + 'px' + (extraCss ? ';' + extraCss : '')
+    })
+  }
+  return out
+}
+
+function digitWidth(str, set) {
+  const def = DIGITS[set]
+  let total = 0
+  for (let i = 0; i < str.length; i += 1) total += (def.w[str[i]] || 0)
+  return total
+}
+
+// 首页大数字最大可用宽度：按环内沿在最紧处（数字顶行两角）校过，左右留白
+const NUM_W = 360
+
+export default {
+  private: {
+    splash: true,
+    warmOn: false,
+    warmImgs: [],
+    showHome: true,
+    showMonth: false,
+    round: true,
+    ringPercent: 100,
+    percent: 0,
+    lab2: '本月打卡',
+    hint2: '右滑回今天 · 左滑设置',
+
+    // ---- 第三屏（设置）----
+    // setOn：第一次滑到设置屏才建内容，建完留着（来回滑不重建）
+    setOn: false,
+    gradeLabel: '目标 · 轻点修改',
+    gradeText: '',
+    setPreview: '',
+    setDots: [],
+    setChips: [],
+    sSetDim: '',
+
+    kicker: '距离高考',
+    bigText: '',
+    numOn: true,
+    numImgs: [],
+    numGhost: [],
+    holOn: false,
+    holoPre: '距',
+    holoNum: '',
+    holoPost: '天',
+    dateLine: '',
+    mainText: '今天打卡',
+    mainIcon: '○',
+
+    title2Lab: '',
+    title2Imgs: [],
+    dots: [],
+    todayDot: '',
+    monthDot: '',
+    num2Imgs: [],
+    streakImgs: [],
+    restImgs: [],
+
+    sRing: '',
+    sRing2: '',
+    sNum: '',
+    sHoloNum: '',
+    sHint: '',
+    sMain: '',
+    sMainI: '',
+    sMainT: '',
+    sRest: '',
+    sRestT: '',
+    sTitleLab: '',
+    sTitleNum: '',
+    sLab2: '',
+
+    showGreet: false,
+    gHead: '',
+    gBig: '',
+    gHint: '',
+    sGHead: '',
+    sGBig: '',
+    gKind: 'icon',
+    gIsIcon: true,
+    gIsNum: false,
+    gIconSrc: '',
+    gDots: [],
+    gSubA: '',
+    gSubB: '',
+    gSubC: '',
+    gNumA: [],
+    gNumB: [],
+    gNumImgs: [],
+    gUnit: '',
+    gPhrase: '',
+    sGIcon: '',
+    sGWrap: '',
+    sGUnit: '',
+    sGPhrase: ''
+  },
+
+  onInit() {
+    this.ringR = 228
+    this.monthR = 226
+    this.asked = false
+    this.opened = false
+    this.pageIndex = 0
+    this.greetClosed = false
+    this.st = null
+    // 冷启动：先把极简 splash 画面推上去（页面初始就只有它），
+    // 约 450ms 后再撤掉它、构建 swiper 和首页内容。
+    setTimeout(() => {
+      this.splash = false
+      this.render()
+      loadScreen((s) => {
+        const nr = Math.floor((s.width - RING_STROKE) / 2)
+        const nm = Math.floor((s.width - STROKE) / 2)
+        // 尺寸没变（默认就是 466）就别再全量刷一遍，省一次 setData
+        const changed = (s.round !== this.round) || (nr !== this.ringR) || (nm !== this.monthR)
+        this.round = s.round
+        this.ringR = nr
+        this.monthR = nm
+        if (changed) this.render()
+      })
+      this.boot()
+      // 预热挪到"空闲"里跑：上一版首屏后 160ms 就连着三批 setData，
+      // 正好撞在用户第一次滑动上，每批一次整屏重绘 —— 那就是"手过去了画面还在慢慢走"。
+      this.lastAct = Date.now()
+      this.scheduleWarm(1500)
+    }, 450)
+  },
+
+  // 预热排期：唯一的入口。delay 到点再跑 warmGreet，
+  // 期间只要有过滑动/翻页，onSwipe、onPage 会把排期重新推后。
+  scheduleWarm(delay) {
+    if (this.warmDone) return
+    clearTimeout(this.warmT)
+    this.warmT = setTimeout(() => { this.warmGreet() }, delay)
+  },
+
+  // 预热：庆祝页图标 + d26 小数字，每批 10 张。
+  // 断点续跑（进度挂在 this.warmK 上），所以被打断后不会从头再来一遍。
+  warmGreet() {
+    if (this.warmDone) return
+    // 刚有交互，再等一档，别和 swiper 动画抢帧
+    if (Date.now() - (this.lastAct || 0) < 500) {
+      this.scheduleWarm(600)
+      return
+    }
+    if (!this.warmAll) {
+      const all = [
+        '/common/celebrate/flame.png', '/common/celebrate/moon.png',
+        '/common/celebrate/sun.png',
+        '/common/celebrate/yuandan.png', '/common/celebrate/chunjie.png',
+        '/common/celebrate/qingming.png', '/common/celebrate/wuyi.png',
+        '/common/celebrate/duanwu.png', '/common/celebrate/zhongqiu.png',
+        '/common/celebrate/guoqing.png'
+      ]
+      for (let i = 0; i < 10; i += 1) all.push('/common/digits/d26_' + i + '.png')
+      this.warmAll = all
+      this.warmK = 0
+    }
+    const batch = []
+    const step = 10
+    for (let i = 0; i < step && this.warmK < this.warmAll.length; i += 1, this.warmK += 1) {
+      batch.push({ src: this.warmAll[this.warmK] })
+    }
+    if (batch.length) {
+      this.warmOn = true
+      this.warmImgs = batch
+    }
+    if (this.warmK >= this.warmAll.length) {
+      this.warmDone = true
+      return
+    }
+    this.scheduleWarm(80)
+  },
+
+  // storage 是唯一真源，每次回到前台都重读一遍
+  boot() {
+    load((st, err) => {
+      this.st = st
+      if (err) this.report(err)
+      this.render()
+      // 设置屏已经建过就把目标行/主题点/节日块刷一遍：
+      // 从目标页改完回来、或者刚换过主题，都靠这里同步
+      if (this.setOn) this.buildSetting()
+      // 从没设过目标才弹一次选择页。判据是 d=0 而不是"读档失败"，
+      // 这样从旧版本升上来（有存档、没目标）也会问一次。
+      // asked 挡住重复：onShow 每次回前台都会走 boot()，不加锁会变成赶不回首页
+      if (!st.d && !this.asked) {
+        this.asked = true
+        // 主题带过去，目标页首帧就能用对强调色，不用等它自己再读一遍档
+        router.push({ uri: '/pages/goal', params: { seed: st.theme || 'blue' } })
+      }
+    })
+  },
+
+  // 读档异常先说出来：nokey = 还没写过（刚装完属正常），badjson = 写坏了，fail = 读不出来
+  report(err) {
+    if (this.errShown) return
+    this.errShown = true
+    const msg = err === 'nokey' ? '新装 · 还没有存档'
+      : (err === 'badjson' ? '存档读坏了 · 已重置' : '存档读不出来')
+    prompt.showToast({ message: msg, duration: 1400 })
+  },
+
+  onShow() {
+    // 冷启动时 onInit 已经 boot 过，首次 onShow 别再读一遍（省一次全量 render）；
+    // 之后从目标页/设置页回来才需要重读
+    if (!this.opened) {
+      this.opened = true
+      return
+    }
+    this.boot()
+  },
+
+  // 目标日期。存储里那个 8 位整数读不出来（没设过 / 写坏了）就退回默认值，
+  // 绝不让页面拿到 undefined
+  targetOf() {
+    const st = this.st
+    const d = st && unpackDate(st.d)
+    if (d) return d
+    const now = new Date()
+    return defaultDate(st ? st.g : 'g3', now)
+  },
+
+  render() {
+    // 首帧没有存档：临时造一份默认状态，保证这一屏画出来就是满的
+    const st = this.st || { theme: 'blue', off: {}, g: 'g3', d: 0, mk: '', ds: 0, st: 0, la: 0, gr: 0, red: false }
+    const now = new Date()
+    const c = themeOf(st.theme)
+    const name = examName(st.g)
+    if (this.st) syncRed(st, now)
+    const code = this.st ? todayCode(st, now) : NONE
+    const sc = stateColor(code)
+
+    // ---- 状态环 ----
+    // 跟着今天的状态变色：白 = 还没定 / 蓝 = 已打卡 / 绿 = 休息。
+    // 第二轮我错删成固定主题色（见 §20.24），他原话「默认白色，然后打卡变色」。
+    this.sRing = 'color: ' + sc +
+      '; layer-color: ' + (code === NONE ? INK.card : tint(sc, 0.18)) +
+      '; radius: ' + this.ringR + 'px; stroke-width: ' + RING_STROKE + 'px;' +
+      ' start-angle: 0deg; total-angle: 360deg;'
+
+    // ---- 视图一 ----
+    const target = this.targetOf()
+    const days = daysBetween(now, target)
+    const done = days <= 0
+    this.kicker = done ? '就是今天 · ' + weekdayName(target) : kickerText(st.g, target)
+    this.bigText = done ? '金榜题名' : String(days)
+    this.numOn = !done
+    // 首页大数字：Teko-600 数字 PNG 横排。字号 320 / 行盒 220（墨迹垂直居中），
+    // 三位数 163 宽 376px，超过 NUM_W 整体等比缩到 360（避免顶到圆环）。
+    if (!done) {
+      const str = String(days)
+      const totalW = digitWidth(str, 'd320')
+      const k = totalW > NUM_W ? (NUM_W / totalW) : 1
+      this.numImgs = digitItems(str, 'd320', k)
+      this.numGhost = digitItems(str, 'd320', k, 'opacity:0.10')
+    }
+    // 祝福语是中文，走系统字体
+    this.sNum = 'font-size: ' + NUM_MIN + 'px; line-height: ' + NUM_H +
+      'px; color: ' + (st.red ? ALERT : INK.text)
+
+    const h = nextHoliday(now, st.off, daysBetween)
+    this.holOn = !!h
+    if (h) {
+      if (h.gap === 0) {
+        this.holoPre = '今天是'
+        this.holoNum = h.name
+        this.holoPost = ''
+      } else {
+        this.holoPre = '距' + h.name
+        this.holoNum = String(h.gap)
+        this.holoPost = '天'
+      }
+    }
+    // 节日挪进最底那一行以后只剩一个强调色，还是跟主题走（他要求的）
+    this.sHoloNum = 'color: ' + c.accent
+
+    this.dateLine = (target.getMonth() + 1) + '月' + target.getDate() + '日 ' + weekdayName(target)
+
+    // 两颗按钮：定过以后，没选中的那一颗灰掉
+    const dimBorder = '#2c2c2e'
+    if (code === DONE) {
+      this.sMain = 'background-color: ' + STATE.done + '; border-color: ' + STATE.done
+      this.sMainI = 'color: ' + INK.bg
+      this.sMainT = 'color: ' + INK.text
+      this.sRest = 'background-color: #141416; border-color: ' + dimBorder
+      this.sRestT = 'color: ' + STATE.lock
+    } else if (code === REST) {
+      this.sMain = 'background-color: #141416; border-color: ' + dimBorder
+      this.sMainI = 'color: ' + STATE.lock
+      this.sMainT = 'color: ' + STATE.lock
+      this.sRest = 'background-color: ' + STATE.rest + '; border-color: ' + STATE.rest
+      this.sRestT = 'color: #04150d'
+    } else {
+      const ac = st.red ? ALERT : c.accent
+      this.sMain = 'background-color: ' + tint(ac, 0.14) + '; border-color: ' + ac
+      this.sMainI = 'color: ' + ac
+      this.sMainT = 'color: ' + INK.text
+      this.sRest = 'background-color: ' + tint(STATE.rest, 0.14) + '; border-color: ' + STATE.rest
+      this.sRestT = 'color: ' + STATE.rest
+    }
+    this.mainIcon = code === DONE ? '✓' : '○'
+    this.mainText = this.st ? mainLabel(st, now) : '今天打卡'
+
+    // ---- 视图二 ----
+    // 环 = 高考总进度（上一次高考 6/7 → 这次考试日，整 365 天），不再是「本月过了多少」。
+    // 起点不存存档、按日期算出来 —— 清空重装也不会退成 0%，见 §20.22。
+    this.percent = examProgress(target, now)
+    this.sRing2 = 'color: ' + c.accent + '; layer-color: ' + c.ringTrack +
+      '; radius: ' + this.monthR + 'px; stroke-width: ' + STROKE + 'px;' +
+      ' start-angle: 270deg; total-angle: 360deg;'
+
+    const mv = monthView(st, now)
+    // 环是什么，就在环旁边写清楚什么，别让他自己猜。
+    // 文字和数字分开：中文走系统字（浅灰），百分比数字走 Teko 数字图（强调色）
+    this.title2Lab = examName(st.g) + '已走完'
+    this.title2Imgs = digitItems(String(this.percent), 'd40', 0.8)
+    this.lab2 = (now.getMonth() + 1) + '月打卡'
+    this.sTitleLab = 'color: ' + INK.gray
+    this.sTitleNum = 'color: ' + c.accent
+    this.sHint = 'color: ' + INK.dim
+    this.sLab2 = 'color: ' + INK.gray
+
+    // 一颗球一天：打卡=蓝，休息=绿，没到=暗灰。今天那颗大一档，颜色跟状态走
+    const colors = []
+    for (let i = 0; i < mv.total; i += 1) {
+      const cd = mv.list[i].code
+      colors.push(cd === DONE ? STATE.done : (cd === REST ? STATE.rest : '#212125'))
+    }
+    const ti = mv.today - 1
+    const ds = dialStyles(mv.total, colors)
+    this.todayDot = dotStyleAt(ti, mv.total, sc, DOT_TODAY)
+
+    // 进度环末端小白点：骑在弧中心线上。真机实拍确认：progress 的 radius 是**外缘**，
+    // 描边 14 往里画（实际占 212~226），所以弧中心线半径 = monthR - STROKE/2 = 219，
+    // 之前按 monthR 摆点，点就浮在环外缘上，怎么看都偏。直径 20 盖过 14 的弧线、
+    // 内外各露 3px，白点才看得见。位置纯 left/top，零 transform —— 见 §20.11。
+    // 角度与 Vela progress 同源：0deg = 12 点（60），顺时针增大。
+    // 环从 start-angle 270deg（9 点 / 45 刻度）开始画，所以末端
+    // 在 (270 + percent×3.6) mod 360 处，和小白点公式完全重合。
+    const endDeg = (270 + Math.min(360, Math.max(0, this.percent * 3.6))) % 360
+    const endRad = (endDeg - 90) * Math.PI / 180
+    const mds = 20
+    const mdr = this.monthR - STROKE / 2
+    const mdx = 233 + mdr * Math.cos(endRad)
+    const mdy = 233 + mdr * Math.sin(endRad)
+    this.monthDot = this.percent > 0
+      ? ('left:' + Math.round(mdx - mds / 2) + 'px;top:' + Math.round(mdy - mds / 2) + 'px;width:' + mds + 'px;height:' + mds + 'px;')
+      : ''
+
+    const out = []
+    for (let i = 0; i < ds.length; i += 1) {
+      if (i !== ti) out.push({ st: ds[i] })
+    }
+    this.dots = out
+
+    this.num2Imgs = digitItems(String(mv.done), 'd116')
+    this.streakImgs = digitItems(String(mv.streak), 'd40')
+    this.restImgs = digitItems(String(mv.rest), 'd40')
+
+    // ---- 开屏祝福 ----
+    // 正在显示庆祝层（比如刚打卡）时不要重算，否则会把刚弹出来的庆祝页冲掉
+    // greetClosed：本轮刚手动关掉过庆祝页时，别在同一个 render 里又自动弹回来
+    // 必须等存档读出来（this.st 不为空）才允许自动弹：首帧那份是临时造的默认值，
+    // 在它上面记「今天已经弹过」会丢，结果就是每次打开都弹。
+    // 读档之后 boot() 里还会再 render 一次，真正该弹的那次在那儿。
+    if (this.st && !this.showGreet && !this.greetClosed) {
+      const md = (target.getMonth() + 1) + '月' + target.getDate() + '日'
+      const todayMD = (now.getMonth() + 1) + '月' + now.getDate() + '日'
+      const dn = dayNo(now)
+      const q = screens({
+        examName: name,
+        days: days,
+        holiName: (h && h.gap === 0) ? h.name : '',
+        head: md,
+        holiDate: todayMD,
+        streak: mv.streak,
+        rest: mv.rest,
+        dayNo: dn
+      })
+      // 同一天只自动弹一次：gk 记的是上一次弹掉的纪元日，撞上今天就直接跳过
+      this.gq = (q.length && st.gk !== dn) ? q : []
+      this.gi = 0
+      this.showGreet = this.gq.length > 0
+      if (this.showGreet) {
+        st.gk = dn
+        save(st)
+      }
+      this.paintGreet()
+    }
+  },
+
+  paintGreet() {
+    const q = this.gq || []
+    const it = q[this.gi || 0]
+    if (!it) return
+    const c = themeOf(this.st ? this.st.theme : 'blue')
+    const accent = it.accent || c.accent
+    const soft = it.soft || c.soft
+    this.gKind = it.kind || 'icon'
+    this.gIsIcon = this.gKind !== 'number'
+    this.gIsNum = this.gKind === 'number'
+
+    // 刻度圈：48 个小点，强调色；休息页相位对调（点空错开半格）
+    // 半径 224：点外沿贴到 227，离屏幕边缘只剩 6px（要靠边，别缩在里面）
+    const dots = ringDotStyles(48, 224, 6, accent, it.phase || 0)
+    const gd = []
+    for (let i = 0; i < dots.length; i += 1) gd.push({ st: dots[i] })
+    this.gDots = gd
+
+    this.gHead = it.head
+    this.sGHead = 'color: ' + soft
+
+    if (this.gIsNum) {
+      this.gUnit = it.unit || '天'
+      this.gPhrase = it.phrase
+      const n = String(it.num || '')
+      // 里程碑大数字同样走 Teko 数字 PNG：按位数选三档尺寸，
+      // 行盒高 = 0.9×字号（与草样 line-height:0.9 一致），整行底边对齐
+      let set = 'd175'
+      let size = 175
+      if (n.length >= 3) { set = 'd120'; size = 120 } else if (n.length === 2) { set = 'd150'; size = 150 }
+      const h = DIGITS[set].h
+      this.gNumImgs = digitItems(n, set)
+      // 数字墨迹中心定在 y=240（草样 numwrap top:240 + translateY(-50%)）
+      this.sGWrap = 'top:' + Math.round(240 - h / 2) + 'px'
+      this.sGUnit = 'font-size:' + (size >= 150 ? 34 : 30) +
+        'px;margin-bottom:' + Math.round(0.132 * size) + 'px;color:#8e8e93'
+      this.sGPhrase = 'color: ' + accent
+    } else {
+      this.gBig = it.big
+      this.sGBig = 'color: ' + accent
+      this.gIconSrc = it.icon ? ('/common/celebrate/' + it.icon + '.png') : ''
+      // 副行固定五段结构：文字 / 数字 / 文字 / 数字 / 文字（数字段走 Teko 数字 PNG）
+      const parts = it.sub || []
+      const texts = []
+      const nums = []
+      for (let i = 0; i < parts.length; i += 1) {
+        const p = parts[i]
+        if (p.num) nums.push(String(p.t))
+        else texts.push(p.t)
+      }
+      this.gSubA = texts[0] || ''
+      this.gSubB = texts[1] || ''
+      this.gSubC = texts[2] || ''
+      const numStyle = 'margin-left:3px;margin-right:3px'
+      this.gNumA = digitItems(nums[0] || '', 'd26', 1, numStyle)
+      this.gNumB = digitItems(nums[1] || '', 'd26', 1, numStyle)
+    }
+
+    this.gHint = (this.gi || 0) >= q.length - 1 ? '轻点进入' : '轻点看下一个'
+  },
+
+  nextGreet() {
+    const n = (this.gq || []).length
+    const i = (this.gi || 0) + 1
+    if (i >= n) {
+      this.showGreet = false
+      this.gq = []
+      this.gi = 0
+      // 庆祝页关掉后才把首页的整页重算补上（打卡/休息改的就是首页状态）
+      this.greetClosed = true
+      this.render()
+      this.greetClosed = false
+      return
+    }
+    this.gi = i
+    this.paintGreet()
+  },
+
+  // 两颗按钮共用一条通路：一下定死，改不了
+  pick(kind) {
+    if (!this.st) return
+    const ok = decide(this.st, new Date(), kind)
+    if (!ok) {
+      prompt.showToast({ message: '今天已经定了', duration: 900 })
+      return
+    }
+    save(this.st)
+    vibrator.vibrate({ mode: 'short' })
+    // 先把庆祝层弹出来：打卡=暖橙红+火焰，休息=紫+月亮。
+    // 底层首页的整页重算（render）延后一帧再做，避免反馈卡顿一秒；
+    // render 里有 showGreet 保护，不会冲掉这张正在显示的庆祝页。
+    const target = this.targetOf()
+    const now = new Date()
+    const days = daysBetween(now, target)
+    const mv = monthView(this.st, now)
+    this.gq = [celebrate(kind === DONE ? 'done' : 'rest', { days: days, streak: mv.streak, rest: mv.rest })]
+    this.gi = 0
+    this.showGreet = true
+    this.paintGreet()
+    // 首页的整页重算等庆祝页关掉再做（之前 50ms 后就在背后重刷两页，正是点击反馈慢的主因）
+  },
+
+  onDone() {
+    this.pick(DONE)
+  },
+
+  onRest() {
+    this.pick(REST)
+  },
+
+  backHome() {
+    this.showHome = true
+    this.showMonth = false
+  },
+
+  onSwipe() {
+    // 任何一次滑动都算"刚有交互"：把预热推后，别和 swiper 动画抢帧
+    this.lastAct = Date.now()
+    this.scheduleWarm(1200)
+    // 祝福层还盖着的时候，滑动不算翻页，算翻祝福
+    if (this.showGreet) {
+      this.nextGreet()
+      return
+    }
+    // 翻页、进设置全部交给 swiper 原生处理（设置就是第三屏）。
+    // 这里不再判断 direction —— 上一版靠"手指下滑"跳设置页，斜着滑会同时
+    // 触发翻页和跳页，而且跳页是一次页面切换，回不来。见 §20.25
+  },
+
+  // swiper 切页：记页号 + 第一次滑到设置屏时才建它的内容
+  onPage(e) {
+    this.lastAct = Date.now()
+    this.scheduleWarm(1200)
+    const i = (e && typeof e.index === 'number') ? e.index : 0
+    this.pageIndex = i
+    if (i === 2 && !this.setOn) {
+      this.setOn = true
+      this.buildSetting()
+    }
+  },
+
+  // ================= 第三屏：设置 =================
+  // 这些原来都在 pages/setting 独立页里，test17 搬进 swiper 第三屏。
+  // 存档仍是唯一真源：改完立刻 save，前两屏靠 render() 重画。
+  buildSetting() {
+    const st = this.st || blank()
+    const now = new Date()
+    const target = unpackDate(st.d) || defaultDate(st.g, now)
+    const left = daysBetween(now, target)
+    this.gradeText = goalLabel(st.g)
+    // 不带星期：这一行最长要占满弦宽，去掉（周一）才留得住左右余量
+    this.setPreview = formatTarget(target) + ' · 还有 ' + (left < 0 ? 0 : left) + ' 天'
+
+    const c = themeOf(st.theme)
+    this.sSetDim = 'color: ' + c.soft
+
+    // 六个主题点：颜色是常量，选中那枚描白边
+    const ds = []
+    for (let i = 0; i < ORDER.length; i += 1) {
+      const key = ORDER[i]
+      const on = key === st.theme
+      ds.push({
+        st: 'background-color: ' + THEMES[key].accent +
+          '; border-color: ' + (on ? INK.text : INK.card)
+      })
+    }
+    this.setDots = ds
+
+    // 节日块：年份跟着目标走（高一学生看到的是他那一年的假期）。
+    const y = target.getFullYear()
+    let list = holidayList(y)
+    if (list.length === 0) list = holidayList(y - 1)
+    this.hkeys = []
+    this.hnames = []
+    const cs = []
+    for (let i = 0; i < list.length; i += 1) {
+      const h = list[i]
+      const off = !!(st.off && st.off[h.key])
+      this.hkeys.push(h.key)
+      this.hnames.push(DISPLAY[h.key] || h.name)
+      cs.push({
+        // 用短名：「劳动节」三个字在 46px 宽的格子里放不下，「五一」正好
+        t: DISPLAY[h.key] || h.name,
+        st: 'background-color: ' + (off ? INK.card : tint(c.accent, 0.18)) +
+          '; border-color: ' + (off ? '#2c2c2e' : c.accent),
+        ts: 'color: ' + (off ? INK.dim : INK.text)
+      })
+    }
+    this.setChips = cs
+  },
+
+  pickTheme(idx) {
+    const st = this.st
+    const k = ORDER[idx]
+    if (!st || !k || k === st.theme) return
+    st.theme = k
+    vibrator.vibrate({ mode: 'short' })
+    this.buildSetting()
+    // 前两屏的环、强调色跟着换。这一趟不重算祝福层（正在看的时候 render 自己会跳过）
+    this.render()
+    // 写完立刻读回来核对：这一枚同时是「存储通不通」的探针
+    save(st, (ok) => {
+      if (!ok) {
+        prompt.showToast({ message: '存储写入失败', duration: 1200 })
+        return
+      }
+      load((back, err) => {
+        prompt.showToast({
+          message: back.theme === k ? '已存 · ' + THEMES[k].name
+            : '读回为空 ' + (err || 'theme=' + back.theme),
+          duration: 1200
+        })
+      })
+    })
+  },
+
+  toggleHoliday(idx) {
+    const st = this.st
+    const k = this.hkeys ? this.hkeys[idx] : ''
+    if (!st || !k) return
+    vibrator.vibrate({ mode: 'short' })
+    if (!this.st.off) this.st.off = {}
+    if (this.st.off[k]) delete this.st.off[k]
+    else this.st.off[k] = true
+    save(this.st, (ok) => { if (!ok) prompt.showToast({ message: '存储写入失败', duration: 1200 }) })
+    this.buildSetting()
+  },
+
+  // 改目标 = 复用开局那一页。它自己会读档回填当前目标，
+  // 返回时本页 onShow → boot() 重读，目标行跟着变
+  editGoal() {
+    router.push({ uri: '/pages/goal', params: { seed: (this.st && this.st.theme) || 'blue' } })
+  }
+}
+</script>
+
+<style>
+/* 数字字体全部走预渲染 PNG（Teko-600），不再用 @font-face：
+   真机实测 Vela 上 @font-face 不生效、数字回落系统字体，改用图片保证真机就是 Teko。
+   字库在 /common/digits/，7 套尺寸 × 0-9，宽度按真实字宽裁好。 */
+
+.page {
+  position: relative;
+  width: 466px;
+  height: 466px;
+  background-color: #000000;
+}
+
+/* 开机页：整屏纯黑 + 两张预渲染图（都绝对定位，跟庆祝层同一套写法） */
+.splash {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+  z-index: 30;
+  background-color: #000000;
+}
+
+.sp-title {
+  position: absolute;
+  left: 17px;
+  top: 156px;
+  width: 432px;
+  height: 124px;
+}
+
+.sp-author {
+  position: absolute;
+  left: 162px;
+  top: 346px;
+  width: 141px;
+  height: 33px;
+}
+
+/* 预热层：2×2，贴在左上角，几乎不可见 */
+.warm {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 2px;
+  height: 2px;
+}
+
+.warm-i {
+  width: 2px;
+  height: 2px;
+}
+
+/* 首页 ↔ 本月页原生 swiper 容器，铺满整屏；每页是一个 .layer */
+.pager {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+}
+
+.layer {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+}
+
+/* ---- 第三屏：设置（几何照搬原 pages/setting，类名加 set- 前缀避免和本页的 .dot 撞） ---- */
+.set-title {
+  position: absolute;
+  left: 0px;
+  top: 30px;
+  width: 466px;
+  height: 44px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.set-label {
+  position: absolute;
+  left: 0px;
+  width: 466px;
+  height: 28px;
+  text-align: center;
+  font-size: 22px;
+  /* 写死在 class 里，别走行内串：行内串首帧是空串，会先白一遍再刷灰 */
+  color: #8e8e93;
+}
+
+.set-lg { top: 82px; }
+.set-ltheme { top: 210px; }
+.set-lholi { top: 292px; }
+
+.set-grade {
+  position: absolute;
+  left: 0px;
+  top: 112px;
+  width: 466px;
+  height: 46px;
+  text-align: center;
+  font-size: 36px;
+  font-weight: bold;
+  line-height: 46px;
+  color: #ffffff;
+}
+
+.set-preview {
+  position: absolute;
+  left: 0px;
+  top: 168px;
+  width: 466px;
+  height: 26px;
+  text-align: center;
+  font-size: 21px;
+}
+
+.set-dots {
+  position: absolute;
+  left: 48px;
+  top: 244px;
+  width: 370px;
+  height: 40px;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.set-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  border-width: 3px;
+  border-style: solid;
+}
+
+.set-chips {
+  position: absolute;
+  left: 54px;
+  top: 324px;
+  width: 358px;
+  height: 40px;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.set-chip {
+  width: 46px;
+  height: 40px;
+  border-radius: 12px;
+  border-width: 2px;
+  border-style: solid;
+  justify-content: center;
+  align-items: center;
+}
+
+.set-chip-t {
+  font-size: 19px;
+}
+
+.ring {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+}
+
+/* ---------- 视图一 ---------- */
+/* 竖排流：提示语 / 数字块 / 按钮行 / 日期行，从上往下排、整体垂直居中。
+   圆环是绝对定位的底层、不占流，所以盖在这堆内容后面。
+   这样数字和打卡按钮是上下顺排，结构上不可能重叠——
+   设备字体偏高偏低都撞不到胶囊，正是之前反复压胶囊的根因。 */
+.stack {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.kicker {
+  width: 466px;
+  text-align: center;
+  font-size: 26px;
+  color: #8e8e93;
+  /* 与 .btnrow 的 margin-top 保持一致 → 数字上下两侧留白严格相等 */
+  margin-bottom: 15px;
+}
+
+/* 数字块：固定高度 220（Teko 260px / line-height 220 的定稿行盒）。
+   一排数字图水平居中、墨迹在行盒里垂直居中，所以上下透明边相等；
+   再配上 kicker/btnrow 相同的 15px 间距，数字到标题、到胶囊的间距就完全一致。 */
+.numwrap {
+  position: relative;
+  width: 466px;
+  height: 220px;
+}
+
+.numrow {
+  position: absolute;
+  left: 0px;
+  top: 8px;
+  width: 466px;
+  height: 220px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 厚度阴影层：同一排数字图整体往右下偏 6/7 px，图本身带 opacity:0.10 */
+.ghostrow {
+  left: 6px;
+  top: 15px;
+}
+
+/* 祝福语是中文，走系统字体，同样在数字块里垂直居中（字号、行高由 sNum 给） */
+.wishnum {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  text-align: center;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* 两颗按钮横排一行，整体居中；两颗之间留 12px */
+.btnrow {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.mainbtn {
+  width: 232px;
+  height: 58px;
+  border-radius: 29px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #ff6a1f;
+  background-color: rgba(255,106,31,0.14);
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+.main-i {
+  font-size: 24px;
+  margin-right: 8px;
+  color: #ff6a1f;
+}
+
+.main-t {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.restbtn {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #6f87fd;
+  background-color: rgba(111,135,253,0.14);
+  align-items: center;
+  justify-content: center;
+}
+
+.rest-t {
+  font-size: 22px;
+  font-weight: bold;
+  color: #6f87fd;
+}
+
+/* 最底下一行：日期 + 节日挤在一排。这一行的下沿在 y≈416，
+   环内沿（半径 228-10=218）在那一处的半宽只有 sqrt(218²-183²)≈117，整排可用 234px。
+   真机实拍：上一版最长串排到 ~232px，右端已经贴上环 —— 所以这里把
+   日期里那颗中点去掉（和后面那颗重复）、分隔符留白 9→6、数字 19→18 且留白 3→2、
+   整行抬高 3px 挪到更宽的弦上。收紧后最长串约 205px，左右各还剩 15px。 */
+.dateline {
+  width: 466px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-top: 13px;
+}
+
+.dl-a {
+  font-size: 17px;
+  color: #636366;
+}
+
+.dl-s {
+  font-size: 17px;
+  color: #3a3a3c;
+  margin-left: 6px;
+  margin-right: 6px;
+}
+
+.dl-h {
+  font-size: 16px;
+  color: #93b4fb;
+}
+
+.dl-n {
+  font-size: 18px;
+  font-weight: bold;
+  margin-left: 2px;
+  margin-right: 2px;
+  color: #2563eb;
+}
+
+/* ---------- 视图二 ---------- */
+/* 31 颗球共用这一个 class：宽高、圆角、定位方式全是静态值，
+   行内串里只有 left / top / background-color 三段。
+   不写 transform，也不写 transform-origin —— 这两样在 S3 真机上会重启，见 §20.11、§20.12 */
+.dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+}
+
+/* 今天那颗。不跟 .dot 叠 class（LVGL 上多 class 覆盖顺序不保证），五个属性全写一遍 */
+.dot-today {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 13px;
+}
+
+.title2row {
+  position: absolute;
+  left: 0px;
+  top: 94px;
+  width: 466px;
+  height: 40px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.t2-lab {
+  font-size: 21px;
+  line-height: 24px;
+  color: #8e8e93;
+  margin-right: 7px;
+}
+
+.t2-num {
+  flex-direction: row;
+  align-items: center;
+}
+
+.t2-pct {
+  font-size: 21px;
+  margin-left: 1px;
+  color: #8e8e93;
+}
+
+.num2row {
+  position: absolute;
+  left: 0px;
+  top: 180px;
+  width: 466px;
+  height: 120px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.lab2 {
+  position: absolute;
+  left: 0px;
+  top: 304px;
+  width: 466px;
+  text-align: center;
+  font-size: 24px;
+  color: #8e8e93;
+}
+
+.stat2 {
+  position: absolute;
+  left: 0px;
+  top: 344px;
+  width: 466px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 一组 = 箭头图标 + 数字，靠 align-items 居中，箭头不歪 */
+.grp {
+  flex-direction: row;
+  align-items: center;
+}
+
+.st-ic {
+  width: 30px;
+  height: 30px;
+  margin-right: 6px;
+}
+
+/* 行内数字图容器：和箭头图标一起 align-items:center 垂直居中 */
+.numrow-s {
+  flex-direction: row;
+  align-items: center;
+}
+
+.st-sep {
+  font-size: 24px;
+  color: #3a3a3c;
+  margin-left: 18px;
+  margin-right: 18px;
+}
+
+/* 进度环末端小白点。宽高/位置走行内串，圆角静态 */
+.m-dot {
+  position: absolute;
+  border-radius: 5px;
+  background-color: #ffffff;
+}
+
+/* 提示放在环内空带（标题下方、大数字上方）。底部那块是小球的一整圈，写字会被球压住 */
+.hint-in {
+  position: absolute;
+  left: 0px;
+  top: 148px;
+  width: 466px;
+  text-align: center;
+  font-size: 20px;
+  color: #636366;
+}
+
+/* ---------- 开屏庆祝层 ---------- */
+.greet {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+  z-index: 20;
+  background-color: #000000;
+}
+
+/* 刻度小点靠 .g-dot 摆位 */
+.g-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+}
+
+/* 图标型 */
+.g-icon {
+  position: absolute;
+  left: 173px;
+  top: 92px;
+  width: 120px;
+  height: 120px;
+}
+
+.g-head {
+  position: absolute;
+  left: 0px;
+  top: 224px;
+  width: 466px;
+  height: 30px;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #93b4fb;
+}
+
+.g-big {
+  position: absolute;
+  left: 0px;
+  top: 256px;
+  width: 466px;
+  height: 60px;
+  text-align: center;
+  font-size: 46px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  line-height: 60px;
+  color: #2563eb;
+}
+
+.g-subrow {
+  position: absolute;
+  left: 0px;
+  top: 322px;
+  width: 466px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.g-sub {
+  font-size: 19px;
+  color: #9a9aa2;
+}
+
+/* 数字型（里程碑） */
+.g-mhead {
+  position: absolute;
+  left: 0px;
+  top: 88px;
+  width: 466px;
+  height: 30px;
+  text-align: center;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: #93b4fb;
+}
+
+/* 数字行：top 由行内串按字号动态给（墨迹中心固定在 y=240），底边对齐「天」 */
+.g-numwrap {
+  position: absolute;
+  left: 0px;
+  width: 466px;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.g-unit {
+  font-size: 34px;
+  color: #8e8e93;
+  margin-left: 4px;
+  margin-bottom: 16px;
+}
+
+.g-phrase {
+  position: absolute;
+  left: 0px;
+  top: 330px;
+  width: 466px;
+  height: 40px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.g-hint {
+  position: absolute;
+  left: 0px;
+  top: 378px;
+  width: 466px;
+  height: 26px;
+  text-align: center;
+  font-size: 18px;
+  color: #636366;
+}
+</style>

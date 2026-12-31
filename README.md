@@ -19,9 +19,21 @@ beifeng-xiaomi/
 │   ├── testing.md            不用真机也能测：headless Chrome 版式复测 + 纯函数单测
 │   ├── DECISIONS.md          版本决策日志（为什么这么改、付出了什么代价）
 │   └── ROADMAP.md            还没做、值得做方向
-├── apps/words/               示例应用「背单词」的完整源码（可直接 aiot release 出包）
+├── apps/
+│   ├── words/                示例应用「背单词」（高考 2380 词 SRS，五页）
+│   ├── gaokao/               示例应用「备考倒计时」（日期倒数 + 提醒）
+│   ├── tomato/               实验「番茄钟」
+│   └── swipetest/            实验「滑动验证」（圆屏手势验证）
 └── .gitignore
 ```
+
+## 收录的应用
+
+- **背单词**（`apps/words`）——主力示例，最能体现设计系统与算法。
+- **备考倒计时**（`apps/gaokao`）——第二个完整应用，同一套 466 圆屏底子。
+- **番茄钟 / 滑动验证**（`apps/tomato`、`apps/swipetest`）——小实验，验证手势与计时交互。
+
+> 各 app 独立可 `aiot release`；`node_modules`、`build`、`dist`、`sign`（签名私钥）均不入库。
 
 ## 一句话背景
 

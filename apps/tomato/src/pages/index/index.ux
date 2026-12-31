@@ -1,0 +1,403 @@
+<template>
+  <div class="page" onswipe="onSwipe">
+
+    <!-- 进度环。弧长 = 当前段已走百分比。颜色跟段类型走：专注=accent，休息=soft -->
+    <progress
+      if="{{ringOn}}"
+      class="ring"
+      type="arc"
+      percent="{{ringPercent}}"
+      style="{{sRing}}">
+    </progress>
+
+    <!-- 录像式专注小点：一颗点贴在文字左边（● 专注中），只在有 run 时出现 -->
+    <div if="{{badgeOn}}" class="badge">
+      <div class="bdot" style="{{sBadgeDot}}"></div>
+      <text class="btxt" style="{{sBadge}}">{{badgeText}}</text>
+    </div>
+
+    <!-- 大时钟 mm : ss。分/秒用 num 字体，冒号单独走系统字体（num.ttf 只含 0-9，没有冒号） -->
+    <div class="clock">
+      <text class="clk-num" style="{{sClockNum}}">{{mm}}</text>
+      <text class="clk-colon" style="{{sClockColon}}">:</text>
+      <text class="clk-num" style="{{sClockNum}}">{{ss}}</text>
+    </div>
+
+    <!-- 轮次 + 今日计数 -->
+    <text class="round" style="{{sRound}}">{{roundLine}}</text>
+
+    <!-- 大胶囊：空闲/暂停=长按开始，运行中=轻点暂停 -->
+    <div class="mainbtn" style="{{sMain}}" onlongpress="onHold" onclick="onTap">
+      <text class="main-t" style="{{sMainT}}">{{mainText}}</text>
+    </div>
+
+    <!-- 小圆：跳过当前段 -->
+    <div if="{{skipOn}}" class="skipbtn" style="{{sSkip}}" onclick="onSkip">
+      <text class="skip-t" style="{{sSkipT}}">跳</text>
+    </div>
+
+    <text class="hint" style="{{sHint}}">{{hint}}</text>
+
+  </div>
+</template>
+
+<script>
+import router from '@system.router'
+import prompt from '@system.prompt'
+import vibrator from '@system.vibrator'
+import { loadScreen } from '../../common/screen.js'
+import { load, save, blank } from '../../common/store.js'
+import { themeOf, INK, tint, SEG_LABEL } from '../../common/palette.js'
+import {
+  rollDay, align, tick, beginRun, resumeRun, pauseRun, skipRun,
+  remainingMs, segPercent, fmtClock
+} from '../../common/timer.js'
+
+const STROKE = 14
+
+export default {
+  private: {
+    ringOn: true,
+    ringPercent: 0,
+    sRing: '',
+    badgeOn: false,
+    badgeText: '',
+    sBadge: '',
+    sBadgeDot: '',
+    mm: '25',
+    ss: '00',
+    sClockNum: '',
+    sClockColon: '',
+    roundLine: '',
+    sRound: '',
+    mainText: '长按开始',
+    sMain: '',
+    sMainT: '',
+    skipOn: false,
+    sSkip: '',
+    sSkipT: '',
+    hint: '',
+    sHint: ''
+  },
+
+  onInit() {
+    this.ringR = Math.floor((466 - STROKE) / 2)
+    // 首帧就有一份完整可画的数据（黑白 · 空闲 · 25:00），不等 storage
+    this.st = blank()
+    this.render()
+    loadScreen((s) => {
+      this.ringR = Math.floor((s.width - STROKE) / 2)
+      this.render()
+    })
+    this.boot()
+  },
+
+  // storage 是唯一真源。每次回前台重读 + 对齐真实时间（退出期间的进度在这还原）
+  boot() {
+    load((st) => {
+      const now = new Date()
+      rollDay(st, now)
+      const a = align(st, now)
+      this.st = st
+      if (a.state === 'finished') {
+        // 退出期间这段已经走完：补记 + 停在下一段边界，回来告诉他
+        save(st)
+        vibrator.vibrate({ mode: 'short' })
+        prompt.showToast({
+          message: a.finished === 'focus' ? '专注已完成 · 今日 ' + st.day.done + ' 轮' : '这段结束了',
+          duration: 1600
+        })
+      }
+      this.render()
+      this.syncTimer()
+    })
+  },
+
+  onShow() {
+    // 从设置页回来，或系统把 app 收回后台又唤起：重新对齐时间
+    if (this.opened) this.boot()
+    this.opened = true
+  },
+
+  onDestroy() {
+    this.clearTimer()
+  },
+
+  isRunning() {
+    const r = this.st.run
+    return !!(r && !r.paused)
+  },
+
+  syncTimer() {
+    if (this.isRunning()) {
+      if (!this.iv) this.iv = setInterval(() => this.onTick(), 1000)
+    } else {
+      this.clearTimer()
+    }
+  },
+
+  clearTimer() {
+    if (this.iv) { clearInterval(this.iv); this.iv = null }
+  },
+
+  onTick() {
+    const now = new Date()
+    const ev = tick(this.st, now)
+    if (ev) {
+      save(this.st)
+      vibrator.vibrate({ mode: ev.finished === 'focus' ? 'long' : 'short' })
+      prompt.showToast({
+        message: ev.finished === 'focus'
+          ? ('专注 · 休息 ' + this.st.dur.s + ' 分钟')
+          : ('休息完 · 继续专注'),
+        duration: 1400
+      })
+    }
+    this.render()
+  },
+
+  render() {
+    const st = this.st
+    const now = new Date()
+    const c = themeOf(st.theme)
+    const run = st.run
+    const seg = run ? run.seg : 'focus'
+    const paused = !!(run && run.paused)
+    const idle = !run
+
+    // ---- 环 ----
+    const rc = seg === 'focus' ? c.accent : c.soft
+    this.ringPercent = segPercent(st, now)
+    this.sRing = 'color: ' + rc +
+      '; layer-color: ' + (idle ? c.ringTrack : (seg === 'focus' ? tint(c.accent, 0.16) : tint(c.soft, 0.14))) +
+      '; radius: ' + this.ringR + 'px; stroke-width: ' + STROKE + 'px;' +
+      ' start-angle: 270deg; total-angle: 360deg;'
+
+    // ---- 专注小点 ----
+    this.badgeOn = !idle
+    if (!idle) {
+      this.badgeText = SEG_LABEL[seg] + (paused ? '·已暂停' : '中')
+      this.sBadge = 'color: ' + rc
+      this.sBadgeDot = 'background-color: ' + rc + '; box-shadow: 0 0 6px 1px ' + tint(rc, 0.4)
+    }
+
+    // ---- 时钟 ----
+    const clock = fmtClock(remainingMs(st, now))
+    this.mm = clock.substring(0, 2)
+    this.ss = clock.substring(3, 5)
+    const numCol = idle ? INK.gray : rc
+    this.sClockNum = 'color: ' + numCol
+    this.sClockColon = 'color: ' + (idle ? INK.dim : tint(rc, 0.55))
+
+    // ---- 轮次 ----
+    const round = run ? run.round : 1
+    this.roundLine = '第 ' + round + ' / ' + st.every + ' 轮 · 今日 ' + st.day.done + ' 轮'
+    this.sRound = 'color: ' + INK.gray
+
+    // ---- 大胶囊 ----
+    if (idle) {
+      this.mainText = '长按开始'
+      this.sMain = 'background-color: ' + tint(c.accent, 0.14) + '; border-color: ' + c.accent
+      this.sMainT = 'color: ' + INK.text
+    } else if (paused) {
+      this.mainText = '长按继续'
+      this.sMain = 'background-color: ' + tint(c.accent, 0.14) + '; border-color: ' + c.accent
+      this.sMainT = 'color: ' + INK.text
+    } else {
+      this.mainText = '轻点暂停'
+      this.sMain = 'background-color: ' + INK.card + '; border-color: ' + INK.chip
+      this.sMainT = 'color: ' + INK.gray
+    }
+
+    // ---- 小圆（跳过）：空闲时没得跳，藏起来 ----
+    this.skipOn = !idle
+    this.sSkip = 'background-color: ' + INK.card + '; border-color: ' + INK.chip
+    this.sSkipT = 'color: ' + INK.gray
+
+    // ---- 底部提示 ----
+    this.hint = idle ? '长按开始专注 · 上滑设置'
+      : (paused ? '长按继续 · 上滑设置' : '轻点暂停 · 上滑设置')
+    this.sHint = 'color: ' + INK.dim
+  },
+
+  // 长按：空闲开始 / 暂停继续
+  onHold() {
+    const st = this.st
+    const now = new Date()
+    if (!st.run) beginRun(st, now)
+    else if (st.run.paused) resumeRun(st, now)
+    else return // 正在跑，长按不动作
+    save(st)
+    vibrator.vibrate({ mode: 'short' })
+    this.render()
+    this.syncTimer()
+  },
+
+  // 轻点：运行中暂停
+  onTap() {
+    const st = this.st
+    if (!st.run || st.run.paused) return
+    pauseRun(st)
+    save(st)
+    vibrator.vibrate({ mode: 'short' })
+    this.render()
+    this.syncTimer()
+  },
+
+  onSkip() {
+    const st = this.st
+    if (!st.run) return
+    const now = new Date()
+    skipRun(st, now)
+    save(st)
+    vibrator.vibrate({ mode: 'short' })
+    prompt.showToast({ message: '已跳过', duration: 900 })
+    this.render()
+    this.syncTimer()
+  },
+
+  onSwipe(e) {
+    if (e.direction === 'up') {
+      router.push({ uri: '/pages/setting', params: { seed: this.st.theme, aod: this.st.aod } })
+    }
+  }
+}
+</script>
+
+<style>
+/* 数字专用字体，只含 0-9。冒号必须走系统字体，别套这个 family。 */
+@font-face {
+  font-family: num;
+  src: url('/common/fonts/num.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.page {
+  position: relative;
+  width: 466px;
+  height: 466px;
+  background-color: #000000;
+}
+
+.ring {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+}
+
+.badge {
+  position: absolute;
+  left: 0px;
+  top: 96px;
+  width: 466px;
+  height: 30px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.bdot {
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+  background-color: #f97316;
+  margin-right: 8px;
+}
+
+.btxt {
+  font-size: 22px;
+  line-height: 30px;
+  color: #f97316;
+}
+
+.clock {
+  position: absolute;
+  left: 0px;
+  top: 150px;
+  width: 466px;
+  height: 166px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.clk-num {
+  font-family: num;
+  font-size: 150px;
+  line-height: 166px;
+  color: #ffffff;
+}
+
+.clk-colon {
+  font-size: 110px;
+  line-height: 166px;
+  margin-left: 6px;
+  margin-right: 6px;
+  color: #636366;
+}
+
+.round {
+  position: absolute;
+  left: 0px;
+  top: 128px;
+  width: 466px;
+  text-align: center;
+  font-size: 22px;
+  color: #8e8e93;
+}
+
+.mainbtn {
+  position: absolute;
+  left: 60px;
+  top: 344px;
+  width: 250px;
+  height: 58px;
+  border-radius: 29px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #f97316;
+  background-color: rgba(249,115,22,0.14);
+  align-items: center;
+  justify-content: center;
+}
+
+.main-t {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.skipbtn {
+  position: absolute;
+  left: 326px;
+  top: 346px;
+  width: 54px;
+  height: 54px;
+  border-radius: 27px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #2c2c2e;
+  background-color: #1c1c1e;
+  align-items: center;
+  justify-content: center;
+}
+
+.skip-t {
+  font-size: 22px;
+  font-weight: bold;
+  color: #8e8e93;
+}
+
+.hint {
+  position: absolute;
+  left: 0px;
+  top: 300px;
+  width: 466px;
+  text-align: center;
+  font-size: 19px;
+  color: #636366;
+}
+</style>

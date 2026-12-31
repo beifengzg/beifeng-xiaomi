@@ -1,0 +1,10 @@
+<script>
+export default {
+  onCreate() {
+    console.log('[gaokao] app created')
+  },
+  onDestroy() {
+    console.log('[gaokao] app destroyed')
+  }
+}
+</script>

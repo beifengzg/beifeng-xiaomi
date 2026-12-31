@@ -1,0 +1,444 @@
+<template>
+  <div class="page" onswipe="onSwipe">
+
+    <!-- ================= 第一步：选目标类型 ================= -->
+    <!-- 高一 / 高二 / 高三 点一下就写完返回（高考全国都是 6 月 7 日，没什么好挑的）。
+         中考 / 单招 才进第二步。全程零打字。 -->
+    <div if="{{showStep1}}" class="layer">
+      <text class="title">选一个目标</text>
+      <text class="sub">之后在设置页还能改</text>
+
+      <div for="{{ r in rows }}" class="row" style="{{ r.st }}" onclick="tapGoal($idx)">
+        <text class="row-l" style="{{ r.ls }}">{{ r.label }}</text>
+        <text class="row-r" style="{{ r.rs }}">{{ r.note }}</text>
+      </div>
+    </div>
+
+    <!-- ================= 第二步：定日子（只有中考 / 单招走到这） ================= -->
+    <!-- 中间一个框显示当前值，左右各一颗 ±。月份 1~12 随便转，日子钳在当月最后一天。
+         到顶就按不动（不震动、不变数），跟首页那两颗按钮一个脾气。
+         两行不叠 class：LVGL 上多 class 的属性覆盖顺序没有保证，位置写死在各自的 class 里。 -->
+    <div if="{{showStep2}}" class="layer">
+      <text class="title2">{{title2}}</text>
+      <text class="preview" style="{{sPrev}}">{{preview}}</text>
+
+      <div class="prow-m">
+        <div class="pm" onclick="monthDown"><text class="pm-t" style="{{sSign}}">−</text></div>
+        <div class="pv" style="{{sMVal}}"><text class="pv-t">{{monthText}}</text></div>
+        <div class="pm" onclick="monthUp"><text class="pm-t" style="{{sSign}}">+</text></div>
+      </div>
+
+      <div class="prow-d">
+        <div class="pm" onclick="dayDown"><text class="pm-t" style="{{sSign}}">−</text></div>
+        <div class="pv" style="{{sDVal}}"><text class="pv-t">{{dayText}}</text></div>
+        <div class="pm" onclick="dayUp"><text class="pm-t" style="{{sSign}}">+</text></div>
+      </div>
+
+      <div class="ok" style="{{sOk}}" onclick="confirmDay">
+        <text class="ok-t">就定这天</text>
+      </div>
+    </div>
+
+  </div>
+</template>
+
+<script>
+import router from '@system.router'
+import vibrator from '@system.vibrator'
+import prompt from '@system.prompt'
+import { load, save, blank } from '../../common/store.js'
+import { themeOf, INK, tint } from '../../common/palette.js'
+import { daysBetween, formatTarget } from '../../common/datecalc.js'
+import { GOALS, DEFAULT_GOAL, goalOf, pickDate, packDate, unpackDate, monthsOf, stepMonth, stepDay } from '../../common/goal.js'
+
+// 布局全在这几个常量里。圆屏的可用半径 233，越靠近上下边缘能放的宽度越小，
+// 所以每一块都按「外接矩形角点到圆心的距离」逐个核过，最大 183（第一步最后一行、
+// 第二步「就定这天」那两个角），留了 50px 的余量。宽高在 class 里，
+// 这里只管间距和起点。改尺寸必须重算。
+const ROW_W = 236
+const ROW_PITCH = 52
+const ROW_TOP = 116
+
+export default {
+  private: {
+    showStep1: true,
+    showStep2: false,
+    title2: '',
+    preview: '',
+    monthText: '',
+    dayText: '',
+    rows: [],
+    sPrev: '',
+    sMVal: '',
+    sDVal: '',
+    sSign: '',
+    sOk: '',
+    // 从首页带过来的当前主题，首帧就能用对强调色，不用等这一页自己读档
+    seed: ''
+  },
+
+  onInit() {
+    this.st = null
+    this.key = DEFAULT_GOAL
+    // 6 月 15 日：中考最常见的日子，也是没读过档时的兜底值。
+    // 第二步真正显示什么，由 tapGoal / restore 决定
+    this.selMonth = 5
+    this.selDay = 15
+    // 这一页所有数字都能同步算出来，首帧就是最终样子。
+    // storage 回来只做两件事：回填已选目标、拿到主题色。
+    this.paint()
+    load((st) => {
+      this.st = st
+      this.restore()
+      this.paint()
+    })
+  },
+
+  // 从存档回填：已经在中考 / 单招 上，就把月和对回那天
+  restore() {
+    const st = this.st
+    if (!st) return
+    this.key = goalOf(st.g).key
+    const d = unpackDate(st.d)
+    if (!d) return
+    if (!goalOf(this.key).pick) return
+    this.selMonth = d.getMonth()
+    this.selDay = d.getDate()
+  },
+
+  // 当前挑中的那一天。没读过档也能算，永远不返回 undefined
+  picked() {
+    return pickDate(this.key, new Date(), this.selMonth, this.selDay)
+  },
+
+  paint() {
+    const c = themeOf(this.st ? this.st.theme : this.seed)
+    const now = new Date()
+    const cur = this.st ? goalOf(this.st.g).key : DEFAULT_GOAL
+
+    // ---- 第一步 ----
+    const rows = []
+    for (let i = 0; i < GOALS.length; i += 1) {
+      const g = GOALS[i]
+      const d = pickDate(g.key, now, g.defMonth, g.defDay)
+      const on = g.key === cur
+      rows.push({
+        label: g.label,
+        // 年级类直接算出那天给他看，中考 / 单招 只说时间框架。
+        // 数字全走系统字体：num.ttf 里只有 0-9，混了中文就是豆腐块
+        note: g.pick ? g.note : formatTarget(d),
+        st: 'left: ' + Math.round((466 - ROW_W) / 2) + 'px; top: ' + (ROW_TOP + i * ROW_PITCH) + 'px;' +
+          ' background-color: ' + (on ? tint(c.accent, 0.16) : INK.card) +
+          '; border-color: ' + (on ? c.accent : '#2c2c2e'),
+        ls: 'color: ' + (on ? c.accent : INK.text),
+        rs: 'color: ' + (g.pick ? INK.dim : INK.gray)
+      })
+    }
+    this.rows = rows
+
+    // ---- 第二步 ----
+    const g = goalOf(this.key)
+    this.title2 = g.label + ' · 选考试那天'
+    const d = this.picked()
+    // 框里显示的是钳过以后的真实日期（2 月按到 30 只会停在月末），
+    // 跟下面预览、跟最后存进去的那个 8 位数永远是同一天
+    this.monthText = (d.getMonth() + 1) + '月'
+    this.dayText = d.getDate() + '日'
+    this.sSign = 'color: ' + c.soft
+    const box = 'border-color: ' + c.accent
+    this.sMVal = box
+    this.sDVal = box
+
+    const left = daysBetween(now, d)
+    this.preview = formatTarget(d) + ' · ' + (left <= 0 ? '就在今天' : '还有 ' + left + ' 天')
+    this.sPrev = 'color: ' + INK.text
+    this.sOk = 'background-color: ' + tint(c.accent, 0.14) + '; border-color: ' + c.accent
+  },
+
+  // 高考那三个一下走完；中考 / 单招 进第二步
+  tapGoal(idx) {
+    const g = GOALS[idx]
+    if (!g) return
+    if (!this.st) {
+      prompt.showToast({ message: '正在读存档 · 稍等', duration: 1000 })
+      return
+    }
+    if (g.pick) {
+      this.key = g.key
+      // 存档里那天正好落在这一考试的框架月份内（改目标重进来），就沿用；
+      // 否则回到框架的第一个月 + 默认日子。年份不回填，由 pickDate 重新顺延
+      const cur = unpackDate(this.st.d)
+      const keep = !!cur && monthsOf(g.key).indexOf(cur.getMonth()) >= 0
+      this.selMonth = keep ? cur.getMonth() : g.defMonth
+      this.selDay = keep ? cur.getDate() : g.defDay
+      this.showStep1 = false
+      this.showStep2 = true
+      this.paint()
+      vibrator.vibrate({ mode: 'short' })
+      return
+    }
+    this.write(g.key, pickDate(g.key, new Date()))
+  },
+
+  // 月份在 1~12 里转圈：单招各省时间差得远，中考也有人提前，钳死框架不如让他转。
+  // 换完月钳一次日子（31 号退到 2 月就停在月末），框里显示的即最终结果
+  monthUp() {
+    this.stepM(1)
+  },
+
+  monthDown() {
+    this.stepM(-1)
+  },
+
+  stepM(dir) {
+    this.selMonth = stepMonth(this.selMonth, dir)
+    const d = this.picked()
+    this.selDay = d.getDate()
+    vibrator.vibrate({ mode: 'short' })
+    this.paint()
+  },
+
+  // 日子逐日加减，不跨月。按到头上就什么都不做 —— 不震动、不变数，
+  // 跟首页那两颗按钮一样，按不动本身就是反馈
+  dayUp() {
+    this.stepD(1)
+  },
+
+  dayDown() {
+    this.stepD(-1)
+  },
+
+  stepD(dir) {
+    const cur = this.picked()
+    const n = stepDay(cur.getFullYear(), cur.getMonth(), cur.getDate(), dir)
+    if (n === cur.getDate()) return
+    this.selDay = n
+    vibrator.vibrate({ mode: 'short' })
+    this.paint()
+  },
+
+  confirmDay() {
+    if (!this.st) {
+      prompt.showToast({ message: '正在读存档 · 稍等', duration: 1000 })
+      return
+    }
+    this.write(this.key, this.picked())
+  },
+
+  // 写盘成功才返回。写不成就留在这，别让他以为设好了
+  write(key, date) {
+    const st = this.st || blank()
+    st.g = key
+    st.d = packDate(date)
+    this.st = st
+    save(st, (ok) => {
+      if (!ok) {
+        prompt.showToast({ message: '没存住 · 再点一次', duration: 1400 })
+        return
+      }
+      vibrator.vibrate({ mode: 'short' })
+      prompt.showToast({
+        message: goalOf(key).label + ' · ' + formatTarget(date),
+        duration: 1200
+      })
+      router.back()
+    })
+  },
+
+  onSwipe(e) {
+    // 第二步下拉退回类型；第一步下拉等于跳过，直接回首页（默认就是高三）
+    if (e.direction === 'down') {
+      if (this.showStep2) {
+        this.showStep2 = false
+        this.showStep1 = true
+        this.paint()
+        return
+      }
+      router.back()
+    }
+  }
+}
+</script>
+
+<style>
+.page {
+  position: relative;
+  width: 466px;
+  height: 466px;
+  background-color: #000000;
+}
+
+.layer {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+}
+
+.title {
+  position: absolute;
+  left: 0px;
+  top: 58px;
+  width: 466px;
+  height: 30px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 30px;
+  color: #ffffff;
+}
+
+.title2 {
+  position: absolute;
+  left: 0px;
+  top: 74px;
+  width: 466px;
+  height: 28px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 28px;
+  color: #ffffff;
+}
+/* 第二步的标题不跟 .title 叠 class：LVGL 上多个 class 的属性覆盖顺序没有保证，
+   一个 class 写全一份，代价是重复 8 行，比真机上跳位置划算 */
+
+.sub {
+  position: absolute;
+  left: 0px;
+  top: 92px;
+  width: 466px;
+  height: 20px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 20px;
+  color: #636366;
+}
+
+.preview {
+  position: absolute;
+  left: 0px;
+  top: 112px;
+  width: 466px;
+  height: 26px;
+  text-align: center;
+  font-size: 20px;
+  line-height: 26px;
+  color: #ffffff;
+}
+
+.row {
+  position: absolute;
+  width: 236px;
+  height: 48px;
+  border-radius: 24px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #2c2c2e;
+  background-color: #1c1c1e;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row-l {
+  font-size: 24px;
+  font-weight: bold;
+  margin-left: 18px;
+  color: #ffffff;
+}
+
+.row-r {
+  font-size: 15px;
+  margin-right: 16px;
+  color: #8e8e93;
+}
+
+/* ---------- 第二步：± 加减行 ----------
+   一行三块：56 圆 + 12 间隙 + 140 框 + 12 间隙 + 56 圆 = 276，居中后 left = 95。
+   最外的角点 (371,152) 到圆心 158，(95,300) 到圆心 153，环内沿 218，余量很大。
+   两行的位置写死在各自 class 里，不靠行内串 —— 这一页首帧就要是最终样子 */
+.prow-m {
+  position: absolute;
+  left: 95px;
+  top: 152px;
+  width: 276px;
+  height: 64px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.prow-d {
+  position: absolute;
+  left: 95px;
+  top: 236px;
+  width: 276px;
+  height: 64px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.pm {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #2c2c2e;
+  background-color: #1c1c1e;
+  align-items: center;
+  justify-content: center;
+}
+
+.pm-t {
+  font-size: 34px;
+  font-weight: bold;
+  line-height: 40px;
+  color: #8fc2ff;
+}
+
+.pv {
+  width: 140px;
+  height: 64px;
+  margin-left: 12px;
+  margin-right: 12px;
+  border-radius: 18px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #0a84ff;
+  background-color: #1c1c1e;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 框里带「月」「日」两个汉字，绝不能套 font-family: num（那字体只含 0-9） */
+.pv-t {
+  font-size: 30px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.ok {
+  position: absolute;
+  left: 133px;
+  top: 330px;
+  width: 200px;
+  height: 56px;
+  border-radius: 28px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #0a84ff;
+  background-color: rgba(10,132,255,0.14);
+  justify-content: center;
+  align-items: center;
+}
+
+.ok-t {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+}
+</style>

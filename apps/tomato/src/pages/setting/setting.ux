@@ -1,0 +1,237 @@
+<template>
+  <div class="page" onswipe="onSwipe">
+
+    <text class="title">设置</text>
+
+    <text class="label">主题色</text>
+    <div class="dots">
+      <div for="{{d in dots}}" class="dot" style="{{ d.st }}" onclick="pickTheme($idx)"></div>
+    </div>
+
+    <!-- 每行：左边标签，右边一颗可点的值。点值 = 循环切预设，全程不打字 -->
+    <text class="row-l r1">专注时长</text>
+    <div class="chip c1" style="{{sF}}" onclick="cycle('f')"><text class="chip-t">{{fVal}}</text></div>
+
+    <text class="row-l r2">短休时长</text>
+    <div class="chip c2" style="{{sS}}" onclick="cycle('s')"><text class="chip-t">{{sVal}}</text></div>
+
+    <text class="row-l r3">长休时长</text>
+    <div class="chip c3" style="{{sL}}" onclick="cycle('l')"><text class="chip-t">{{lVal}}</text></div>
+
+    <text class="row-l r4">长休间隔</text>
+    <div class="chip c4" style="{{sE}}" onclick="cycle('e')"><text class="chip-t">{{eVal}}</text></div>
+
+    <text class="row-l r5">AOD 画面</text>
+    <div class="chip c5" style="{{sA}}" onclick="cycle('a')"><text class="chip-t">{{aVal}}</text></div>
+
+    <div class="done" onclick="finish">
+      <text class="done-t">完成</text>
+    </div>
+
+  </div>
+</template>
+
+<script>
+import router from '@system.router'
+import vibrator from '@system.vibrator'
+import prompt from '@system.prompt'
+import { load, save, blank } from '../../common/store.js'
+import { ORDER, THEMES, themeOf, INK, tint } from '../../common/palette.js'
+
+// 预设档位：点一下跳到下一档，够用就行，不做输入框
+const PRESET = {
+  f: [15, 20, 25, 30, 45],
+  s: [3, 5, 10],
+  l: [10, 15, 20, 30],
+  e: [2, 3, 4, 6]
+}
+const AODS = ['off', 'hollow', 'ring']
+const AOD_NAME = { off: '关', hollow: '空心', ring: '纯环' }
+
+export default {
+  private: {
+    dots: [],
+    fVal: '25 分',
+    sVal: '5 分',
+    lVal: '15 分',
+    eVal: '4 轮',
+    aVal: '关',
+    sF: '', sS: '', sL: '', sE: '', sA: '',
+    seed: '',
+    aod: ''
+  },
+
+  onInit() {
+    this.st = blank()
+    if (this.seed && THEMES[this.seed]) this.st.theme = this.seed
+    if (this.aod === 'off' || this.aod === 'hollow' || this.aod === 'ring') this.st.aod = this.aod
+    this.draw()
+    load((st) => {
+      this.st = st
+      this.draw()
+    })
+  },
+
+  draw() {
+    const st = this.st
+    const c = themeOf(st.theme)
+
+    const ds = []
+    for (let i = 0; i < ORDER.length; i += 1) {
+      const key = ORDER[i]
+      const on = key === st.theme
+      ds.push({
+        st: 'background-color: ' + THEMES[key].accent +
+          '; border-color: ' + (on ? INK.text : INK.card)
+      })
+    }
+    this.dots = ds
+
+    this.fVal = st.dur.f + ' 分'
+    this.sVal = st.dur.s + ' 分'
+    this.lVal = st.dur.l + ' 分'
+    this.eVal = '每 ' + st.every + ' 轮'
+    this.aVal = AOD_NAME[st.aod] || '关'
+
+    const chip = (on) => 'background-color: ' + (on ? tint(c.accent, 0.18) : INK.card) +
+      '; border-color: ' + (on ? c.accent : '#2c2c2e')
+    this.sF = chip(true); this.sS = chip(true); this.sL = chip(true)
+    this.sE = chip(true); this.sA = chip(st.aod !== 'off')
+  },
+
+  cycle(kind) {
+    const st = this.st
+    if (kind === 'a') {
+      const i = AODS.indexOf(st.aod)
+      st.aod = AODS[(i < 0 ? 0 : i + 1) % AODS.length]
+    } else {
+      const cur = kind === 'e' ? st.every : st.dur[kind]
+      const arr = PRESET[kind]
+      let idx = arr.indexOf(cur)
+      idx = idx < 0 ? 0 : (idx + 1) % arr.length
+      if (kind === 'e') st.every = arr[idx]
+      else st.dur[kind] = arr[idx]
+    }
+    vibrator.vibrate({ mode: 'short' })
+    save(st, (ok) => { if (!ok) prompt.showToast({ message: '存储写入失败', duration: 1200 }) })
+    this.draw()
+  },
+
+  pickTheme(idx) {
+    const k = ORDER[idx]
+    if (!this.st || !k || k === this.st.theme) return
+    this.st.theme = k
+    vibrator.vibrate({ mode: 'short' })
+    save(this.st, (ok) => { if (!ok) prompt.showToast({ message: '存储写入失败', duration: 1200 }) })
+    this.draw()
+  },
+
+  finish() {
+    router.back()
+  },
+
+  onSwipe(e) {
+    if (e.direction === 'down') router.back()
+  }
+}
+</script>
+
+<style>
+.page {
+  position: relative;
+  width: 466px;
+  height: 466px;
+  background-color: #000000;
+}
+
+.title {
+  position: absolute;
+  left: 0px;
+  top: 22px;
+  width: 466px;
+  height: 40px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.label {
+  position: absolute;
+  left: 40px;
+  top: 74px;
+  width: 200px;
+  font-size: 22px;
+  color: #8e8e93;
+}
+
+.dots {
+  position: absolute;
+  left: 40px;
+  top: 106px;
+  width: 386px;
+  height: 40px;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  border-width: 3px;
+  border-style: solid;
+}
+
+.row-l {
+  position: absolute;
+  left: 40px;
+  width: 200px;
+  font-size: 24px;
+  color: #e5e5ea;
+}
+
+.chip {
+  position: absolute;
+  left: 250px;
+  width: 176px;
+  height: 40px;
+  border-radius: 20px;
+  border-width: 2px;
+  border-style: solid;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 五行各自的纵向位置。rN 只写 top、row-l 只写左/宽/字，属性不重叠，
+   所以多 class 谁盖谁都不影响（LVGL 多 class 顺序不保证的老坑，见笔记） */
+.r1 { top: 162px; } .c1 { top: 156px; }
+.r2 { top: 206px; } .c2 { top: 200px; }
+.r3 { top: 250px; } .c3 { top: 244px; }
+.r4 { top: 294px; } .c4 { top: 288px; }
+.r5 { top: 338px; } .c5 { top: 332px; }
+
+.chip-t {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.done {
+  position: absolute;
+  left: 158px;
+  top: 388px;
+  width: 150px;
+  height: 46px;
+  border-radius: 23px;
+  background-color: #2c2c2e;
+  justify-content: center;
+  align-items: center;
+}
+
+.done-t {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+}
+</style>
