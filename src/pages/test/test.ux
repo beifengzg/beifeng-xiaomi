@@ -1,0 +1,408 @@
+<template>
+  <div class="page" onswipe="onSwipe">
+    <progress if="{{mode!=='done'}}" class="ring" type="arc" percent="{{percent}}" style="{{sRing}}"></progress>
+    <progress if="{{mode==='done'}}" class="ring" type="arc" percent="100" style="{{sRingDone}}"></progress>
+
+    <text if="{{ready && mode!=='done'}}" class="kicker">{{kicker}}</text>
+
+    <!-- 两屏共用同一组钉死的槽位：题面时中文落在下面那行，答案时词落在上面那行 -->
+    <div if="{{card}}" class="slot s-sub"><text class="sub">{{sub}}</text></div>
+    <div if="{{mode==='ask'}}" class="slot s-word"><text class="hint2">心里拼一遍</text></div>
+    <div if="{{mode==='answer'}}" class="slot s-word"><text class="word" style="{{sWord}}">{{word}}</text></div>
+    <div if="{{mode==='ask'}}" class="slot s-rec"><text class="rec" style="{{sRec}}">{{rec}}</text></div>
+    <div if="{{mode==='answer'}}" class="slot s-rec"><text class="rec-dim" style="{{sRec}}">{{rec}}</text></div>
+
+    <!-- 弧钮删了，改成左右滑动。左 = 看答案 / 答对，右 = 上一题 / 不会 -->
+    <text if="{{mode==='ask'}}" class="swipehint">左滑看答案 · 右滑上一题</text>
+    <text if="{{mode==='answer'}}" class="swipehint">左滑答对 · 右滑不会</text>
+
+    <div if="{{mode==='empty'}}" class="stack">
+      <text class="hint">今天没有可测的词</text>
+      <text class="hint2b">先把当天的新词背完</text>
+    </div>
+
+    <div if="{{mode==='done'}}" class="stack">
+      <text class="done-title">测完了</text>
+      <text class="done-big">{{right}}</text>
+      <text class="done-lab">答对 / {{total}} 题</text>
+      <text class="done-stat">错的 {{wrong}} 个已进生词本</text>
+      <div class="btn-main" onclick="onBrowse">
+        <text class="btn-main-t">查看这批词</text>
+      </div>
+      <div class="btn-ghost" onclick="onBack">
+        <text class="btn-ghost-t">返回</text>
+      </div>
+    </div>
+
+    <div if="{{!ready}}" class="stack">
+      <text class="hint">载入中</text>
+    </div>
+  </div>
+</template>
+
+<style>
+/* 和背诵页同一套几何：正文带 288 宽（x 89..377），底边到 y=292，
+   弧钮占掉左右两侧 y>=228。见 src/common/layout.js */
+.page {
+  position: relative;
+  width: 466px;
+  height: 466px;
+  background-color: #000000;
+}
+
+.ring {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+  transform: rotate(-90deg);
+}
+
+.kicker {
+  position: absolute;
+  left: 125px;
+  top: 48px;
+  width: 216px;
+  height: 24px;
+  font-size: 18px;
+  color: #8e8e93;
+  text-align: center;
+  lines: 1;
+}
+
+.slot {
+  position: absolute;
+  justify-content: center;
+  align-items: center;
+}
+
+.s-sub {
+  left: 113px;
+  top: 74px;
+  width: 240px;
+  height: 22px;
+}
+
+.s-word {
+  left: 89px;
+  top: 100px;
+  width: 288px;
+  height: 84px;
+}
+
+.s-rec {
+  left: 89px;
+  top: 210px;
+  width: 288px;
+  height: 82px;
+}
+
+.sub {
+  width: 240px;
+  font-size: 17px;
+  color: #636366;
+  text-align: center;
+  lines: 1;
+}
+
+.word {
+  width: 288px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  lines: 1;
+}
+
+.rec {
+  width: 288px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  lines: 1;
+}
+
+.rec-dim {
+  width: 288px;
+  color: #8e8e93;
+  text-align: center;
+  lines: 1;
+}
+
+.hint2 {
+  width: 288px;
+  font-size: 21px;
+  color: #636366;
+  text-align: center;
+  lines: 1;
+}
+
+.hint {
+  font-size: 26px;
+  color: #ffffff;
+  lines: 1;
+}
+
+.hint2b {
+  font-size: 19px;
+  color: #636366;
+  margin-top: 10px;
+  lines: 1;
+}
+
+.swipehint {
+  position: absolute;
+  left: 113px;
+  top: 330px;
+  width: 240px;
+  font-size: 17px;
+  color: #636366;
+  text-align: center;
+  lines: 1;
+}
+
+.stack {
+  position: absolute;
+  left: 101px;
+  top: 76px;
+  width: 264px;
+  height: 314px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.done-title {
+  font-size: 30px;
+  font-weight: bold;
+  color: #ffffff;
+  lines: 1;
+}
+
+.done-big {
+  font-size: 84px;
+  font-weight: bold;
+  color: #ffffff;
+  lines: 1;
+}
+
+.done-lab {
+  font-size: 22px;
+  color: #8e8e93;
+  margin-top: -4px;
+  lines: 1;
+}
+
+.done-stat {
+  font-size: 21px;
+  color: #ffffff;
+  margin-top: 4px;
+  lines: 1;
+}
+
+.btn-main {
+  width: 252px;
+  height: 58px;
+  border-radius: 29px;
+  background-color: #0a84ff;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.btn-main-t {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.btn-ghost {
+  width: 252px;
+  height: 46px;
+  border-radius: 23px;
+  background-color: #1c1c1e;
+  border-width: 2px;
+  border-color: #3a3a3c;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.btn-ghost-t {
+  font-size: 22px;
+  color: #8e8e93;
+}
+</style>
+
+<script>
+import router from '@system.router'
+import vibrator from '@system.vibrator'
+import * as store from '../../common/store.js'
+import * as queue from '../../common/queue.js'
+import { F, wordByNo } from '../../common/words.js'
+import { nextStage } from '../../common/srs.js'
+import { dayNos } from '../../common/plan.js'
+import { wordPx, recPx } from '../../common/layout.js'
+
+const ACCENT = '#0a84ff'
+const OK = '#34c759'
+
+export default {
+  private: {
+    ready: false,
+    mode: 'ask',
+    card: false,
+    percent: 0,
+    kicker: '',
+    sub: '',
+    word: '',
+    rec: '',
+    right: 0,
+    wrong: 0,
+    total: 0,
+    sWord: '',
+    sRec: '',
+    sRing: '',
+    sRingDone: ''
+  },
+
+  onInit() {
+    this.sRing = 'color:' + ACCENT + ';radius:226px;stroke-width:12px'
+    this.sRingDone = 'color:' + OK + ';radius:226px;stroke-width:12px'
+    this.refresh()
+  },
+
+  onShow() { if (this.ready) this.refresh() },
+  onHide() { store.flush() },
+  onDestroy() { store.flush() },
+
+  refresh() {
+    store.load((st) => {
+      const td = store.today()
+      const q = queue.build(st, td, st.td)
+      this.ready = true
+      this.st = st
+      this.td = td
+      // 测的就是「今天该背那批词」。复习日没有新词，就测上一批
+      let list = q.learn.length ? q.learn : dayNos(q.pd - 1, st.td)
+      if (!list.length) list = dayNos(q.pd, st.td)
+      this.list = list
+      this.total = list.length
+      this.at = 0
+      this.right = 0
+      this.wrong = 0
+      this.pd = q.pd
+      this.kicker = '测试 · 第 ' + Math.ceil(this.pd / 7) + ' 周期'
+      if (!list.length) { this.mode = 'empty'; this.card = false; return }
+      this.mode = 'ask'
+      this.show()
+    })
+  },
+
+  show() {
+    const no = this.list[this.at]
+    const item = wordByNo(no)
+    if (!item) { this.advance(1); return }
+    const r = item.r
+    this.word = r[F.W]
+    this.rec = r[F.REC]
+    this.sWord = 'font-size:' + wordPx(this.word.length) + 'px'
+    this.sRec = 'font-size:' + recPx(this.rec.length) + 'px'
+    this.card = true
+    this.sub = '第 ' + (this.at + 1) + '/' + this.total + ' · 答错进生词本'
+    this.percent = Math.round((this.at / this.total) * 100)
+  },
+
+  tap() {
+    try { vibrator.vibrate({ mode: 'short' }) } catch (e) { /* 无震动不影响 */ }
+  },
+
+  onPrev() {
+    this.tap()
+    if (this.at > 0) { this.at -= 1; this.mode = 'ask'; this.show() }
+  },
+
+  onPeek() {
+    this.tap()
+    this.mode = 'answer'
+  },
+
+  onRight() {
+    const no = this.list[this.at]
+    this.tap()
+    this.right += 1
+    // 答对也走记忆曲线：这一轮过了就往后推
+    store.commitWord(no, nextStage(this.st.stages[no - 1], queue.isStar(no)), this.td)
+    this.st.stages[no - 1] = nextStage(this.st.stages[no - 1], queue.isStar(no))
+    this.st.lasts[no - 1] = this.td
+    this.advance(1)
+  },
+
+  onWrong() {
+    const no = this.list[this.at]
+    this.tap()
+    this.wrong += 1
+    store.commitWord(no, 1, this.td)
+    this.st.stages[no - 1] = 1
+    this.st.lasts[no - 1] = this.td
+    // 答错的直接收进生词本，之后在「平时背」里单独过
+    if (this.st.marks[no - 1] !== 1) {
+      store.commitMark(no, true)
+      this.st.marks[no - 1] = 1
+    }
+    this.advance(1)
+  },
+
+  advance(dir) {
+    const st = this.st
+    st.st = queue.afterAction(st, this.td)
+    st.la = this.td
+    store.saveSoon({ st: st.st, la: this.td })
+    this.at += dir
+    if (this.at >= this.total) {
+      store.flush()
+      this.card = false
+      this.mode = 'done'
+      this.percent = 100
+      return
+    }
+    this.mode = 'ask'
+    this.show()
+  },
+
+  // 左右滑动。左 = 看答案 / 答对，右 = 上一题 / 不会。完成 / 空屏不响应
+  onSwipe(ev) {
+    const d = ev && ev.direction
+    if (this.mode === 'ask') {
+      if (d === 'left') this.onPeek()
+      else if (d === 'right') this.onPrev()
+    } else if (this.mode === 'answer') {
+      if (d === 'left') this.onRight()
+      else if (d === 'right') this.onWrong()
+    }
+  },
+
+  // 测完从这批词第一个开始翻。书签写盘再跳，翻阅页自己读
+  onBrowse() {
+    this.tap()
+    store.flush()
+    const self = this
+    store.saveMeta({ bk: this.list && this.list.length ? this.list[0] : 1, br: 1 }, () => {
+      try {
+        router.push({ uri: '/pages/browse' })
+      } catch (e) {
+        console.error('[words] router.push failed /pages/browse')
+      }
+    })
+  },
+
+  onBack() {
+    this.tap()
+    try {
+      router.back()
+    } catch (e) {
+      console.error('[words] router.back failed')
+    }
+  }
+}
+</script>

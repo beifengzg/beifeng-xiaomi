@@ -1,0 +1,182 @@
+<template>
+  <div class="page">
+    <progress class="ring" type="arc" percent="{{percent}}" style="{{sRing}}"></progress>
+
+    <div class="stack">
+      <!-- storage 是异步的，回调没来之前先把这块占位画出来 -->
+      <text if="{{!ready}}" class="kicker">背单词</text>
+      <text if="{{!ready}}" class="hint">载入中</text>
+
+      <div if="{{ready}}" class="body">
+        <text class="kicker">已背 {{learned}} / {{totalWords}} · 连续 {{streak}} 天</text>
+
+        <div class="menu">
+          <div class="mrow" onclick="goStudy">
+            <text class="mrow-t">背诵</text>
+            <text class="mrow-s">{{todayText}}</text>
+          </div>
+          <div class="mrow" onclick="goTest">
+            <text class="mrow-t">测试</text>
+            <text class="mrow-s">按天自测</text>
+          </div>
+          <div class="mrow" onclick="goSetting">
+            <text class="mrow-t">设置</text>
+            <text class="mrow-s">{{totalDays}} 天</text>
+          </div>
+        </div>
+
+        <text class="foot">{{cycleText}}</text>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style>
+/* 466 圆屏，环 r=226、描边 12 → 环内缘 220。正文带取 264 宽、306 高（角点 199.9），
+   和设置页同一套。上一版这里写的是 336×400，角点 222.9 已经压到环上。 */
+.page {
+  position: relative;
+  width: 466px;
+  height: 466px;
+  background-color: #000000;
+}
+
+.ring {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+  transform: rotate(-90deg);
+}
+
+.stack {
+  position: absolute;
+  left: 101px;
+  top: 80px;
+  width: 264px;
+  height: 306px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.body {
+  flex-direction: column;
+  align-items: center;
+  width: 264px;
+}
+
+.kicker {
+  font-size: 18px;
+  color: #8e8e93;
+  lines: 1;
+}
+
+.hint {
+  font-size: 24px;
+  color: #636366;
+  margin-top: 30px;
+}
+
+.menu {
+  flex-direction: column;
+  align-items: center;
+  width: 264px;
+  margin-top: 8px;
+}
+
+.mrow {
+  width: 264px;
+  height: 62px;
+  border-radius: 20px;
+  background-color: #1c1c1e;
+  border-width: 2px;
+  border-color: #3a3a3c;
+  align-items: center;
+  padding-left: 18px;
+  padding-right: 18px;
+  margin-top: 10px;
+}
+
+.mrow-t {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.mrow-s {
+  font-size: 16px;
+  color: #8e8e93;
+  flex: 1;
+  text-align: right;
+}
+
+.foot {
+  font-size: 17px;
+  color: #636366;
+  margin-top: 12px;
+  lines: 1;
+}
+</style>
+
+<script>
+import router from '@system.router'
+import * as store from '../../common/store.js'
+import * as queue from '../../common/queue.js'
+import { TOTAL as WORDS } from '../../data/meta.js'
+import { planOf, isReviewDay } from '../../common/plan.js'
+
+export default {
+  private: {
+    ready: false,
+    percent: 0,
+    learned: 0,
+    streak: 0,
+    totalWords: WORDS,
+    totalDays: 84,
+    todayText: '',
+    cycleText: '',
+    sRing: ''
+  },
+
+  onInit() {
+    this.sRing = 'color:#4a5568;radius:226px;stroke-width:12px'
+    this.refresh()
+  },
+
+  onShow() {
+    if (this.ready) this.refresh()
+  },
+
+  refresh() {
+    store.load((st) => {
+      const td = store.today()
+      const total = st.td
+      const q = queue.build(st, td, total)
+      const p = planOf(total)
+      this.ready = true
+      this.totalDays = p.total
+      this.learned = queue.learnedCount(st)
+      this.streak = queue.streakNow(st, td)
+      this.percent = Math.round((this.learned / WORDS) * 100)
+      this.todayText = '今天 ' + (q.review.length + q.learn.length) + ' 个'
+      const cyc = Math.ceil(q.pd / 7)
+      this.cycleText = isReviewDay(q.pd)
+        ? '第 ' + cyc + ' 周期 · 今天是复习日'
+        : '第 ' + cyc + ' 周期 · 每天 ' + p.perDay + ' 个新词'
+    })
+  },
+
+  go(uri) {
+    try {
+      router.push({ uri })
+    } catch (e) {
+      console.error('[words] router.push failed ' + uri)
+    }
+  },
+  goStudy() { this.go('/pages/study') },
+  goTest() { this.go('/pages/test') },
+  goSetting() { this.go('/pages/setting') }
+}
+</script>

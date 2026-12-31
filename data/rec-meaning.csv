@@ -1,0 +1,2381 @@
+﻿no,day,list,word,star,词性,背这个意思,源词性,例句,例句注释,提示
+1,1,1,look,★,v.,看,v.,"look at the map, but see nothing",看地图却没看见,L
+2,1,1,see,★,v.,看见,v.,I saw the film last night.,昨晚我看了那部电影,S
+3,1,1,watch,★,v.,观看,v.,watch the ball all the time,一直盯着球,W
+4,1,1,read,★,v.,读,v.,She read it twice last night.,她昨晚读了两遍（读 /red/）,R
+5,1,1,notice,,v.,注意到,v.,notice the small change,注意到这个小变化,N
+6,1,1,stare,,v.,盯,v.,stare at the blackboard,盯着黑板,S
+7,1,1,glance,,v.,匆匆一看,v.,a quick glance at the clock,飞快地看一眼时钟,G
+8,1,1,say,★,v.,说,v.,say it loudly; tell me the truth,大声说；把真相告诉我,S
+9,1,1,speak,★,v.,说,v.,He spoke at the meeting yesterday.,他昨天在会上发言了,S
+10,1,1,talk,★,v.,谈话,v.,talk with your host family,和寄宿家庭聊聊,T
+11,1,1,tell,★,v.,告诉,v.,"Tell me the truth, please.",请告诉我真相,T
+12,1,1,communicate,,v.,交际,v.,communicate with teammates,和队友沟通,C
+13,1,1,mention,,n.,提及,n.,mention it to the teacher,跟老师提一下,M
+14,1,1,make,★,v.,制造,v.,The news made us jump up.,这消息让我们跳了起来,M
+15,1,1,create,★,v.,创造,v.,create a new club,创办一个新社团,C
+16,1,1,produce,★,v.,生产,v.,produce clean energy,生产清洁能源,P
+17,1,1,perform,,v.,表演,v.,perform on the school stage,在学校舞台上表演,P
+18,1,1,conduct,,v.,引导,v.,conduct a small experiment,做一个小实验,C
+19,1,1,take,★,v.,拿；带走,v.,it took me two hours; the pen cost ten yuan,花我两小时；笔值十元,T
+20,1,1,bring,★,v.,带来；拿来,v.,bring your own cup,自带杯子,B
+21,1,1,fetch,,v.,去取回,v.,fetch a chair for her,去给她搬把椅子,F
+22,1,1,carry,★,v.,搬运,v.,carry the heavy box,搬这个重箱子,C
+23,1,1,hold,★,v.,拿着,v.,hold the door open,帮着扶住门,H
+24,1,1,offer,★,v.,主动提供,v.,offer to help at once,主动马上帮忙,O
+25,1,1,lend,,v.,借出；把…借给,v.,lend me your pen; borrow one from her,把你的笔借我；向她借一支,L
+26,1,1,borrow,,v.,借入；借用,v.,borrow books from the library,从图书馆借书,B
+27,1,1,put,★,v.,放,v.,put the map away,把地图收起来,P
+28,1,1,set,★,v.,放；设置,v.,set the table for dinner,摆好餐具准备吃饭,S
+29,1,1,place,★,n.,地方,n.,find a place to rest,找个地方休息,P
+30,1,1,lie,★,v.,躺,v.,He lay down and rested.,他躺下休息了,L
+31,1,1,stand,★,n.,站立；立场,n.,stand up straight,站直,S
+32,1,1,sit,★,v.,坐,v.,sit in the front row,坐在前排,S
+33,1,1,park,★,n.,公园,n.,park the car there,把车停在那儿,P
+34,2,2,arrive,★,v.,到达,v.,We arrived at the hall on time.,我们准时到了大厅,A
+35,2,2,reach,★,v.,到达,v.,reach the top alone,独自登顶,R
+36,2,2,enter,★,v.,进入,v.,enter the writing contest,参加写作比赛,E
+37,2,2,approach,★,n.,接近；方法,n.,approach the teacher for help,向老师求助,A
+38,2,2,visit,★,n.,拜访,n.,visit the science museum,参观科技馆,V
+39,2,2,return,★,v.,归还,v.,return the book on time,按时还书,R
+40,2,2,leave,★,v.,离开,v.,She left without a word.,她一句话没说就走了,L
+41,2,2,like,★,prep.,像,prep.,she has eyes like her mother,她的眼睛像她妈妈,L
+42,2,2,love,★,n.,爱,n.,a love for folk music,对民乐的热爱,L
+43,2,2,enjoy,★,v.,享受；喜欢,v.,enjoy reading that novel,爱读那本小说,E
+44,2,2,prefer,,v.,宁愿；更喜欢,v.,prefer tea to coffee,比起咖啡更喜欢茶,P
+45,2,2,hate,,v.,憎恨,v.,hate wasting food,讨厌浪费食物,H
+46,2,2,think,★,v.,想,v.,think it over first,先好好想想,T
+47,2,2,believe,★,v.,相信,v.,believe in yourself,相信自己,B
+48,2,2,consider,★,v.,考虑,v.,consider going abroad,考虑出国,C
+49,2,2,suppose,★,v.,猜想,v.,I suppose so too,我也这么想,S
+50,2,2,know,★,v.,知道,v.,know the answer well,很清楚答案,K
+51,2,2,understand,★,v.,懂得,v.,understand the task fully,完全理解任务,U
+52,2,2,learn,★,v.,学；学会,v.,learn from your mistakes,从错误里学,L
+53,2,2,master,,v.,精通；掌握,v.,master these new words,掌握这些新词,M
+54,2,2,grasp,,v.,抓住,v.,grasp the main meaning,抓住主要意思,G
+55,2,2,find,★,v.,找到,v.,I found my key at last.,我终于找到钥匙了,F
+56,2,2,discover,,v.,发现,v.,discover a hidden lake,发现一个隐秘的湖,D
+57,2,2,search,,n.,搜寻,n.,search the whole house,搜遍整套房子,S
+58,2,2,seek,★,v.,寻找；追求,v.,seek advice online,在网上寻求建议,S
+59,2,2,examine,,v.,检查,v.,examine the sample closely,仔细检查样本,E
+60,2,2,check,★,n.,检查,n.,check the answers twice,把答案核对两遍,C
+61,3,3,buy,★,v.,买,v.,Mum bought some fresh fish.,妈妈买了些新鲜鱼,B
+62,3,3,sell,★,v.,卖,v.,He sold his bike yesterday.,他昨天把自行车卖了,S
+63,3,3,cost,★,v.,花费；值（钱）,v.,The bag cost me fifty yuan.,这个包花了我五十元,C
+64,3,3,spend,★,v.,花费；度过,v.,I spent two days packing.,我花了两天收拾,S
+65,3,3,pay,★,v.,付钱,v.,pay for the ticket,付票钱,P
+66,3,3,afford,,v.,负担得起,v.,afford a new computer,买得起新电脑,A
+67,3,3,worth,,adj.,有…的价值,adj.,The film is well worth seeing.,这部电影很值得看,W
+68,3,3,price,★,n.,价格,n.,at a very low price,以很低的价格,P
+69,3,3,eat,★,v.,吃,v.,We ate everything on the plate.,我们把盘子里的都吃了,E
+70,3,3,drink,,n.,饮料,n.,drink more water daily,每天多喝水,D
+71,3,3,taste,,n.,味道；品尝,n.,The soup tastes a bit salty.,这汤有点咸,T
+72,3,3,swallow,,v.,吞下,v.,swallow it slowly,慢慢咽下,S
+73,3,3,diet,,n.,饮食,n.,a healthy daily diet,健康的日常饮食,D
+74,3,3,wear,★,v.,穿,v.,She wore a red scarf today.,她今天戴了条红围巾,W
+75,3,3,dress,,n.,衣服；穿衣,n.,get dressed in a hurry,赶紧穿好衣服,D
+76,3,3,fit,,adj.,合适的；健康的,adj.,these shoes fit me well,这双鞋很合脚,F
+77,3,3,suit,,v.,适合,v.,a colour that suits you,适合你的颜色,S
+78,3,3,match,,v.,匹配,v.,match the right answer,配上正确的答案,M
+79,3,3,lead,★,v.,领导,v.,Who led the team here?,谁带队伍到这儿来的,L
+80,3,3,guide,,n.,向导,n.,a guide to our campus,校园导游说明,G
+81,3,3,follow,★,v.,跟随,v.,follow the teacher's steps,跟着老师的步骤,F
+82,3,3,direct,,adj.,直接的,adj.,a direct flight to Beijing,直飞北京的航班,D
+83,3,3,transport,,n.,运输,n.,public transport is cheap here,这儿公共交通便宜,T
+84,3,3,help,★,n.,帮忙,n.,help me with this puzzle,帮我解这道题,H
+85,3,3,aid,,n.,援助,n.,first aid for a small burn,轻微烫伤的急救,A
+86,3,3,assist,,v.,帮助,v.,assist in the school play,帮忙筹备校园剧,A
+87,3,3,support,★,v.,支援,v.,support the team loudly,大声为队伍加油,S
+88,3,3,encourage,★,v.,鼓励,v.,encourage me to try again,鼓励我再试一次,E
+89,3,3,use,★,n.,使用；用途,n.,use a dictionary; apply the rule,查词典；运用这条规则,U
+90,3,3,apply,★,v.,申请,v.,apply for a summer camp,申请夏令营,A
+91,3,3,operate,,v.,操作；做手术,v.,the machine operates quietly,这台机器运转安静,O
+92,3,3,run,★,v.,跑,v.,run a small business,经营一份小生意,R
+93,3,3,employ,,v.,雇佣,v.,employ two part-time helpers,雇两个兼职帮手,E
+94,4,4,let,★,v.,让,v.,let me finish first,让我先做完,L
+95,4,4,allow,★,v.,允许,v.,allow doing; permit sb to do,允许做某事；允许某人做,A
+96,4,4,permit,,v.,许可,v.,no smoking is permitted here,此处不许吸烟,P
+97,4,4,cause,★,n.,原因,n.,the cause of the fire,起火的原因,C
+98,4,4,get,★,v.,成为,v.,get over the difficulty,克服这个困难,G
+99,4,4,force,★,v.,强迫,v.,force oneself to stay calm,强迫自己冷静,F
+100,4,4,give,★,v.,给,v.,give him a second chance,给他第二次机会,G
+101,4,4,provide,★,v.,提供,v.,provide food for the birds,给鸟儿提供食物,P
+102,4,4,supply,,v.,补给,v.,supply the school with books,给学校供书,S
+103,4,4,present,★,adj.,提出的；出席的,adj.,present at the morning meeting,出席晨会,P
+104,4,4,deliver,,v.,投递；递送,v.,deliver letters every morning,每天早上送信,D
+105,4,4,easy,★,adj.,容易的,adj.,an easy win for our class,我们班轻松取胜,E
+106,4,4,simple,★,adj.,简单的,adj.,in simple words,用简单的话说,S
+107,4,4,modern,★,adj.,现代的,adj.,modern city life,现代城市生活,M
+108,4,4,former,★,adj.,以前的,adj.,my former maths teacher,我以前的数学老师,F
+109,4,4,win,★,n.,获胜,n.,We won the game but beat them badly.,我们赢了比赛，大胜他们,W
+110,4,4,beat,,v.,敲打,v.,beat the eggs and pour them in,把鸡蛋打匀倒进去,B
+111,4,4,defeat,,v.,击败,v.,defeat the last team,击败最后一支队伍,D
+112,4,4,lose,★,v.,失去,v.,lose the ticket,把票丢了,L
+113,4,4,fail,★,v.,失败,v.,fail the maths exam,数学考试没及格,F
+114,4,4,succeed,,v.,成功,v.,succeed in finishing it,成功把它做完,S
+115,4,4,try,★,v.,试,v.,try one more time,再试一次,T
+116,4,4,attempt,★,v.,试图,v.,attempt the hard question,试着做那道难题,A
+117,4,4,manage,★,v.,管理,v.,manage to arrive early,设法提早到了,M
+118,4,4,effort,★,n.,努力,n.,make every effort,全力以赴,E
+119,4,4,struggle,,v.,斗争,v.,struggle to stand up,艰难地站起来,S
+120,4,4,remember,★,v.,记得,v.,remember his face; remind me later,记得他的脸；回头提醒我,R
+121,4,4,forget,★,v.,忘记,v.,forget to lock the door,忘了锁门,F
+122,4,4,remind,,v.,提醒,v.,remind us of that trip,让我们想起那次旅行,R
+123,4,4,repeat,,v.,重复,v.,repeat the last sentence,重复最后一句,R
+124,5,5,teach,★,v.,教；教书,v.,She taught us old songs.,她教我们唱老歌,T
+125,5,5,study,★,v.,学习,v.,study hard for the finals,为期末努力学习,S
+126,5,5,graduate,,v.,毕业,v.,graduate from a local college,从本地一所学院毕业,G
+127,5,5,degree,★,n.,度；程度；学位,n.,a high degree of care,高度细心,D
+128,5,5,class,★,n.,班级；（一节）课,n.,our class has forty students,我们班四十人,C
+129,5,5,lesson,,n.,课,n.,learn a good lesson from it,从中得到教训,L
+130,5,5,course,★,n.,课程；过程,n.,take an online English course,上一门网上英语课,C
+131,5,5,grade,,n.,等级,n.,in the ninth grade,在九年级,G
+132,5,5,score,,n.,得分,n.,the final score of the match,比赛的最终比分,S
+133,5,5,time,★,n.,时间,n.,at the same time,同时,T
+134,5,5,twice,,adv.,两次,adv.,brush your teeth twice a day,一天刷两次牙,T
+135,5,5,during,★,prep.,在…期间,prep.,during the long holiday,在长假期间,D
+136,5,5,since,★,adv.,从那时以来,adv.,I have lived here since 2020.,我自 2020 年起住这儿,S
+137,5,5,sometimes,★,adv.,有时,adv.,sometimes walk to school,有时走路去上学,S
+138,5,5,area,★,n.,面积,n.,a quiet area of the city,城里安静的地方,A
+139,5,5,direction,,n.,方向,n.,walk in the wrong direction,走错了方向,D
+140,5,5,abroad,,adv.,在国外；到国外,adv.,study abroad for a year,出国念一年书,A
+141,5,5,home,★,n.,家,n.,make me feel at home,让我有宾至如归的感觉,H
+142,5,5,house,★,n.,房子,n.,a house made of wood,一座木头房子,H
+143,5,5,family,★,n.,家庭,n.,my family supports me,家人支持我,F
+144,5,5,live,★,v.,生活,v.,live in the countryside,住在乡下,L
+145,5,5,apartment,,n.,公寓；单元房,n.,a small apartment near school,学校附近的小公寓,A
+146,5,5,health,★,n.,健康,n.,health comes before study,健康比学习重要,H
+147,5,5,hurt,,v.,伤害,v.,hurt my back while digging,挖土时伤了背,H
+148,5,5,injure,,v.,伤害；使受伤,v.,injure his knee playing football,踢球时伤了膝盖,I
+149,5,5,pain,,n.,疼痛,n.,a sharp pain in his arm,胳膊一阵剧痛,P
+150,5,5,cure,,n.,治疗,n.,a cure for the common cold,治感冒的办法,C
+151,5,5,disease,★,n.,病,n.,a serious heart disease,一种严重的心脏病,D
+152,5,5,doctor,★,n.,医生,n.,see a doctor at once,马上去看医生,D
+153,5,5,patient,★,n.,病人,n.,a patient old man,一位有耐心的老人,P
+154,5,5,medicine,,n.,药,n.,take the medicine twice daily,这药一天吃两次,M
+155,5,5,drug,★,n.,药物；毒品,n.,never take drugs,绝不要碰毒品,D
+156,5,5,operation,★,n.,手术,n.,an operation on his eyes,一次眼部手术,O
+157,5,5,symptom,,n.,症状,n.,a common cold symptom,感冒的常见症状,S
+158,6,6,food,★,n.,食物,n.,a healthy eating habit,健康的饮食习惯,F
+159,6,6,vegetable,,n.,蔬菜,n.,fresh vegetables every day,每天吃新鲜蔬菜,V
+160,6,6,fruit,,n.,水果,n.,eat more fruit and less meat,多吃水果少吃肉,F
+161,6,6,meat,,n.,（食用的）肉,n.,no meat for two days,两天没吃肉,M
+162,6,6,cook,,n.,厨师；做饭,n.,a cook in our school hall,学校食堂的厨师,C
+163,6,6,kitchen,,n.,厨房,n.,clean the kitchen after supper,晚饭后打扫厨房,K
+164,6,6,recipe,,n.,食谱；配方,n.,a simple recipe for soup,简单的汤谱,R
+165,6,6,ride,,v.,骑（马、自行车）,v.,He rode his bike to school.,他骑车上学,R
+166,6,6,drive,★,v.,驾驶,v.,She drove me to the station.,她开车送我去车站,D
+167,6,6,walk,★,n.,走,n.,walk the dog each evening,每晚遛狗,W
+168,6,6,cycle,,v.,骑自行车,v.,cycle to work in summer,夏天骑车上班,C
+169,6,6,traffic,,n.,交通,n.,the traffic jam at rush hour,高峰时间的堵车,T
+170,6,6,journey,,n.,（长途）旅程,n.,a long journey; a short trip,长途旅程；短途出行,J
+171,6,6,trip,,n.,（短途）旅行,n.,trip over the rope,被绳子绊一下,T
+172,6,6,travel,,n.,旅行（泛指）,n.,travel around by train,坐火车四处旅行,T
+173,6,6,truck,,n.,卡车,n.,a truck full of rice,一卡车大米,T
+174,6,6,coach,,n.,教练；长途汽车,n.,our football coach is strict,我们的足球教练很严,C
+175,6,6,road,★,n.,路,n.,the road to the lake,通往湖边的路,R
+176,6,6,way,★,n.,路,n.,in this way,用这种方式,W
+177,6,6,street,★,n.,街,n.,a busy shopping street,热闹的商业街,S
+178,6,6,bridge,,n.,桥,n.,a bridge over the river,河上的一座桥,B
+179,6,6,highway,,n.,公路,n.,the new highway to town,通往城里的新公路,H
+180,6,6,creature,,n.,生物,n.,a sea creature with two arms,一种长两只手臂的海洋生物,C
+181,6,6,pet,,n.,宠物,n.,keep a pet rabbit,养只宠物兔,P
+182,6,6,monkey,,n.,猴子,n.,the monkey took my hat,猴子拿走了我的帽子,M
+183,6,6,plant,★,v.,种植,v.,plant trees on the hill,在山上种树,P
+184,6,6,root,,n.,根,n.,the root of the problem,问题的根源,R
+185,6,6,leaf,,n.,叶；叶子,n.,green leaves in spring,春天的绿叶,L
+186,6,6,grow,★,v.,生长,v.,Plants grow fast in rain.,植物在雨里长得快,G
+187,6,6,field,★,n.,田地；领域,n.,a rice field by the road,路边一块稻田,F
+188,7,7,job,★,n.,工作；一份工作,n.,a part-time job at a café,咖啡馆的兼职,J
+189,7,7,work,★,n.,工作,n.,hard work pays off,努力会有回报,W
+190,7,7,boss,,n.,老板,n.,my boss is very kind,我老板人很好,B
+191,7,7,salary,,n.,薪金,n.,"a monthly salary of 4,000 yuan",月薪四千元,S
+192,7,7,retire,,v.,退休,v.,retire at sixty,六十岁退休,R
+193,7,7,occupation,,n.,职业,n.,a dangerous occupation,一份危险的职业,O
+194,7,7,money,★,n.,钱,n.,save money for a bike,攒钱买自行车,M
+195,7,7,cash,,n.,现金,n.,pay in cash,用现金付,C
+196,7,7,earn,,v.,赚得；挣（钱）,v.,earn pocket money,挣零花钱,E
+197,7,7,save,★,v.,救；储蓄；节省,v.,save the drowning boy,救起溺水的男孩,S
+198,7,7,business,★,n.,生意；职责,n.,on business in Shanghai,在上海出差,B
+199,7,7,profit,★,n.,利润,n.,make a small profit,赚点小钱,P
+200,7,7,market,★,n.,市场,n.,at the farmers' market,在农贸市场,M
+201,7,7,send,★,v.,派遣；发送,v.,I sent her a thank-you note.,我给她寄了张感谢卡,S
+202,7,7,post,★,n.,邮寄；邮政,n.,post the letter today,今天把信寄了,P
+203,7,7,pass,★,v.,通过；传递,v.,pass me the salt,把盐递给我,P
+204,7,7,hand,★,n.,手,n.,hand in your paper,交上你的作文,H
+205,7,7,mail,,n.,邮政,n.,mail the box tomorrow,明天把盒子寄出去,M
+206,7,7,forward,★,adv.,向前；前进,adv.,forward the email to us,把这封邮件转发给我们,F
+207,7,7,begin,★,v.,开始,v.,The story begins in spring.,故事发生在春天,B
+208,7,7,start,★,v.,开始,v.,start early tomorrow,明天早点出发,S
+209,7,7,finish,★,v.,结束,v.,finish the paper by nine,九点前写完作文,F
+210,7,7,end,★,n.,末尾,n.,at the end of May,五月底,E
+211,7,7,complete,,adj.,完整的；使完整,adj.,complete the task on time,按时完成任务,C
+212,7,7,stop,★,n.,停,n.,the bus stop near school,学校附近的公交站,S
+213,7,7,continue,★,v.,继续,v.,continue after a break,休息一下再继续,C
+214,7,7,keep,★,v.,保持,v.,"keep trying, never quit",坚持别放弃,K
+215,7,7,quit,,v.,离任,v.,quit smoking for health,为了健康戒烟,Q
+216,7,7,pause,,n.,暂停,n.,pause between the two sentences,两句话之间的停顿,P
+217,8,8,change,★,n.,改变；变化,n.,change your mind,改变主意,C
+218,8,8,turn,★,v.,转；转动,v.,turn left at the corner,在拐角处左转,T
+219,8,8,become,★,v.,变得,v.,He became a good runner.,他成了一名出色的跑者,B
+220,8,8,increase,★,v.,增加,v.,increase reading speed,提高阅读速度,I
+221,8,8,decrease,,v.,减少,v.,decrease by half,减少一半,D
+222,8,8,rise,★,v.,上升,v.,The sun rises in the east.,太阳从东方升起,R
+223,8,8,drop,★,n.,落下；下降,n.,a drop of rain,一滴雨,D
+224,8,8,remain,★,v.,剩下；保持,v.,remain calm in danger,危险时保持冷静,R
+225,8,8,happen,★,v.,发生；碰巧发生,v.,happen right before my eyes,就在我眼前发生,H
+226,8,8,occur,★,v.,发生,v.,an idea that occurred to me,我想到的一个主意,O
+227,8,8,break,★,n.,打破；休息,n.,take a ten-minute break,休息十分钟,B
+228,8,8,arise,,v.,出现；产生,v.,a problem arose online,网上出现了个问题,A
+229,8,8,through,★,prep.,穿过；通过；自始至终,prep.,walk through the forest,穿过树林,T
+230,8,8,across,★,prep.,横过；在对面,prep.,walk across the open field,穿过空旷的田野,A
+231,8,8,past,★,adv.,过去；经过,adv.,the week past,过去的一周,P
+232,8,8,over,★,prep.,在…上方,prep.,jump over the wall,跳过墙,O
+233,8,8,via,,prep.,经由；通过（某地）,prep.,fly to Shanghai via Xi'an,经西安飞上海,V
+234,8,8,write,★,v.,写,v.,write to your pen pal,给笔友写信,W
+235,8,8,copy,,n.,复制；副本,n.,copy my notes after class,课后抄我的笔记,C
+236,8,8,print,,v.,印刷,v.,print the two pages,打印这两页,P
+237,8,8,paper,★,n.,纸,n.,pass me a sheet of paper,递我一张纸,P
+238,8,8,page,★,n.,页,n.,page 20 of the novel,小说第二十章,P
+239,8,8,publish,★,v.,出版,v.,publish his first novel,出版他的第一本小说,P
+240,8,8,novel,,n.,（长篇）小说,n.,a novel about village life,一本写乡村生活的小说,N
+241,8,8,listen,★,v.,听,v.,listen to the teacher carefully,认真听老师讲,L
+242,8,8,hear,★,v.,听见,v.,I heard her sing downstairs.,我听见她在楼下唱歌,H
+243,8,8,sound,★,n.,声音,n.,a strange sound at night,夜里一个奇怪的声音,S
+244,8,8,voice,★,n.,嗓音,n.,raise your voice,把声音抬高（说话声）,V
+245,8,8,noise,,n.,噪音；响声,n.,the noise from the street,街上的喧闹声,N
+246,8,8,volume,,v.,成团卷起,v.,low volume music,小音量的音乐,V
+247,9,9,open,★,adj.,开着的,adj.,open the window wide,把窗子大开,O
+248,9,9,close,★,adj.,亲密的；近的,adj.,a close friend of mine,我的一个密友,C
+249,9,9,shut,,v.,关上,v.,shut the door behind you,随手把门关上,S
+250,9,9,lock,,n.,锁,n.,lock the bike up,把自行车锁好,L
+251,9,9,key,,n.,钥匙,n.,the key to the door,房门的钥匙（用 to）,K
+252,9,9,switch,,v.,转换；开关,v.,switch off the light,关灯,S
+253,9,9,clean,,v.,干净的；弄干净,v.,clean up the mess,把脏乱收拾干净,C
+254,9,9,sweep,,v.,扫除,v.,sweep the floor twice,扫两遍地,S
+255,9,9,wipe,,v.,擦,v.,wipe the table dry,把桌子擦干,W
+256,9,9,sort,★,v.,把…分类,v.,sort these photos out,把这些照片分类,S
+257,9,9,feel,★,v. & link.,感觉；摸起来,v. & link.,feel the soft cloth,摸摸这块软布,F
+258,9,9,touch,,v.,触摸,v.,touch the screen gently,轻触屏幕,T
+259,9,9,sense,★,n.,感觉,n.,a sense of humour,幽默感,S
+260,9,9,seem,★,v.,似乎,v.,it seems good; it appears so,看起来不错；似乎如此,S
+261,9,9,appear,★,v.,出现,v.,a ship appeared in the fog,雾中出现一艘船,A
+262,9,9,regard,,v.,把…看作,v.,regard him as a friend,把他当朋友,R
+263,9,9,treat,★,v.,对待,v.,treat the guests kindly,善待客人,T
+264,9,9,view,★,n.,看法,n.,a room with a view,一间能看到风景的房,V
+265,9,9,agree,★,v.,同意,v.,agree with me on this,在这一点上同意我,A
+266,9,9,disagree,,v.,意见不一致,v.,disagree about the plan,对这个计划有分歧,D
+267,9,9,accept,★,v.,接受,v.,agree to go; accept the gift,同意去；收下礼物,A
+268,9,9,refuse,,v.,拒绝,v.,refuse to answer,拒绝回答,R
+269,9,9,reject,,v.,拒绝,v.,reject the old design,否决这个旧设计,R
+270,9,9,admit,★,v.,承认,v.,admit making a mistake,承认犯了错,A
+271,9,9,choose,★,v.,选择,v.,choose the easier task,选容易些的任务,C
+272,9,9,select,,v.,选择,v.,select three volunteers,挑三名志愿者,S
+273,9,9,decide,★,v.,决定,v.,decide to wait here,决定在这儿等,D
+274,9,9,determine,★,v.,决定,v.,determine to finish it,决心把它做完,D
+275,9,9,decision,★,n.,决定,n.,a wise decision,一个明智的决定,D
+276,10,10,invite,,v.,邀请,v.,invite us to her party,邀请我们去她的聚会,I
+277,10,10,request,,n.,请求,n.,at my request,应我的请求,R
+278,10,10,require,★,v.,需要；要求,v.,the job requires patience,这份工作需要耐心,R
+279,10,10,promise,,n.,诺言,n.,keep one's promise,守信,P
+280,10,10,join,★,v.,参加,v.,join the music club,加入音乐社,J
+281,10,10,attend,,v.,参加；出席,v.,attend the evening lecture,参加晚间讲座,A
+282,10,10,compete,,v.,竞争；比赛,v.,compete in the final,进入决赛比拼,C
+283,10,10,achieve,★,v.,达到,v.,achieve a great result,取得好成绩,A
+284,10,10,obtain,★,v.,获得,v.,obtain the needed book,弄到需要的书,O
+285,10,10,gain,,v.,获得；增加,v.,gain confidence step by step,一步步获得自信,G
+286,10,10,accomplish,,v.,完成,v.,accomplish the task alone,独自完成任务,A
+287,10,10,show,★,n.,展示,n.,show me your ticket,把票给我看看,S
+288,10,10,express,★,v.,表达,v.,express my thanks,表达我的谢意,E
+289,10,10,describe,★,v.,描写,v.,describe the man you saw,描述你看到的那个人,D
+290,10,10,explain,★,v.,解释,v.,explain it to me again,再给我解释一遍,E
+291,10,10,answer,★,n.,回答,n.,answer the phone,接电话,A
+292,10,10,reply,,n.,回答,n.,reply to his email,回复他的邮件,R
+293,10,10,question,★,v.,询问；问题,v.,answer him; reply to his note,答复他；回复他的便条,Q
+294,10,10,respond,,v.,回答,v.,respond with a smile,以微笑回应,R
+295,10,10,inform,,v.,告诉,v.,inform us of the change,通知我们变化,I
+296,10,10,announce,★,v.,宣布,v.,announce the exam result,公布考试成绩,A
+297,10,10,report,★,n.,报告,n.,a news report about floods,一篇关于洪水的报道,R
+298,10,10,plan,★,n.,计划,n.,a plan for the weekend,周末的计划,P
+299,10,10,prepare,★,v.,准备,v.,prepare for the interview,为面试做准备,P
+300,10,10,design,★,n.,设计,n.,design a school poster,设计一张校园海报,D
+301,10,10,intend,,v.,打算；想要,v.,intend to study law,打算学法律,I
+302,10,10,arrange,,v.,安排,v.,arrange a class meeting,安排一次班会,A
+303,10,10,schedule,,n.,日程表；安排,n.,a busy work schedule,繁忙的日程,S
+304,10,10,hope,★,n.,希望,n.,hope to see you soon,希望很快见到你,H
+305,10,10,wish,★,n.,愿望,n.,hope to go; wish I could go,希望能去；但愿能去,W
+306,10,10,expect,★,v.,期望；预料,v.,expect the train to be late,预计火车会晚点,E
+307,10,10,desire,,v.,想要,v.,a strong desire to improve,很想进步,D
+308,10,10,dream,,n.,梦,n.,dream of travelling west,梦想去西部旅行,D
+309,11,11,risk,★,n.,冒险,n.,take a big risk,冒很大的风险,R
+310,11,11,dare,,v.,敢,v.,I dare not ask.,我不敢问,D
+311,11,11,adventure,,n.,冒险,n.,a summer adventure,一次暑期冒险,A
+312,11,11,challenge,,n.,挑战；质疑,n.,a real challenge for us,对我们真正的挑战,C
+313,11,11,reason,★,v.,原因；理由,v.,the reason for being late,迟到的原因,R
+314,11,11,result,★,n.,结果,n.,as a result of the rain,因为下雨（结果）,R
+315,11,11,consequence,,n.,结果,n.,the consequence of his choice,他选择的后果,C
+316,11,11,effect,★,n.,效果,n.,a good effect on my study,对我的学习有好影响,E
+317,11,11,however,★,adv.,然而；不管怎样,adv.,"it is hard; however, I try",很难；然而我在试,H
+318,11,11,though,★,conj.,虽然,conj.,tired though he was,尽管他很累（倒装）,T
+319,11,11,although,★,conj.,虽然,conj.,"Although it rained, we went.",尽管下雨我们还是去了,A
+320,11,11,unless,,conj.,如果不,conj.,unless you try,除非你去试,U
+321,11,11,therefore,★,adv.,因此,adv.,therefore we left early,因此我们走得早,T
+322,11,11,thus,★,adv.,这样,adv.,thus we saved time,这样我们省了时间,T
+323,11,11,purpose,★,n.,目的,n.,on purpose,故意地,P
+324,11,11,the,★,art.,（定冠词）这、那,art.,"Close the door, please.",请把（那扇）门关上,T
+325,11,11,be,★,v.,是,v.,"Be quiet, please.",请安静,B
+326,11,11,and,★,conj.,和,conj.,read and write,读和写,A
+327,11,11,of,★,prep.,……的（表所属）,prep.,a cup of hot tea,一杯热茶,O
+328,11,11,in,★,prep.,在…里；在家,prep.,in the morning,在早上,I
+329,11,11,to,★,prep.,到；向；（不定式符号）,prep.,I want to rest.,我想休息,T
+330,11,11,have,★,v.,有,v.,have breakfast; have to go,吃早饭；不得不走,H
+331,11,11,it,★,pron.,它,pron.,It is important to sleep.,睡觉很重要（it 作形式主语）,I
+332,11,11,i,★,pron.,我,pron.,I enjoy it myself.,我自己很喜欢,I
+333,11,11,that,★,adj.,那；那个,adj.,That is why I came.,那就是我来的原因,T
+334,11,11,for,★,prep.,为了…,prep.,waiting for the bus,在等公交,F
+335,11,11,you,★,pron.,你,pron.,You look tired today.,你今天看起来很累,Y
+336,11,11,he,★,pron.,他,pron.,He is said to be kind.,据说他很和善,H
+337,11,11,with,★,prep.,和…一起；用,prep.,a girl with long hair,长头发的女孩,W
+338,12,12,on,★,prep.,在…上；（时间）在,prep.,on Monday morning,在星期一上午,O
+339,12,12,do,★,v.,做,v.,do the dishes,洗碗,D
+340,12,12,this,★,adj.,这；这个,adj.,"this book, not that one",这本书，不是那本,T
+341,12,12,they,★,pron.,他（她、它）们,pron.,"They are twins, aren't they?",他们是双胞胎，对吧,T
+342,12,12,at,★,prep.,在（几点、某处）,prep.,at six o'clock,在六点钟,A
+343,12,12,but,★,conj.,但是,conj.,small but useful,小但是有用,B
+344,12,12,we,★,pron.,我们,pron.,We two will go together.,我们俩一起去,W
+345,12,12,his,★,pron.,他的,pron.,his own room,他自己的房间,H
+346,12,12,from,★,prep.,从…起；来自,prep.,far from our school,离我们学校很远,F
+347,12,12,not,★,adv.,不,adv.,not yet,还没有,N
+348,12,12,by,★,prep.,通过；在…旁边,prep.,by the window; by bus,靠窗；坐公交,B
+349,12,12,she,★,pron.,她,pron.,She sings well.,她唱得好,S
+350,12,12,or,★,conj.,或,conj.,tea or coffee,茶还是咖啡,O
+351,12,12,as,★,adv.,作为；如同,adv.,as tall as your brother,和你哥哥一样高,A
+352,12,12,what,★,pron.,什么,pron.,What a fine day!,多好的一天啊（感叹）,W
+353,12,12,go,★,v.,去,v.,go ahead,先去 / 说吧,G
+354,12,12,their,★,pron.,他（她、它）们的,pron.,their new library,他们的新图书馆,T
+355,12,12,can,★,aux.,能,aux.,I can swim but can't dive.,我会游泳但不会潜水,C
+356,12,12,who,★,pron.,谁,pron.,the man who helped us,帮过我们的那个人,W
+357,12,12,if,★,conj.,如果,conj.,"If it rains, we stay.",如果下雨我们就留下,I
+358,12,12,would,★,aux.,将会,aux.,Would you like some tea?,你想来点茶吗（更客气）,W
+359,12,12,her,★,pron.,她（宾格）；她的,pron.,Tell her the news.,把这消息告诉她,H
+360,12,12,all,★,adj.,全部的,adj.,all of us; not all of it,我们所有人；并非全部,A
+361,12,12,my,★,pron.,我的,pron.,my turn now,现在轮到我了,M
+362,12,12,about,★,adv.,关于；大约,adv.,talk about the film,谈谈那部电影,A
+363,12,12,will,★,aux.,将,aux.,I will call you back.,我一会儿回你电话,W
+364,12,12,up,★,adv.,向上,adv.,give up the bad habit,改掉坏习惯,U
+365,12,12,one,★,pron.,一个；任何人,pron.,one of my best friends,我最好的朋友之一,O
+366,12,12,there,★,int.,那里；（there be）有,int.,There is nothing left.,什么都没剩下（there be）,T
+367,13,13,year,★,n.,年,n.,these past three years,过去这三年,Y
+368,13,13,so,★,conj.,所以,conj.,so tired that I sat down,累得我坐下来,S
+369,13,13,into,★,prep.,到…里,prep.,walk into the room,走进房间,I
+370,13,13,when,★,conj.,当…的时候,conj.,"When I woke, it was raining.",我醒来时正在下雨,W
+371,13,13,which,★,adj. & pron.,哪一个,adj. & pron.,Which one is yours?,哪一个是你的是呢,W
+372,13,13,them,★,pron.,他（她、它）们（宾格）,pron.,Show them to us.,把它们给我们看看,T
+373,13,13,some,★,adj. & pron.,一些；某个,adj. & pron.,some of the eggs,一些鸡蛋,S
+374,13,13,out,★,adv.,出去；在外,adv.,run out of time,没有时间了,O
+375,13,13,people,★,n.,人,n.,a family of five people,五口之家,P
+376,13,13,come,★,v.,来,v.,come up with an idea,想出一个主意,C
+377,13,13,just,★,adv.,刚才；只是,adv.,just now,刚才（配过去时）,J
+378,13,13,now,★,adv.,现在,adv.,from now on,从现在起,N
+379,13,13,good,★,adj.,好的,adj.,be good at maths,擅长数学,G
+380,13,13,other,★,adj.,另外的,adj.,the other hand,另一只手（两者中）,O
+381,13,13,how,★,adv.,怎样,adv.,How did you get there?,你是怎么去那儿的,H
+382,13,13,first,★,num.,第一,num.,at first,起初,F
+383,13,13,two,★,num.,二,num.,two by two,两人一组,T
+384,13,13,more,★,adj. & pron.,更多的；更多,adj. & pron.,two more apples,再要两个苹果,M
+385,13,13,these,★,adj. & pron.,这些,adj. & pron.,these two books,这两本书,T
+386,13,13,want,★,v.,想要,v.,want to be a nurse,想当护士,W
+387,13,13,well,★,adv.,好,adv.,well enough to win,好到足以取胜,W
+388,13,13,new,★,adj.,新的,adj.,a new term begins,新学期开始,N
+389,13,13,because,★,conj.,因为,conj.,because I was ill,因为我病了,B
+390,13,13,day,★,n.,天；日,n.,a busy school day,忙碌的一天,D
+391,13,13,man,★,n.,成年男人,n.,one of those men,那些男人中的一个,M
+392,13,13,no,★,adj.,没有；不,adj.,no time left,没有时间了,N
+393,13,13,after,★,adv.,在…之后,adv.,the day after tomorrow,后天,A
+394,13,13,here,★,adv.,这里,adv.,Here comes the bus.,车来了（倒装）,H
+395,13,13,between,★,prep.,在（两者）之间,prep.,between you and me,在你我之间,B
+396,14,14,thing,★,n.,东西,n.,a good thing to try,一件值得一试的事,T
+397,14,14,many,★,adj.,许多（可数名词）,adj.,many students = much water,许多学生；许多水,M
+398,14,14,only,★,adj.,惟一的,adj.,the only way out,唯一的出路,O
+399,14,14,down,★,prep.,向下；沿着,prep.,walk down the hill,沿山坡往下走,D
+400,14,14,those,★,adj. & pron.,那些,adj. & pron.,those tall trees,那些高个儿的树,T
+401,14,14,back,★,adv.,回（原处）；向后,adv.,come back home,回家来,B
+402,14,14,very,★,adv.,很,adv.,very tired but happy,很累但开心,V
+403,14,14,even,★,adv.,甚至,adv.,even a child can do it,连小孩都会做,E
+404,14,14,any,★,adj. & pron.,任何的；任一,adj. & pron.,any time will do,任何时候都行,A
+405,14,14,woman,★,n.,妇女；女人,n.,a woman doctor,一位女医生,W
+406,14,14,still,★,adj.,静止的；仍然,adj.,Keep still for a photo.,拍照片时别动,S
+407,14,14,child,★,n.,孩子,n.,two children,两个孩子（复数特殊）,C
+408,14,14,life,★,n.,生命,n.,save people's lives,挽救人们的生命,L
+409,14,14,last,★,adj.,上一个的；最后的,adj.,last weekend,上周末,L
+410,14,14,may,★,aux.,可以,aux.,May I use your pen?,我能用你的笔吗（请求）,M
+411,14,14,oh,★,int.,哦；啊（表惊讶）,int.,"Oh, what a surprise!",哦，真没想到！,O
+412,14,14,mean,★,v.,意思是；意味着,v.,What does it mean?,这是什么意思,M
+413,14,14,should,★,aux.,应该,aux.,You should rest more.,你该多休息,S
+414,14,14,call,★,n.,打电话；称呼,n.,call me tonight,今晚给我打电话,C
+415,14,14,world,★,n.,世界,n.,around the world,全世界,W
+416,14,14,government,★,n.,政府,n.,the local government,当地政府,G
+417,14,14,school,★,n.,学校,n.,after school,放学后,S
+418,14,14,old,★,adj.,老的,adj.,an old town with bridges,一座有桥的古镇,O
+419,14,14,great,★,adj.,伟大的；很好的,adj.,a great writer of China,中国一位伟大的作家,G
+420,14,14,ask,★,v.,问,v.,ask him for help,向他求助,A
+421,14,14,need,★,v.,需要,v.,the floor needs cleaning,地板该打扫了,N
+422,14,14,too,★,adv.,也,adv.,too tired to talk,累得不想说话,T
+423,14,14,three,★,num.,三,num.,three of us,我们中的三个,T
+424,14,14,system,★,n.,体系,n.,the school bus system,校车体系,S
+425,15,15,state,★,n.,状态,n.,in a good state of mind,心情状态良好,S
+426,15,15,never,★,adv.,从不；决不,adv.,never give up,永不放弃,N
+427,15,15,case,★,n.,情况,n.,in that case,那样的话,C
+428,15,15,part,★,n.,部分,n.,a key part of the plan,计划的关键部分,P
+429,15,15,high,★,adj.,高的,adj.,a high mountain lake,一个高山湖,H
+430,15,15,group,★,n.,组,n.,a study group,一个学习小组,G
+431,15,15,something,★,pron.,某事,pron.,something to eat,吃的东西,S
+432,15,15,number,★,n.,数；数量,n.,a large number of trees,许多树,N
+433,15,15,most,★,adj.,最多的,adj.,most of the time,大部分时间,M
+434,15,15,another,★,adj.,另一个（泛指单数）,adj.,another cup of tea,再来一杯茶,A
+435,15,15,much,★,adj.,许多（不可数）；非常,adj.,much better today,今天好多了,M
+436,15,15,own,★,adj.,自己的,adj.,with my own eyes,亲眼,O
+437,15,15,company,★,n.,公司,n.,a software company,一家软件公司,C
+438,15,15,while,★,conj.,在…的时候,conj.,while I was reading,在我读书的时候,W
+439,15,15,problem,★,n.,问题,n.,a maths problem,一道数学题,P
+440,15,15,student,★,n.,学生,n.,a student of our school,我们学校的一名学生,S
+441,15,15,under,★,adv.,在…下面,adv.,under the old tree,在那棵老树下,U
+442,15,15,why,★,adv.,为什么,adv.,Why not try again?,为何不再试试,W
+443,15,15,service,★,n.,服务,n.,a bus service to town,到镇上的公交服务,S
+444,15,15,same,★,adj.,相同的,adj.,the same size,同样大小,S
+445,15,15,big,★,adj.,大的,adj.,a big success,一次大成功,B
+446,15,15,country,★,n.,国家,n.,in the country,在乡下（注意无 a）,C
+447,15,15,party,★,n.,聚会,n.,a birthday party,一次生日聚会,P
+448,15,15,small,★,adj.,小的,adj.,small talk with strangers,和陌生人闲聊,S
+449,15,15,where,★,adv.,在哪里,adv.,Where do you live?,你住哪儿,W
+450,15,15,every,★,adj.,每一；每个,adj.,every student of ours,我们每个学生,E
+451,15,15,off,★,prep.,离开,prep.,take your coat off,把外套脱下,O
+452,15,15,might,★,aux.,也许,aux.,It might rain later.,一会儿可能会下雨,M
+453,15,15,point,★,v.,指向；要点,v.,point at the map,指向地图,P
+454,16,16,against,★,prep.,对着,prep.,against the wind,逆着风,A
+455,16,16,week,★,n.,星期,n.,next week,下周,W
+456,16,16,large,★,adj.,大的,adj.,a large population,庞大的人口,L
+457,16,16,member,★,n.,成员,n.,a club member,一位社团成员,M
+458,16,16,such,★,adj.,这样的,adj.,such a fine day,这么好的一天,S
+459,16,16,again,★,adv.,再一次,adv.,try again,再试一次,A
+460,16,16,always,★,adv.,总是,adv.,always ready to help,总是乐于助人,A
+461,16,16,few,★,adj.,很少；几乎没有,adj.,few people know it,几乎没人知道,F
+462,16,16,without,★,prep.,没有,prep.,without saying a word,一句话也没说,W
+463,16,16,within,★,prep.,在…里面,prep.,within five minutes,五分钟之内,W
+464,16,16,local,★,adj.,当地的,adj.,local food and music,当地的美食和音乐,L
+465,16,16,each,★,adj. & pron.,每个（两者以上逐一）,adj. & pron.,each of the two sides,两边各自的每一方,E
+466,16,16,right,★,adj.,正确的,adj.,be right about that,那点上你是对的,R
+467,16,16,word,★,n.,词,n.,in other words,换句话说,W
+468,16,16,before,★,prep.,在…以前,prep.,never seen it before,以前从没见过,B
+469,16,16,next,★,adj.,下一个的；接下来的,adj.,the next day,第二天,N
+470,16,16,play,★,v.,玩,v.,play basketball,打篮球（球类不加 the）,P
+471,16,16,fact,★,n.,事实,n.,in fact,事实上,F
+472,16,16,social,★,adj.,社会的,adj.,social media use,社交媒体的使用,S
+473,16,16,quite,★,adv.,相当；十分,adv.,quite right,完全正确,Q
+474,16,16,move,★,v.,移动,v.,move to a new flat,搬到新公寓,M
+475,16,16,head,★,n.,头,n.,head for the gate,朝大门走去,H
+476,16,16,night,★,n.,夜,n.,at night,在夜里,N
+477,16,16,side,★,n.,边,n.,on the right side,在右边,S
+478,16,16,month,★,n.,月,n.,this month,这个月,M
+479,16,16,today,★,adv.,今天,adv.,today's news,今天的新闻,T
+480,16,16,long,★,adj.,长的,adj.,as long as you try,只要你肯试,L
+481,16,16,eye,★,n.,眼睛,n.,keep an eye on the bag,看一下包,E
+482,16,16,information,★,n.,信息,n.,much information,很多信息（不可数）,I
+483,17,17,must,★,aux.,必须,aux.,You must be tired.,你一定累了（推测）,M
+484,17,17,power,★,n.,力量；能力,n.,a power failure last night,昨晚停电,P
+485,17,17,water,★,n.,水,n.,a glass of water,一杯水,W
+486,17,17,room,★,n.,房间,n.,a double room; make room for me,双人房；给我腾个地方,R
+487,17,17,young,★,adj.,年轻的,adj.,young people today,现在的年轻人,Y
+488,17,17,mother,★,n.,母亲,n.,my mother and I,我和妈妈,M
+489,17,17,often,★,adv.,经常,adv.,often walk to school,常走路上学,O
+490,17,17,interest,★,n.,兴趣,n.,an interest in music,对音乐的兴趣,I
+491,17,17,national,★,adj.,国家的,adj.,a national holiday,一个全国性节日,N
+492,17,17,story,★,n.,故事,n.,tell a story,讲故事,S
+493,17,17,development,★,n.,发展,n.,the development of AI,人工智能的发展,D
+494,17,17,book,★,n.,书；预订,n.,book two seats,订两个座位（动词用法）,B
+495,17,17,away,★,adv.,离开,adv.,right away,立刻,A
+496,17,17,different,★,adj.,不同的,adj.,be different from yours,和你的不一样,D
+497,17,17,form,★,n.,形式；表格,n.,fill in the form,填这张表,F
+498,17,17,level,★,n.,水平；层次,n.,a high level of English,很高的英语水平,L
+499,17,17,second,★,n.,第二；秒,n.,wait a second,等一下,S
+500,17,17,early,★,adj.,早的,adj.,early in the morning,一大早,E
+501,17,17,include,★,v.,包含,v.,the price includes breakfast,价格含早餐,I
+502,17,17,car,★,n.,汽车,n.,get in the car,上车,C
+503,17,17,perhaps,★,adv.,可能,adv.,Perhaps he forgot.,也许他忘了,P
+504,17,17,kind,★,n.,种；种类,n.,a kind of bird,一种鸟,K
+505,17,17,policy,★,n.,政策,n.,a new policy on homework,关于作业的新政策,P
+506,17,17,far,★,adj.,远的,adj.,as far as I know,据我所知,F
+507,17,17,black,★,n.,黑色的,n.,a black sky before rain,雨前发黑的天空,B
+508,17,17,court,★,n.,法庭,n.,the school basketball court,学校篮球场,C
+509,17,17,already,★,adv.,已经,adv.,I have already read it.,我已经读过了,A
+510,17,17,both,★,adj. & pron.,两者都,adj. & pron.,both my parents,我父母两人（两者都）,B
+511,17,17,little,★,adj.,小的,adj.,a little water; little hope,一点水；几乎没有希望,L
+512,18,18,possible,★,adj.,可能的,adj.,as soon as possible,尽快,P
+513,18,18,nothing,★,n.,没有什么,n.,nothing but books,只有书,N
+514,18,18,yes,★,adv.,是,adv.,"Yes, I know him.",是的，我认识他,Y
+515,18,18,meet,★,v.,遇见,v.,met an old classmate,遇到一位老同学（及物）,M
+516,18,18,yet,★,adv.,还；但是,adv.,Have you eaten yet?,你吃过了吗,Y
+517,18,18,around,★,adv.,在周围,adv.,look around the shop,在店里四处看,A
+518,18,18,friend,★,n.,朋友,n.,make friends with them,和他们交朋友,F
+519,18,18,whether,★,conj.,是否,conj.,whether to go or not,是否要去,W
+520,18,18,important,★,adj.,重要的,adj.,be important to me,对我很重要,I
+521,18,18,father,★,n.,父亲,n.,my father's job,我爸爸的工作,F
+522,18,18,idea,★,n.,主意,n.,a good idea for the poster,海报的一个好点子,I
+523,18,18,until,★,prep.,直到,prep.,We didn't finish until midnight.,我们直到半夜才做完,U
+524,18,18,name,★,n.,名字,n.,name the place,说出那个地方,N
+525,18,18,hour,★,n.,小时,n.,an hour's walk,一小时的路程,H
+526,18,18,game,★,n.,游戏,n.,win the ball game,赢下球赛,G
+527,18,18,line,★,n.,线；排；线路,n.,wait in line,排队等,L
+528,18,18,political,★,adj.,政治的,adj.,political news,政治新闻,P
+529,18,18,law,★,n.,法律,n.,a traffic law,交通法规,L
+530,18,18,among,★,prep.,在…中间,prep.,among the three; between us two,在三者之中；在两人之间,A
+531,18,18,later,★,adj.,晚些的,adj.,see you later,回头见,L
+532,18,18,almost,★,adv.,几乎,adv.,almost finished,快做完了,A
+533,18,18,ever,★,adv.,曾经,adv.,Have you ever been there?,你去过那儿吗,E
+534,18,18,bad,★,adj.,坏的,adj.,bad for your health,对健康有害,B
+535,18,18,face,★,n.,脸,n.,face the problem bravely,勇敢面对问题,F
+536,18,18,authority,★,n.,权力,n.,the local authorities,当地政府机构,A
+537,18,18,himself,★,pron.,他自己,pron.,He did it all himself.,这事全是他自己做的,H
+538,18,18,together,★,adv.,一起,adv.,work together on it,一起做这个,T
+539,18,18,city,★,n.,市,n.,a city of ten million,一座一千万人口的城市,C
+540,18,18,minister,★,n.,部长,n.,the education minister,教育部长,M
+541,19,19,rate,★,n.,比率,n.,the success rate of it,它的成功率,R
+542,19,19,late,★,adj.,晚的,adj.,be late for class,上课迟到,L
+543,19,19,door,★,n.,门,n.,next door,隔壁,D
+544,19,19,once,★,n.,一次；曾经,n.,at once,立刻,O
+545,19,19,general,★,adj.,一般的；总体的,adj.,in general,大体上,G
+546,19,19,white,★,adj.,白色的,adj.,white hair,白头发,W
+547,19,19,least,★,n.,最小；最少,n.,at least three times,至少三次,L
+548,19,19,office,★,n.,办公室,n.,the post office,邮局,O
+549,19,19,president,★,n.,总统,n.,the class president,班长,P
+550,19,19,war,★,n.,战争,n.,the Second World War,第二次世界大战,W
+551,19,19,real,★,adj.,真实的,adj.,a real friend,一个真正的朋友,R
+552,19,19,team,★,n.,队,n.,team spirit,团队精神,T
+553,19,19,minute,★,n.,分钟,n.,in a minute,马上,M
+554,19,19,person,★,n.,人,n.,three persons only,只有三个人,P
+555,19,19,full,★,adj.,满的,adj.,be full of energy,充满活力,F
+556,19,19,several,★,pron.,几个,pron.,several times,好几次,S
+557,19,19,kid,★,n.,小孩,n.,the kids next door,隔壁的孩子们,K
+558,19,19,suggest,★,v.,建议,v.,I suggest going early.,我建议早点去（不接 sb to do）,S
+559,19,19,anything,★,pron.,任何事（物）,pron.,anything else,还有别的吗,A
+560,19,19,ago,★,adv.,以前,adv.,two days ago,两天前（配过去时）,A
+561,19,19,term,★,n.,学期；术语,n.,this school term,这个学期,T
+562,19,19,low,★,adj.,低的,adj.,low in price,价格低,L
+563,19,19,public,★,adj.,公共的；公众的,adj.,public transport,公共交通,P
+564,19,19,period,★,n.,时期,n.,a period of hard work,一段辛苦的日子,P
+565,19,19,figure,★,n.,数字；人物,n.,figure out the answer,算出答案,F
+566,19,19,society,★,n.,社会,n.,in modern society,在现代社会,S
+567,19,19,centre,★,n.,中心,n.,the city centre,市中心,C
+568,19,19,parent,★,n.,父（母）；家长,n.,parents and children,父母和孩子,P
+569,19,19,police,★,n.,警察,n.,the traffic police,交警,P
+570,20,20,add,★,v.,添加,v.,add sugar to the tea,往茶里加糖,A
+571,20,20,fall,★,n.,落下；秋天,n.,Leaves fall in autumn.,秋天叶子落下,F
+572,20,20,probably,★,adv.,很可能,adv.,It will probably rain.,很可能会下雨,P
+573,20,20,control,★,v.,控制,v.,take control of the class,管好这个班,C
+574,20,20,action,★,n.,行动,n.,take action now,立刻行动,A
+575,20,20,process,★,n.,过程；程序,n.,in the process of writing,在写作的过程中,P
+576,20,20,position,★,n.,位置,n.,in a sitting position,坐着的位置,P
+577,20,20,art,★,n.,艺术,n.,the art of asking,提问的艺术,A
+578,20,20,sure,★,adj.,确信的；一定的,adj.,make sure of the time,确认好时间,S
+579,20,20,history,★,n.,历史,n.,a history of China,一部中国史,H
+580,20,20,education,★,n.,教育,n.,free basic education,免费义务教育,E
+581,20,20,type,★,v.,类型；打字,v.,type the report,把报告打出来,T
+582,20,20,morning,★,n.,早晨,n.,the other morning,前几天的早上,M
+583,20,20,research,★,n.,研究,n.,do research on birds,做关于鸟的研究,R
+584,20,20,subject,★,n.,科目；主题,n.,school subjects,学校科目,S
+585,20,20,programme,★,n.,节目；方案,n.,an evening programme,一档晚间节目,P
+586,20,20,moment,★,n.,片刻,n.,at that moment,在那一刻,M
+587,20,20,girl,★,n.,女孩,n.,a little girl in red,一个穿红衣服的小女孩,G
+588,20,20,age,★,n.,年龄,n.,at the age of ten,十岁那年,A
+589,20,20,value,★,n.,价值,n.,a person of great value,很有价值的人,V
+590,20,20,order,★,n.,顺序；命令,n.,in order to pass,为了通过,O
+591,20,20,air,★,n.,空气,n.,in the open air,在户外,A
+592,20,20,matter,★,n.,事情,n.,What's the matter?,怎么了,M
+593,20,20,act,★,n.,行为；表演,n.,an act of kindness,一次善举,A
+594,20,20,teacher,★,n.,教师,n.,an English teacher,一位英语老师,T
+595,20,20,receive,★,v.,收到,v.,receive a letter from home,收到家里的信,R
+596,20,20,enough,★,adj.,足够的,adj.,old enough to decide,大到能做决定,E
+597,20,20,main,★,adj.,主要的,adj.,the main reason,主要原因,M
+598,20,20,less,★,adj.,少的,adj.,less time left,剩下的时间更少,L
+599,21,21,foot,★,n.,脚；英尺,n.,on foot,步行,F
+600,21,21,boy,★,n.,男孩,n.,the boys upstairs,楼上的男孩们,B
+601,21,21,industry,★,n.,工业,n.,a new energy industry,新的能源产业,I
+602,21,21,maybe,★,adv.,可能,adv.,Maybe he is ill.,也许他病了,M
+603,21,21,able,★,adj.,有能力的；能够…的,adj.,be able to drive,会开车,A
+604,21,21,mind,★,n.,头脑；介意,n.,Never mind it.,没关系 / 别在意,M
+605,21,21,everything,★,pron.,每件事,pron.,Everything is ready.,一切都准备好了,E
+606,21,21,clear,★,adj.,清楚的；清晰的,adj.,make it clear to us,跟我们说清楚,C
+607,21,21,major,★,adj.,较大的,adj.,a major problem,一个主要问题,M
+608,21,21,music,★,n.,音乐,n.,listen to light music,听轻音乐,M
+609,21,21,church,★,n.,教堂,n.,go to church,去做礼拜,C
+610,21,21,themselves,★,pron.,他/她/它们自己,pron.,They taught themselves coding.,他们自学编程,T
+611,21,21,itself,★,pron.,它自己,pron.,The city itself is old.,城市本身很古老,I
+612,21,21,condition,★,n.,条件,n.,in good condition,状况良好,C
+613,21,21,human,★,adj.,人类的,adj.,human activity,人类活动,H
+614,21,21,develop,★,v.,（使）发展；开发,v.,develop a good habit,养成好习惯,D
+615,21,21,wait,★,v.,等,v.,wait for the bus,等公交,W
+616,21,21,serve,★,v.,为…服务；招待,v.,serve customers warmly,热情待客,S
+617,21,21,die,★,v.,死,v.,His grandpa died last winter.,他爷爷去年冬天去世,D
+618,21,21,upon,★,prep.,在…上面,prep.,upon arriving there,一到那儿,U
+619,21,21,bank,★,n.,银行；（河、湖）岸,n.,the bank of the river,河岸,B
+620,21,21,century,★,n.,世纪,n.,in the 21st century,在二十一世纪,C
+621,21,21,build,★,v.,建造；建设,v.,build a snowman,堆个雪人,B
+622,21,21,section,★,n.,段,n.,the next section of the text,课文的下一部分,S
+623,21,21,stay,★,n.,停留,n.,stay at home,待在家里,S
+624,21,21,table,★,n.,桌子,n.,set the table,摆好饭桌,T
+625,21,21,activity,★,n.,活动,n.,a school activity,一次学校活动,A
+626,21,21,nation,★,n.,国家；民族,n.,a developed nation,一个发达国家,N
+627,21,21,cut,★,v.,切,v.,cut the apple in half,把苹果切成两半,C
+628,22,22,death,★,n.,死,n.,his death in 1990,他 1990 年的去世,D
+629,22,22,college,★,n.,学院,n.,a teachers' college,师范大学,C
+630,22,22,building,★,n.,建筑物,n.,the tallest building here,这儿最高的楼,B
+631,22,22,experience,★,n.,经验,n.,a teaching experience of two years,两年的教学经验,E
+632,22,22,behind,★,prep.,在…后面；落后于,prep.,behind the school gate,在校门后面,B
+633,22,22,likely,★,adj.,很可能的,adj.,more likely to win,更可能赢,L
+634,22,22,staff,★,n.,全体职工；员工,n.,the school staff,全校职工（集合名词）,S
+635,22,22,kill,★,v.,杀死,v.,kill the weeds,除掉杂草,K
+636,22,22,draw,★,v.,绘画,v.,draw a map of China,画一张中国地图,D
+637,22,22,particular,★,adj.,特别的；特定的,adj.,on that particular day,就在那特别的一天,P
+638,22,22,raise,★,v.,举起；提高；募集,v.,raise money for the club,为社团筹钱,R
+639,22,22,town,★,n.,城镇,n.,a small town in Yunnan,云南的一个小镇,T
+640,22,22,care,★,n.,照料,n.,take care of the plants,照料这些植物,C
+641,22,22,international,★,adj.,国际的,adj.,an international match,一场国际比赛,I
+642,22,22,language,★,n.,语言,n.,body language,肢体语言,L
+643,22,22,either,★,adj.,两方任一方的,adj.,either side; both hands,任一边；两只手,E
+644,22,22,hard,★,adj.,难的,adj.,hard as the task was,尽管任务很难,H
+645,22,22,special,★,adj.,特别的,adj.,a special gift for you,给你的特别礼物,S
+646,22,22,else,★,adv.,别的,adv.,where else can we go,还能去哪儿,E
+647,22,22,along,★,adv.,沿着；向前,adv.,walk along the lake,沿湖走,A
+648,22,22,department,★,n.,部门,n.,the science department,理科组,D
+649,22,22,committee,★,n.,委员会,n.,a committee meeting,一次委员会会议,C
+650,22,22,product,★,n.,产品,n.,a farm product,一种农产品,P
+651,22,22,role,★,n.,角色,n.,play an important role,起重要作用,R
+652,22,22,better,★,adj.,较好的,adj.,feel much better,感觉好多了,B
+653,22,22,whole,★,adj.,整个的,adj.,the whole class,全班,W
+654,22,22,practice,★,n.,练习,n.,more practice with you,跟你多练练,P
+655,22,22,letter,★,n.,信,n.,a letter of thanks,一封感谢信,L
+656,22,22,ground,★,n.,地面,n.,sit on the ground,坐在地上,G
+657,23,23,evidence,★,n.,证据,n.,evidence of climate change,气候变化的证据,E
+658,23,23,meeting,★,n.,会,n.,a parents' meeting,一次家长会,M
+659,23,23,strong,★,adj.,强壮的；强大的,adj.,a strong wind,大风,S
+660,23,23,heart,★,n.,心；心脏,n.,learn it by heart,用心记住,H
+661,23,23,rather,★,adv.,宁愿；相当,adv.,rather cold today,今天相当冷,R
+662,23,23,leader,★,n.,领袖,n.,our team leader,我们的队长,L
+663,23,23,light,★,adj.,轻的,adj.,a light suitcase,一只轻便的箱子,L
+664,23,23,wife,★,n.,妻子,n.,his wife and two sons,他的妻子和两个儿子,W
+665,23,23,union,★,n.,联合；工会,n.,a teachers' union,教师工会,U
+666,23,23,finally,★,adv.,最后,adv.,found it at last,最后找到了,F
+667,23,23,half,★,adj.,一半的,adj.,half an hour,半小时,H
+668,23,23,pull,★,n.,拉；拖,n.,pull the door hard,用力拉门,P
+669,23,23,land,★,n.,陆地；土地,n.,land on the farm,在农场落地,L
+670,23,23,event,★,n.,事件,n.,a big school event,学校的一件大事,E
+671,23,23,free,★,adj.,自由的；免费的,adj.,free from homework tonight,今晚没作业,F
+672,23,23,son,★,n.,儿子,n.,their son is ten,他们的儿子十岁,S
+673,23,23,stage,★,n.,舞台,n.,on the stage,在台上,S
+674,23,23,range,★,n.,范围；一系列,n.,a mountain range to the west,西边一条山脉,R
+675,23,23,trade,★,n.,贸易,n.,trade with other countries,与别国贸易,T
+676,23,23,relationship,★,n.,关系,n.,a close family relationship,亲密的家庭关系,R
+677,23,23,arm,★,n.,臂,n.,arm in arm,挽着手臂,A
+678,23,23,true,★,adj.,真的,adj.,a true story of a nurse,一个护士的真实故事,T
+679,23,23,club,★,n.,俱乐部,n.,join the chess club,加国际象棋社,C
+680,23,23,difference,★,n.,不同,n.,make a big difference,有很大影响,D
+681,23,23,account,★,n.,描述；账户,n.,account for half the cost,占了半数费用,A
+682,23,23,thank,★,v.,感谢,v.,thank you for your help,谢谢你的帮助,T
+683,23,23,material,★,n.,材料,n.,reading material for class,课堂阅读材料,M
+684,23,23,short,★,adj.,短的,adj.,a short time ago,不久以前,S
+685,23,23,situation,★,n.,形势,n.,a difficult situation,艰难的处境,S
+686,24,24,model,★,n.,模型,n.,a role model for us,我们的榜样,M
+687,24,24,season,★,n.,季节；赛季,n.,in all seasons,一年四季,S
+688,24,24,record,★,n.,记录,n.,keep a record of it,把它记录下来,R
+689,24,24,manager,★,n.,经理,n.,the manager of the shop,这家店的经理,M
+690,24,24,project,★,n.,工程,n.,a class project,一个班级项目,P
+691,24,24,tax,★,n.,税,n.,pay tax on the income,为收入纳税,T
+692,24,24,director,★,n.,导演；主任；董事,n.,the film director,这部电影的导演,D
+693,24,24,example,★,n.,例子,n.,set a good example,树立好榜样,E
+694,24,24,player,★,n.,运动员；演员,n.,a basketball player,一名篮球运动员,P
+695,24,24,yesterday,★,n.,昨天,n.,yesterday morning,昨天上午,Y
+696,24,24,base,★,n.,基础；基地,n.,based on a real story,根据真实故事改编,B
+697,24,24,especially,★,adv.,特别,adv.,"cities in the south, especially Guangzhou",南方城市，尤其广州,E
+698,24,24,training,★,n.,培训,n.,sports training this summer,今年夏天的体育训练,T
+699,24,24,pick,★,v.,挑选；拾起,v.,pick up the litter,把垃圾捡起来,P
+700,24,24,window,★,n.,窗户,n.,look out of the window,往窗外看,W
+701,24,24,space,★,n.,空间,n.,space for a desk,放得下一张桌子的地方,S
+702,24,24,cover,★,v.,覆盖；报道；读完,v.,cover ten pages a day,一天读十页,C
+703,24,24,official,★,n.,官员；官方的,n.,an official school notice,一张正式校通知,O
+704,24,24,usually,★,adv.,通常,adv.,usually up at six,通常六点起床,U
+705,24,24,whose,★,pron.,谁的,pron.,Whose bag is this?,这是谁的包,W
+706,24,24,everyone,★,pron.,每人,pron.,Everyone is here.,人人都到齐了,E
+707,24,24,university,★,n.,大学,n.,at university,在上大学,U
+708,24,24,couple,★,n.,一对；夫妇,n.,a couple of days,几天,C
+709,24,24,sir,★,n.,先生,n.,"Yes, sir.",好的，先生,S
+710,24,24,hit,★,n.,打击,n.,a hard hit on the head,头部受到重击,H
+711,24,24,indeed,★,adj.,确实,adj.,Thank you indeed.,真是谢谢你,I
+712,24,24,quality,★,n.,质量,n.,good quality paper,质量好的纸,Q
+713,24,24,star,★,n.,星；明星,n.,count the stars in the sky,数天上的星星,S
+714,24,24,rule,★,n.,规则,n.,the rules of the game,游戏规则,R
+715,25,25,certainly,★,adv.,当然,adv.,"certainly, I will",当然，我去,C
+716,25,25,similar,★,adj.,相似的,adj.,be similar to yours,和你的相似,S
+717,25,25,worker,★,n.,工人,n.,a factory worker,一名工厂工人,W
+718,25,25,oil,★,n.,油,n.,oil and gas,石油和天然气,O
+719,25,25,pound,★,n.,磅,n.,ten pounds a week,每周十英镑,P
+720,25,25,nature,★,n.,自然,n.,in the natural world,在自然界中,N
+721,25,25,officer,★,n.,军官,n.,a police officer,一位警官,O
+722,25,25,contain,★,v.,包含,v.,the box contains tools,盒子里有工具,C
+723,25,25,unit,★,n.,单位；单元,n.,a length unit,一个长度单位,U
+724,25,25,method,★,n.,方法,n.,a good study method,好的学习方法,M
+725,25,25,hospital,★,n.,医院,n.,in hospital,住院（不加 the 表住院）,H
+726,25,25,picture,★,n.,图片,n.,take a picture of it,给它拍张照,P
+727,25,25,bed,★,n.,床,n.,make the bed,铺好床,B
+728,25,25,movement,★,n.,运动,n.,the movement of the earth,地球的运动,M
+729,25,25,piece,★,n.,一块；一片；一张,n.,a piece of advice,一条建议,P
+730,25,25,recent,★,adj.,近来的,adj.,in recent years,近几年,R
+731,25,25,reduce,★,v.,减少,v.,reduce plastic use,减少塑料使用,R
+732,25,25,simply,★,adv.,简单地,adv.,simply put it,简单地说,S
+733,25,25,single,★,adj.,单一的,adj.,a single ticket,一张单程票,S
+734,25,25,date,★,n.,日期,n.,make a date for Friday,约在周五,D
+735,25,25,wall,★,n.,墙,n.,a wall of the school hall,学校礼堂的一面墙,W
+736,25,25,news,★,n.,新闻,n.,good news for us,我们的好消息（不可数）,N
+737,25,25,test,★,v.,测试,v.,take a maths test,一次数学测验,T
+738,25,25,movie,★,n.,电影,n.,see a movie tonight,今晚看电影,M
+739,25,25,certain,★,adj.,确定的,adj.,be certain to succeed,一定会成功,C
+740,25,25,north,★,adj.,北的,adj.,in the north of China,在中国北方,N
+741,25,25,computer,★,n.,计算机；电脑,n.,use a computer for notes,用电脑记笔记,C
+742,25,25,personal,★,adj.,个人的,adj.,a personal diary,私人日记,P
+743,25,25,private,★,adj.,私人的,adj.,private information,个人隐私信息,P
+744,26,26,herself,★,pron.,她自己,pron.,She made it herself.,这是她自己做的,H
+745,26,26,amount,★,n.,数量；总额,n.,a large amount of time,大量的时间（配不可数）,A
+746,26,26,bit,★,n.,一点,n.,a bit tired,有点累,B
+747,26,26,technology,★,n.,技术,n.,new farming technology,新的农业技术,T
+748,26,26,catch,★,v.,抓住；赶上,v.,catch the early bus,赶上早班车,C
+749,26,26,step,★,n.,步；步骤,n.,take one step at a time,一步一步来,S
+750,26,26,baby,★,n.,婴儿,n.,a baby of two months,两个月的婴儿,B
+751,26,26,award,★,n.,奖品,n.,win an award for it,为此获奖,A
+752,26,26,attention,★,n.,注意,n.,pay attention to spelling,注意拼写,A
+753,26,26,chapter,★,n.,章,n.,the first chapter of the novel,小说第一章,C
+754,26,26,film,★,n.,电影,n.,a film about teachers,一部讲老师的电影,F
+755,26,26,deal,★,n.,交易；大量,n.,a great deal of work,大量的工作（配不可数）,D
+756,26,26,organization,★,n.,组织,n.,a student organization,一个学生组织,O
+757,26,26,theory,★,n.,理论,n.,in theory it works,理论上它可行,T
+758,26,26,tree,★,n.,树,n.,plant a tree,栽一棵树,T
+759,26,26,red,★,n.,红色,n.,see red in anger,气得发火,R
+760,26,26,nearly,★,adv.,将近,adv.,nearly ready,快好了,N
+761,26,26,wide,★,adj.,宽阔的,adj.,wide open,大开着,W
+762,26,26,south,★,adj.,南方的；南方,adj.,in the south,在南方,S
+763,26,26,hair,★,n.,头发,n.,long black hair,一头黑长发（不可数泛指）,H
+764,26,26,firm,★,n.,公司；坚定的,n.,a small law firm,一家小律师事务所,F
+765,26,26,application,★,n.,申请,n.,an application for the camp,这个营的申请,A
+766,26,26,difficult,★,adj.,困难的；难的,adj.,difficult to say,难说,D
+767,26,26,production,★,n.,生产,n.,car production in China,中国的汽车产量,P
+768,26,26,soon,★,adv.,不久,adv.,see you soon,回头见,S
+769,26,26,board,★,n.,木板；董事会,n.,on the school board,在学校公告栏上,B
+770,26,26,culture,★,n.,文化,n.,an evening culture class,一门晚间文化课,C
+771,26,26,king,★,n.,国王,n.,the king of the fairy tale,童话里的国王,K
+772,26,26,chance,★,n.,机会,n.,by chance,偶然,C
+773,27,27,secretary,★,n.,秘书,n.,the club secretary,社团的秘书,S
+774,27,27,brother,★,n.,兄弟,n.,my elder brother,我哥哥,B
+775,27,27,summer,★,n.,夏天,n.,last summer,去年夏天,S
+776,27,27,share,★,v.,分享,v.,share a taxi with her,和她拼车,S
+777,27,27,hundred,★,num.,百,num.,two hundred students; hundreds of books,两百个学生；数百本书,H
+778,27,27,available,★,adj.,可获得的,adj.,the seats are still available,座位还有,A
+779,27,27,agreement,★,n.,同意,n.,reach an agreement on it,就此达成一致,A
+780,27,27,choice,★,n.,选择,n.,make a choice now,现在就做选择,C
+781,27,27,security,★,n.,安全,n.,an airport security check,机场安检,S
+782,27,27,daughter,★,n.,女儿,n.,their daughter is a nurse,他们的女儿是护士,D
+783,27,27,husband,★,n.,丈夫,n.,her husband works here,她丈夫在这儿工作,H
+784,27,27,floor,★,n.,地板；楼层,n.,on the second floor,在二楼,F
+785,27,27,future,★,n.,将来,n.,in the future,将来,F
+786,27,27,campaign,★,n.,运动；战役,n.,a green-campus campaign,一次绿色校园活动,C
+787,27,27,colour,★,n.,颜色,n.,keep the colour of the wall,保持墙的颜色,C
+788,27,27,population,★,n.,人口,n.,a large population,人口众多,P
+789,27,27,economy,★,n.,经济,n.,a shared economy,共享经济,E
+790,27,27,represent,★,v.,代表,v.,represent our school,代表我们学校,R
+791,27,27,medical,★,adj.,医学的,adj.,medical care in the country,农村医疗,M
+792,27,27,shop,★,v.,购物；商店,v.,shop online for books,在网上买书,S
+793,27,27,loss,★,n.,损失,n.,a heavy loss of money,一大笔钱的损失,L
+794,27,27,clearly,★,adv.,清楚地,adv.,speak clearly to us,跟我们讲清楚,C
+795,27,27,evening,★,n.,傍晚,n.,this evening,今晚,E
+796,27,27,animal,★,n.,动物,n.,a wild animal,一种野生动物,A
+797,27,27,fire,★,n.,火,n.,on fire,着火了,F
+798,27,27,standard,★,n.,标准,n.,a high standard of work,很高的工作标准,S
+799,27,27,wrong,★,adj.,错误的,adj.,get the answer wrong,把题做错,W
+800,27,27,benefit,★,n.,利益,n.,benefit your health,对你的健康有益,B
+801,27,27,anyone,★,pron.,任何人,pron.,anyone can join us,谁都能参加,A
+802,27,27,seldom,,adv.,很少,adv.,We seldom eat out.,我们很少外出吃饭,S
+803,27,27,dull,,adj.,单调的；无聊的,adj.,a dull lesson today,今天这课真无聊,D
+804,28,28,fine,★,adj.,晴朗的；好的；罚款,adj.,a fine day for a picnic,适合野餐的好天,F
+805,28,28,discuss,★,v.,讨论,v.,discuss it with your group,和小组讨论一下,D
+806,28,28,myself,★,pron.,我自己,pron.,I saw it myself.,我亲眼看到的,M
+807,28,28,west,★,adj.,西方的；西部,adj.,in the west of China,在中国西部,W
+808,28,28,sport,★,n.,体育运动,n.,do more sport every day,每天多做运动,S
+809,28,28,per,★,prep.,每,prep.,six yuan per hour,每小时六元,P
+810,28,28,prove,★,v.,证明,v.,the test proved him right,这次测验证明他是对的,P
+811,28,28,rest,★,n.,休息；剩余部分,n.,have a good rest,好好休息,R
+812,28,28,argue,★,v.,争辩,v.,argue about the plan,争论这个计划,A
+813,28,28,charge,★,v.,收费；充电；控告,v.,charge ten yuan for it,这个收费十元,C
+814,28,28,performance,★,n.,演出,n.,a wonderful performance last night,昨晚精彩的演出,P
+815,28,28,fight,★,n.,打架；战斗,n.,fight against the wind,逆风前行,F
+816,28,28,pattern,★,n.,式样,n.,a sentence pattern,一个句型,P
+817,28,28,foreign,★,adj.,外国的,adj.,foreign friends,外国朋友,F
+818,28,28,recently,★,adv.,最近,adv.,seen it recently,最近看过,R
+819,28,28,common,★,adj.,常见的；普通的,adj.,a common mistake,一个常见错误,C
+820,28,28,poor,★,adj.,贫穷的,adj.,a poor family,一户贫穷人家,P
+821,28,28,central,★,adj.,中心的；中央的,adj.,in the central park,在中央公园,C
+822,28,28,happy,★,adj.,快乐的,adj.,a happy childhood,一段快乐的童年,H
+823,28,28,serious,★,adj.,严肃的,adj.,a serious problem,一个严重的问题,S
+824,28,28,popular,,adj.,流行的,adj.,a popular song,一首流行的歌,P
+825,28,28,necessary,,adj.,必要的,adj.,it is necessary to review,复习是有必要的,N
+826,28,28,beautiful,,adj.,美丽的,adj.,a beautiful sunset,美丽的日落,B
+827,28,28,whom,,pron.,谁（who 的宾格）,pron.,the teacher whom we love,我们爱戴的那位老师,W
+828,28,28,rich,,adj.,富有的,adj.,a country rich in water,一个水资源丰富的国家,R
+829,28,28,dangerous,,adj.,危险的,adj.,a dangerous road to school,上学的一条危险的路,D
+830,28,28,famous,,adj.,著名的,adj.,famous for its tea,以茶闻名,F
+831,28,28,strange,,adj.,奇怪的,adj.,a strange place to me,对我来说陌生的地方,S
+832,28,28,expensive,,adj.,昂贵的,adj.,an expensive schoolbag,一个贵书包,E
+833,28,28,useful,,adj.,有用的,adj.,a useful app for words,一个背单词的好应用,U
+834,28,28,weak,,adj.,虚弱的,adj.,be weak in maths,数学较弱,W
+835,28,28,lucky,,adj.,幸运的,adj.,a lucky dog,幸运儿,L
+836,28,28,sad,,adj.,悲伤的,adj.,a sad ending of the story,故事的悲伤结尾,S
+837,28,28,honest,,adj.,诚实的,adj.,an honest boy,一个诚实的男孩,H
+838,29,29,cry,,n.,哭；喊叫,n.,cry for help,哭着呼救,C
+839,29,29,laugh,★,n.,笑,n.,laugh at your own mistake,笑自己的失误,L
+840,29,29,smile,★,n.,微笑,n.,smile at me; laugh aloud,对我微笑；大声笑,S
+841,29,29,sigh,,v.,叹息,v.,sigh with tiredness,累得叹气,S
+842,29,29,cheer,,n.,欢呼；使高兴,n.,cheer me up before the match,赛前让我振作起来,C
+843,29,29,panic,,adj.,惊慌的,adj.,in a panic about the exam,为考试慌了神,P
+844,29,29,fear,,n.,害怕,n.,in fear of the dark,怕黑,F
+845,29,29,worry,,n.,担心,n.,worry about the result; fear the test,担心结果；害怕考试,W
+846,29,29,slight,,adj.,轻微的,adj.,a slight cold,轻微感冒,S
+847,29,29,plenty,,n.,充足,n.,plenty of time,充足的时间,P
+848,29,29,lack,,n.,缺乏,n.,a lack of sleep,缺少睡眠,L
+849,29,29,quick,,adj.,快的；迅速的,adj.,a quick look,很快看一眼,Q
+850,29,29,rapid,,adj.,迅速的,adj.,rapid progress in English,英语进步很快,R
+851,29,29,slow,,adv.,慢的,adv.,slow but sure,慢而稳,S
+852,29,29,sudden,,adj.,突然的,adj.,a sudden change of weather,天气突然变化,S
+853,29,29,immediately,,adv.,立即,adv.,answer me immediately,立刻回答我,I
+854,29,29,eventually,,adv.,最终地,adv.,eventually he agreed,他最后同意了,E
+855,29,29,gradually,,adv.,逐渐地,adv.,it gradually got easier,它逐渐变容易,G
+856,29,29,weather,,n.,天气,n.,a changeable spring weather,春天多变的天气,W
+857,29,29,climate,,n.,气候,n.,warm today; a wet summer climate,今天暖和；夏季多雨的气候,C
+858,29,29,storm,,n.,风暴,n.,a rainstorm on the way,路上的一场暴雨,S
+859,29,29,flood,,n.,洪水,n.,the flood last summer,去年夏天的洪水,F
+860,29,29,temperature,,n.,温度,n.,a high body temperature,高烧,T
+861,29,29,lot,★,n.,许多,n.,a lot of rain,很多雨,L
+862,29,29,toward,★,prep.,向,prep.,walk toward the gate,朝门口走,T
+863,29,29,someone,★,pron.,某一个人,pron.,someone left a note,有人留了张条子,S
+864,29,29,third,★,num.,第三,num.,in the third grade,在三年级,T
+865,29,29,twenty,★,num.,二十,num.,twenty years old,二十岁,T
+866,29,29,throw,★,v.,投；扔,v.,throw the ball back,把球扔回去,T
+867,30,30,top,★,n.,顶部,n.,at the top of the hill,在山顶,T
+868,30,30,fill,★,v.,填满；装满,v.,fill in the blanks,填空,F
+869,30,30,knowledge,★,n.,知识,n.,a book of medical knowledge,一本讲医学知识的书,K
+870,30,30,blood,★,n.,血,n.,give blood to the hospital,去医院献血,B
+871,30,30,march,★,n.,行军；三月,n.,a long march to school,去学校的长途步行,M
+872,30,30,push,★,n.,推,n.,push the cart to the door,把小车推到门口,P
+873,30,30,size,★,n.,尺寸,n.,of medium size,中号的,S
+874,30,30,introduce,★,v.,介绍,v.,introduce a new teacher,介绍一位新老师,I
+875,30,30,garden,★,n.,花园,n.,work in the garden,在菜园里干活,G
+876,30,30,store,★,n.,商店；贮藏,n.,a book store near school,学校附近的书店,S
+877,30,30,environment,★,n.,环境,n.,protect the local environment,保护当地环境,E
+878,30,30,note,★,n.,笔记；便条,n.,take notes in class,课上记笔记,N
+879,30,30,success,★,n.,成功,n.,a success in the contest,比赛中的成功,S
+880,30,30,near,★,adj.,近的,adj.,near the train station,靠近火车站,N
+881,30,30,natural,★,adj.,自然的,adj.,in natural conditions,在自然状态下,N
+882,30,30,thought,★,n.,思考,n.,a deep thought about the law,关于这条定律的深入思考,T
+883,30,30,list,★,n.,名单；列表,n.,a list of new words,生词表,L
+884,30,30,race,★,n.,比赛；种族,n.,a boat race on the lake,湖上的划船比赛,R
+885,30,30,relation,★,n.,关系,n.,a close relation to his plan,与他计划的密切联系,R
+886,30,30,hot,★,adj.,热的,adj.,a hot summer day,炎热的一天,H
+887,30,30,sea,★,n.,海,n.,life under the sea,海底的生命,S
+888,30,30,labour,★,n.,劳动,n.,hard physical labour,繁重的体力劳动,L
+889,30,30,dead,★,adj.,死的,adj.,a dead tree,一棵枯树,D
+890,30,30,capital,★,n.,首都；大写字母,n.,the capital of France,法国的首都,C
+891,30,30,round,★,adv.,围绕；圆的,adv.,all year round,全年,R
+892,30,30,article,★,n.,文章,n.,an article about city life,一篇讲城市生活的文章,A
+893,30,30,hotel,★,n.,旅馆,n.,a small hotel by the sea,海边一家小旅馆,H
+894,30,30,above,★,prep.,在…上面,prep.,flies above the lake,从湖面上方飞过,A
+895,30,30,east,★,adj.,东方的；东部,adj.,the east of China,中国东部,E
+896,31,31,village,★,n.,村庄,n.,a quiet mountain village,一个安静的山村,V
+897,31,31,station,★,n.,站,n.,the bus station,汽车站,S
+898,31,31,treatment,★,n.,治疗,n.,a new treatment for coughs,治咳嗽的新疗法,T
+899,31,31,beyond,★,prep.,超过；在…那一边,prep.,beyond the hill,在山那边,B
+900,31,31,cup,★,n.,杯子；奖杯,n.,a cup of hot milk,一杯热牛奶,C
+901,31,31,protect,★,v.,保护,v.,protect your eyes from sun,防晒护眼睛,P
+902,31,31,dog,★,n.,狗,n.,walk the dog daily,每天遛狗,D
+903,31,31,please,★,v.,请,v.,do it to please your parents,为让父母高兴而做,P
+904,31,31,ready,★,adj.,准备好的,adj.,get ready for class,做好上课准备,R
+905,31,31,whatever,★,conj. & pron.,无论什么,conj. & pron.,whatever you say,无论你说什么,W
+906,31,31,difficulty,★,n.,困难,n.,with difficulty,困难地,D
+907,31,31,machine,★,n.,机器,n.,a washing machine,一台洗衣机,M
+908,31,31,left,★,adj.,左边的,adj.,on the left,在左边,L
+909,31,31,mile,★,n.,英里,n.,a mile away,一英里远,M
+910,31,31,compare,★,v.,比较,v.,compare A with B,把 A 和 B 作比较,C
+911,31,31,lady,★,n.,女士,n.,a kind lady,一位和善的女士,L
+912,31,31,final,★,adj.,最后的,adj.,the final exam,期末考试,F
+913,31,31,task,★,n.,任务,n.,a hard task,一项艰巨任务,T
+914,31,31,ability,★,n.,能力,n.,the ability to speak English,说英语的能力,A
+915,31,31,behaviour,★,n.,行为,n.,good behaviour in class,课上表现良好,B
+916,31,31,wonder,★,v.,惊奇；想知道,v.,I wonder why he left.,我想知道他为什么走了,W
+917,31,31,science,★,n.,科学,n.,a science museum,一座科技馆,S
+918,31,31,television,★,n.,电视,n.,watch TV for an hour,看一小时电视,T
+919,31,31,box,★,n.,盒子,n.,a box of tea,一盒茶,B
+920,31,31,feeling,★,n.,感情,n.,a feeling of success,一种成功的感觉,F
+921,31,31,pretty,★,adj.,相当；漂亮的,adj.,a pretty little garden,一个漂亮的小花园,P
+922,31,31,everybody,★,pron.,每人,pron.,Everybody laughed.,大家都笑了,E
+923,31,31,hall,★,n.,大厅,n.,in the school hall,在学校礼堂,H
+924,31,31,skill,★,n.,技能,n.,a useful reading skill,有用的阅读技巧,S
+925,32,32,horse,★,n.,马,n.,ride a horse,骑马,H
+926,32,32,lay,★,v.,放置,v.,lay the book down; lie down,把书放下；躺下,L
+927,32,32,message,★,n.,消息,n.,send me a message,给我发个消息,M
+928,32,32,outside,★,n.,外面,n.,wait outside the gate,在门外等,O
+929,32,32,nor,★,conj.,也不,conj.,Nor did he say a word.,他一句话也没说（倒装）,N
+930,32,32,normal,★,n.,正常的,n.,a normal school day,平常的上学日,N
+931,32,32,army,★,n.,军队,n.,the Chinese army,中国军队,A
+932,32,32,glass,★,n.,玻璃；玻璃杯,n.,a glass of milk; drinking glasses,一杯牛奶；玻璃杯,G
+933,32,32,sister,★,n.,姐妹,n.,my elder sister,我姐姐,S
+934,32,32,ok,★,adv.,好；可以,adv.,That's OK with me.,我没问题,O
+935,32,32,total,★,adj.,总的；总数,adj.,a total of forty people,总共四十人,T
+936,32,32,miss,★,v.,错过；想念,v.,miss the bus; miss my grandma,错过公交；想奶奶,M
+937,32,32,avoid,★,v.,避免,v.,avoid making the same error,避免犯同样的错,A
+938,32,32,bill,★,n.,账单,n.,pay the electricity bill,付电费,B
+939,32,32,gun,★,n.,枪,n.,a water gun,一把水枪,G
+940,32,32,duty,★,n.,责任,n.,it is my duty to help,帮忙是我的责任,D
+941,32,32,truth,★,n.,真相；事实,n.,tell you the truth,跟你说实话,T
+942,32,32,leg,★,n.,腿,n.,a broken leg,摔断的腿,L
+943,32,32,song,★,n.,歌曲,n.,sing an English song,唱一首英文歌,S
+944,32,32,dark,★,n.,黑暗的；昏暗,n.,in the dark,在黑暗里,D
+945,32,32,various,★,adj.,各种各样的,adj.,various ways to go there,去那里的各种方式,V
+946,32,32,discussion,★,n.,讨论,n.,a long discussion about it,关于它的长时间讨论,D
+947,32,32,guess,★,v.,猜,v.,guess my age,猜我的年龄,G
+948,32,32,chairman,★,n.,主席,n.,the chairman of the meeting,会议主持人,C
+949,32,32,hang,★,v.,悬挂,v.,He hung his coat on the wall.,他把外套挂在墙上,H
+950,32,32,rock,★,n.,岩石,n.,a rock by the sea,海边的一块岩石,R
+951,32,32,sun,★,n.,太阳,n.,the sun came out,太阳出来了,S
+952,32,32,river,★,n.,河流,n.,a clean river through town,一条穿城而过的清溪,R
+953,32,32,legal,★,adj.,合法的；法律的,adj.,a legal working age,法定工作年龄,L
+954,33,33,cold,★,adj.,冷的,adj.,a cold winter day,寒冷的一天,C
+955,33,33,stone,★,n.,石头,n.,a stone bridge,一座石桥,S
+956,33,33,conference,★,n.,（正式）会议,n.,a press conference,一场新闻发布会,C
+957,33,33,green,★,adj.,绿色的,adj.,green fruit not yet ripe,还没熟的青果,G
+958,33,33,memory,★,n.,记忆；回忆,n.,a good memory for words,记词的好记性,M
+959,33,33,card,★,n.,卡片,n.,a birthday card,一张生日贺卡,C
+960,33,33,seat,★,n.,座位,n.,take a seat,坐下,S
+961,33,33,nice,★,adj.,好的,adj.,a nice person to work with,一位共事很愉快的人,N
+962,33,33,spring,,n.,春天,n.,in spring,在春天,S
+963,33,33,improve,,v.,改进,v.,improve your writing,提高写作,I
+964,33,33,radio,,n.,无线电,n.,listen to the radio,听收音机,R
+965,33,33,imagine,,v.,想象；设想,v.,imagine living on the moon,想象住在月球,I
+966,33,33,tonight,,adv.,今晚,adv.,tonight's match,今晚的比赛,T
+967,33,33,basic,,adj.,基本的,adj.,basic maths skills,基础数学技能,B
+968,33,33,huge,,adj.,巨大的,adj.,a huge crowd outside,外面一大群人,H
+969,33,33,ball,,n.,球,n.,a ball of paper,一个纸团,B
+970,33,33,yourself,,pron.,你自己,pron.,Help yourself to the cake.,请自便吃蛋糕,Y
+971,33,33,traditional,,adj.,传统的,adj.,a traditional Chinese festival,一个中国传统节日,T
+972,33,33,peace,,n.,和平,n.,live in peace,平静地生活,P
+973,33,33,prevent,,v.,防止,v.,prevent us from doing it,阻止我们做这件事,P
+974,33,33,shake,,v.,摇动；（使）动摇,v.,his hands shook with cold,他的手冻得发抖,S
+975,33,33,fly,,n.,飞；飞行,n.,She flew a kite with us.,她和我们一起放风筝,F
+976,33,33,heavy,,adj.,重的,adj.,a heavy box to lift,一个要抬的重箱,H
+977,33,33,interview,,n.,面试；采访,n.,a job interview next Monday,下周一的求职面试,I
+978,33,33,chair,,n.,椅子,n.,sit in that chair,坐那把椅子,C
+979,33,33,fish,,n.,鱼,n.,catch some fish for dinner,晚饭钓些鱼,F
+980,33,33,holiday,,n.,假日,n.,the summer holiday,暑假,H
+981,33,33,camera,,n.,照相机,n.,take photos with a camera,用相机拍照,C
+982,33,33,pupil,,n.,（小学）学生；瞳孔,n.,a pupil in Grade 3,三年级的小学生,P
+983,34,34,weight,,n.,重量；体重,n.,a weight of ten kilos,十公斤的重量,W
+984,34,34,advice,,n.,忠告,n.,a piece of good advice,一条好建议,A
+985,34,34,inside,,prep.,在…里面,prep.,inside the museum,在博物馆里,I
+986,34,34,library,,n.,图书馆,n.,in the school library,在学校图书馆,L
+987,34,34,advantage,,n.,优点,n.,an advantage of living here,住这儿的一个好处,A
+988,34,34,surface,,n.,表面,n.,on the surface of the water,在水面上,S
+989,34,34,deep,,adj.,深的,adj.,a deep lake,一个深湖,D
+990,34,34,edge,,n.,边缘,n.,at the edge of the field,在田地边上,E
+991,34,34,trouble,,v.,麻烦；困难,v.,get into trouble with the law,惹上法律问题,T
+992,34,34,island,,n.,岛,n.,a small island in the lake,湖中的小岛,I
+993,34,34,shoulder,,n.,肩膀,n.,a pain in my shoulder,肩膀疼,S
+994,34,34,depend,,v.,依靠,v.,it depends on the weather,这要看天气,D
+995,34,34,middle,,n.,中间,n.,in the middle of the room,在房间中间,M
+996,34,34,competition,,n.,比赛；竞争,n.,a singing competition,一场歌唱比赛,C
+997,34,34,instead,,adv.,代替；反而,adv.,instead of complaining,与其抱怨,I
+998,34,34,speaker,,n.,说话者；演讲人,n.,a speech by our head teacher,班主任的演讲,S
+999,34,34,somebody,,pron.,某人,pron.,Somebody is at the door.,有人在门口,S
+1000,34,34,magazine,,n.,杂志,n.,a teen magazine,一本青少年杂志,M
+1001,34,34,text,,n.,课文；文本,n.,the text for today,今天的课文,T
+1002,34,34,soldier,,n.,士兵,n.,a young soldier,一位年轻战士,S
+1003,34,34,thirty,,num.,三十,num.,thirty years old,三十岁,T
+1004,34,34,bag,,n.,袋子；包,n.,my school bag,我的书包,B
+1005,34,34,western,,adj.,西方的,adj.,western food,西餐,W
+1006,34,34,heat,,n.,热,n.,the heat of summer,夏天的炎热,H
+1007,34,34,marriage,,n.,婚姻；结婚,n.,a marriage of ten years,十年的婚姻,M
+1008,34,34,mouth,,n.,嘴,n.,open your mouth wide,把嘴张大,M
+1009,34,34,sing,,v.,唱,v.,She sang us an old song.,她给我们唱了首老歌,S
+1010,34,34,realise,,v.,认识到,v.,I realised my mistake.,我意识到了自己的错误,R
+1011,34,34,owner,,n.,物主；所有者,n.,the owner of the bike,这辆自行车的主人,O
+1012,35,35,earth,,n.,地球；泥土,n.,the earth around the sun,地球绕着太阳,E
+1013,35,35,commercial,,adj.,贸易的,adj.,a commercial TV channel,一个商业电视频道,C
+1014,35,35,address,,n.,地址,n.,your home address,你的家庭住址,A
+1015,35,35,object,,n.,物体；目标；反对,n.,the object of the game,这场比赛的目的,O
+1016,35,35,yard,,n.,院子,n.,in the school yard,在校园里,Y
+1017,35,35,communication,,n.,交际,n.,good communication with parents,和父母的良好沟通,C
+1018,35,35,fifty,,num.,五十,num.,fifty years ago,五十年前,F
+1019,35,35,finger,,n.,手指,n.,a cut on my finger,手指上的一道口子,F
+1020,35,35,civil,,adj.,公民的；国内的,adj.,civil service jobs,公务员工作,C
+1021,35,35,scientist,,n.,科学家,n.,a climate scientist,一位气候科学家,S
+1022,35,35,safe,,adj.,安全的,adj.,safe enough to walk home,走路回家足够安全,S
+1023,35,35,influence,,n.,影响,n.,a good influence on kids,对孩子的好影响,I
+1024,35,35,newspaper,,n.,报纸,n.,read the news in a newspaper,在报纸上看新闻,N
+1025,35,35,bird,,n.,鸟,n.,a bird on the tree,树上的一只鸟,B
+1026,35,35,interesting,,adj.,有趣的,adj.,an interesting book report,一篇有趣的读书报告,I
+1027,35,35,tomorrow,,adv.,明天,adv.,the meeting is tomorrow,明天开会,T
+1028,35,35,dinner,,n.,正餐；宴会,n.,have dinner at six,六点吃晚饭,D
+1029,35,35,quarter,,n.,四分之一,n.,a quarter past six,六点一刻,Q
+1030,35,35,none,,pron.,一个也没有,pron.,none of us; nobody knows,我们谁都不；没人知道,N
+1031,35,35,front,,adj.,前面的,adj.,in the front row,在前排,F
+1032,35,35,born,,adj.,出生的；天生的,adj.,she was born in a village,她出生在一个村子,B
+1033,35,35,wind,,n.,风；气息,n.,a cold wind from the north,北方来的冷风,W
+1034,35,35,fast,,adj.,快的,adj.,a fast train to Nanjing,去南京的高铁,F
+1035,35,35,alone,,adj.,单独的,adj.,live alone but happy,一个人住也很开心,A
+1036,35,35,railway,,n.,铁路,n.,by railway to Shanghai,坐铁路去上海,R
+1037,35,35,speech,,n.,演讲,n.,make a speech at the meeting,会上发言,S
+1038,35,35,successful,,adj.,成功的,adj.,a successful school show,一次成功的校园演出,S
+1039,35,35,corner,,n.,角,n.,at the street corner,在街角,C
+1040,35,35,southern,,adj.,南部的,adj.,southern China,中国南方,S
+1041,36,36,fresh,,adj.,新鲜的,adj.,fresh air after rain,雨后清新的空气,F
+1042,36,36,forest,,n.,森林,n.,a pine forest on the hill,山上的一片松林,F
+1043,36,36,video,,n.,录像,n.,a short video about pandas,一个讲熊猫的短视频,V
+1044,36,36,restaurant,,n.,饭馆,n.,a Chinese restaurant downtown,市区一家中餐馆,R
+1045,36,36,afternoon,,n.,下午,n.,this afternoon,今天下午,A
+1046,36,36,review,,v.,复习；评论,v.,review the new words tonight,今晚复习生词,R
+1047,36,36,safety,,n.,安全,n.,drive for safety,为安全而谨慎开车,S
+1048,36,36,hill,,n.,小山,n.,up the hill,上山,H
+1049,36,36,hardly,,adv.,几乎不,adv.,He could hardly hear us.,他几乎听不见我们,H
+1050,36,36,below,,prep.,在…下面,prep.,ten degrees below zero,零下十度,B
+1051,36,36,tea,,n.,茶,n.,a cup of green tea,一杯绿茶,T
+1052,36,36,sale,,n.,出售；销售,n.,tickets on sale,门票在售,S
+1053,36,36,sky,,n.,天空,n.,a clear blue sky,湛蓝的天空,S
+1054,36,36,fair,,adj.,公平的,adj.,a fair game for all,对大家都公平的比赛,F
+1055,36,36,plane,,n.,飞机,n.,a small plane over the hill,山上的一架小飞机,P
+1056,36,36,nobody,,n.,没有人,n.,nobody answered the phone,没人接电话,N
+1057,36,36,powerful,,adj.,强大的；有力的,adj.,a powerful computer,一台高性能电脑,P
+1058,36,36,perfect,,adj.,完美的,adj.,a perfect day for a picnic,适合野餐的完美一天,P
+1059,36,36,trust,,v.,相信,v.,trust your own teacher,相信你自己的老师,T
+1060,36,36,conversation,,n.,谈话,n.,a long conversation with her,和她的长谈,C
+1061,36,36,farm,,n.,农场,n.,work on a farm,在农场干活,F
+1062,36,36,sentence,,n.,句子,n.,write five sentences,写五个句子,S
+1063,36,36,primary,,adj.,初级的；主要的,adj.,primary school students,小学生,P
+1064,36,36,sleep,,n.,睡觉,n.,get enough sleep,睡够,S
+1065,36,36,nuclear,,adj.,核的；原子能的,adj.,nuclear power stations,核电站,N
+1066,36,36,spirit,,n.,精神,n.,a team spirit of never quitting,永不放弃的团队精神,S
+1067,36,36,doubt,,n.,怀疑,n.,I doubt whether it is true.,我怀疑这是不是真的,D
+1068,36,36,train,,n.,火车,n.,take the train to Suzhou,坐火车去苏州,T
+1069,36,36,accident,,n.,事故,n.,a traffic accident on the road,路上的一起交通事故,A
+1070,37,37,camp,,n.,营地；野营,n.,a summer camp in the hills,山里的一次夏令营,C
+1071,37,37,brain,,n.,脑（子）；头脑,n.,a quick brain,反应快的头脑,B
+1072,37,37,weekend,,n.,周末,n.,at the weekend,在周末,W
+1073,37,37,dozen,,n.,十二个；一打,n.,a dozen eggs,一打鸡蛋,D
+1074,37,37,shape,,n.,形状,n.,in the shape of a star,星形的,S
+1075,37,37,african,,adj.,非洲的,adj.,an African country,一个非洲国家,A
+1076,37,37,sorry,,adj.,对不起,adj.,sorry for being late,为迟到而抱歉,S
+1077,37,37,fan,,n.,迷；风扇,n.,a fan of folk music,民乐迷,F
+1078,37,37,museum,,n.,博物馆,n.,the science museum,科技馆,M
+1079,37,37,stick,,v.,粘贴；坚持,v.,stick to the plan,坚持计划,S
+1080,37,37,hole,,n.,洞,n.,a hole in my sock,袜子上的一个洞,H
+1081,37,37,pair,,n.,一双,n.,a pair of shoes; two pairs of,一双鞋；两双,P
+1082,37,37,marry,,v.,结婚；娶；嫁,v.,she married a doctor,她嫁给了一个医生,M
+1083,37,37,ship,,n.,船,n.,a ship leaving port,一艘离港的船,S
+1084,37,37,collect,,v.,收集,v.,collect old stamps,收集旧邮票,C
+1085,37,37,queen,,n.,皇后,n.,the queen of the UK,英国女王,Q
+1086,37,37,driver,,n.,司机,n.,the school bus driver,校车司机,D
+1087,37,37,meaning,,n.,意思,n.,the meaning of the word,这个词的意思,M
+1088,37,37,ice,,n.,冰,n.,on the ice,在冰上,I
+1089,37,37,boat,,n.,小船,n.,a boat on the lake,湖上的一条船,B
+1090,37,37,exercise,,n.,锻炼,n.,do morning exercises; take exercise,做早操；锻炼,E
+1091,37,37,wood,,n.,木头,n.,a desk made of wood,一张木桌,W
+1092,37,37,august,,n.,8月,n.,in August,在八月,A
+1093,37,37,mountain,,n.,山,n.,a high mountain road,一条高山公路,M
+1094,37,37,winter,,n.,冬天,n.,a cold winter,寒冷的冬天,W
+1095,37,37,speed,,n.,速度,n.,at a high speed,以高速行驶,S
+1096,37,37,screen,,n.,屏幕；银幕,n.,a bright TV screen,明亮的电视屏,S
+1097,37,37,hide,,v.,躲藏；隐藏,v.,hide the gifts from her,把礼物藏起来不让她知道,H
+1098,37,37,mark,,n.,标记,n.,a question mark,一个问号,M
+1099,38,38,gold,,n.,黄金；金制的,n.,a gold ring,一枚金戒指,G
+1100,38,38,separate,,v.,分开的；分开,v.,separate the two groups,把两组分开,S
+1101,38,38,european,,adj.,欧洲的,adj.,european countries,欧洲各国,E
+1102,38,38,danger,,n.,危险,n.,in danger,处于危险中,D
+1103,38,38,progress,,n.,进步,n.,make progress in English,英语有进步,P
+1104,38,38,path,,n.,小道,n.,a path through the wood,穿过树林的小路,P
+1105,38,38,flower,,n.,花,n.,wild flowers on the hill,山上的野花,F
+1106,38,38,christian,,n.,基督徒,n.,a christian festival,一个基督教的节日,C
+1107,38,38,willing,,adj.,乐意的,adj.,be willing to help,乐于帮忙,W
+1108,38,38,prison,,n.,监狱,n.,ten years in prison,十年监禁,P
+1109,38,38,guard,,n.,警卫；保卫,n.,on guard at the gate,在门口值勤,G
+1110,38,38,tool,,n.,工具,n.,a useful study tool,一个有用的学习工具,T
+1111,38,38,vehicle,,n.,交通工具,n.,an electric vehicle,一辆电动车,V
+1112,38,38,sight,,n.,视力；景象,n.,at first sight,第一眼,S
+1113,38,38,wine,,n.,酒,n.,a glass of red wine,一杯红酒,W
+1114,38,38,ring,,v.,（铃、电话）响；环,v.,The phone rang twice.,电话响了两遍,R
+1115,38,38,bright,,adj.,明亮的,adj.,a bright student,聪明的学生,B
+1116,38,38,guest,,n.,客人,n.,a dinner guest,一位晚宴客人,G
+1117,38,38,tiny,,adj.,极小的,adj.,a tiny village in hills,山间的一个小村,T
+1118,38,38,clothes,,n.,衣服,n.,fold the clothes,把衣服叠好,C
+1119,38,38,active,,adj.,积极的,adj.,an active member of the club,社团的活跃成员,A
+1120,38,38,feed,,v.,喂养；喂,v.,feed the chickens,喂鸡,F
+1121,38,38,telephone,,v.,打电话,v.,telephone me tonight,今晚给我打电话,T
+1122,38,38,count,,v.,数,v.,count from one to ten,从一数到十,C
+1123,38,38,farmer,,n.,农民,n.,a fruit farmer,一位果农,F
+1124,38,38,package,,n.,包裹；包装,n.,a package from home,家里寄来的包裹,P
+1125,38,38,ear,,n.,耳朵；听力,n.,a pain in my ear,耳朵疼,E
+1126,38,38,lift,,v.,举起,v.,lift the heavy case,举起这个重箱子,L
+1127,38,38,jump,,n.,跳跃,n.,jump over a rope,跳绳,J
+1128,39,39,forty,,num.,四十,num.,forty years old,四十岁,F
+1129,39,39,cross,,adj.,交叉；生气的,adj.,cross with me about it,别跟我提这事（生气）,C
+1130,39,39,warm,,adj.,暖和的,adj.,a warm welcome,热烈欢迎,W
+1131,39,39,visitor,,n.,访问者,n.,a foreign visitor to our school,我校的一位外宾,V
+1132,39,39,insist,,v.,坚持,v.,insist on going alone,坚持一个人去,I
+1133,39,39,somewhere,,adv.,在某处,adv.,somewhere quiet to read,一个安静读书的地方,S
+1134,39,39,background,,n.,背景,n.,his family background,他的家庭背景,B
+1135,39,39,spread,,v.,传播；蔓延,v.,the news spread fast,消息传得很快,S
+1136,39,39,baseball,,n.,棒球,n.,a baseball game,一场棒球赛,B
+1137,39,39,soft,,adj.,软的,adj.,soft light in the room,屋里柔和的光,S
+1138,39,39,egg,,n.,蛋,n.,boil an egg for breakfast,早饭煮个鸡蛋,E
+1139,39,39,introduction,,n.,介绍；引进,n.,an introduction to AI,人工智能入门,I
+1140,39,39,anybody,,pron.,任何人,pron.,Is anybody in?,有人在吗（疑问）,A
+1141,39,39,murder,,v.,谋杀,v.,a murder in the novel,小说里的一起凶案,M
+1142,39,39,gift,,n.,礼物；天赋,n.,a birthday gift from her,她送的生日礼物,G
+1143,39,39,coffee,,n.,咖啡,n.,a cup of coffee,一杯咖啡,C
+1144,39,39,cheap,,adj.,便宜的,adj.,a cheap bus ticket,一张便宜的汽车票,C
+1145,39,39,bus,,n.,公共汽车,n.,take bus No.2,坐二路公交,B
+1146,39,39,afraid,,adj.,害怕的,adj.,I am afraid it will rain.,我担心要下雨,A
+1147,39,39,wonderful,,adj.,美妙的,adj.,a wonderful school show,一场精彩的校园演出,W
+1148,39,39,row,,n.,一排；一行；划船,n.,a row of tall trees,一排高树,R
+1149,39,39,blow,,n.,吹；打击,n.,a strong blow to the door,对门的一记猛撞,B
+1150,39,39,meal,,n.,一餐；饭菜,n.,a light meal before the game,赛前的一顿便饭,M
+1151,39,39,tour,,n.,旅行；参观,n.,a tour around the old town,老城区一游,T
+1152,39,39,burn,,v.,燃烧；烧伤,v.,My hand got burnt.,我的手烫伤了,B
+1153,39,39,shoe,,n.,鞋,n.,take off your shoes,把鞋脱了,S
+1154,39,39,football,,n.,（英式）足球,n.,a football match tonight,今晚一场足球赛,F
+1155,39,39,mistake,,n.,错误,n.,make a mistake; by mistake,犯错；无意中,M
+1156,39,39,quiet,,adj.,安静的,adj.,Keep quiet in class.,课上保持安静,Q
+1157,40,40,aware,,adj.,意识到的；知道的,adj.,be aware of the risk,意识到这个风险,A
+1158,40,40,northern,,adj.,北方的,adj.,northern China,中国北方,N
+1159,40,40,twelve,,num.,十二,num.,twelve years old,十二岁,T
+1160,40,40,flat,,adj.,平的,adj.,a flat tyre; a flat in the city,漏气的轮胎；一套公寓,F
+1161,40,40,cool,,adj.,凉的,adj.,a cool evening,凉爽的傍晚,C
+1162,40,40,gentleman,,n.,绅士,n.,a young gentleman,一位年轻的绅士,G
+1163,40,40,proper,,adj.,恰当的,adj.,the proper way to ask,提问的恰当方式,P
+1164,40,40,victory,,n.,胜利,n.,a great victory for us,我们的一次大胜利,V
+1165,40,40,healthy,,adj.,健康的,adj.,eat well to stay healthy,吃好以保持健康,H
+1166,40,40,classroom,,n.,教室,n.,in our new classroom,在我们的新教室,C
+1167,40,40,photograph,,n.,照片,n.,take a photograph of the lake,给湖拍张照,P
+1168,40,40,daily,,adj.,每日的,adj.,a daily habit of reading,每天阅读的习惯,D
+1169,40,40,knee,,n.,膝盖,n.,hurt my knee,伤了膝盖,K
+1170,40,40,tape,,n.,磁带,n.,a tape of old songs,一盘老歌磁带,T
+1171,40,40,rain,,n.,雨,n.,a heavy rain last night,昨晚一场大雨,R
+1172,40,40,appropriate,,adj.,合适的,adj.,an appropriate gift for her,送她的合适礼物,A
+1173,40,40,plate,,n.,盘子；金属板,n.,a plate of rice,一盘米饭,P
+1174,40,40,birth,,n.,出生,n.,a baby's birth,一个婴儿的降生,B
+1175,40,40,tie,,v.,系；拴；领带,v.,tie your shoes,把鞋带系好,T
+1176,40,40,factory,,n.,工厂,n.,work in a shoe factory,在鞋厂工作,F
+1177,40,40,circle,,n.,圆；圆圈,n.,a circle of friends,一圈朋友,C
+1178,40,40,bottom,,n.,底部,n.,at the bottom of the page,在页面底部,B
+1179,40,40,neck,,n.,颈,n.,a long neck on the coat,这件大衣的长领子,N
+1180,40,40,intention,,n.,打算,n.,with no intention of staying,无意久留,I
+1181,40,40,plastic,,adj.,塑料；塑料的,adj.,a plastic bag,一个塑料袋,P
+1182,40,40,tall,,adj.,高的,adj.,a tall young man,一个高个年轻人,T
+1183,40,40,alive,,adj.,活着的,adj.,keep the fish alive,让鱼活着,A
+1184,40,40,chicken,,n.,鸡,n.,a chicken for dinner,晚饭的一只鸡,C
+1185,40,40,map,,n.,地图,n.,a map of the city,一张城市地图,M
+1186,41,41,fourth,,num.,第四,num.,in the fourth grade,上四年级,F
+1187,41,41,divide,,v.,分开；划分,v.,divide the cake into four,把蛋糕分成四份,D
+1188,41,41,welcome,,int. & n.,欢迎,int. & n.,a warm welcome speech,一篇热情欢迎的讲话,W
+1189,41,41,paint,,n.,绘画；油漆,n.,paint the wall white,把墙漆成白色,P
+1190,41,41,nod,,v.,点头,v.,nod to me in the hall,在大厅里对我点头,N
+1191,41,41,dry,,v.,干的；干燥,v.,dry your hands,把手擦干,D
+1192,41,41,instruction,,n.,说明,n.,follow the instructions,按照说明来,I
+1193,41,41,pool,,n.,水池；游泳池,n.,a swimming pool at school,学校一个游泳池,P
+1194,41,41,climb,,v.,爬,v.,climb the hill after rain,雨后爬山,C
+1195,41,41,sweet,,n.,甜的；糖果,n.,too many sweets,太多糖果,S
+1196,41,41,bedroom,,n.,寝室,n.,a small bedroom of mine,我的间小卧室,B
+1197,41,41,salt,,n.,盐,n.,add salt to the soup,往汤里加盐,S
+1198,41,41,metal,,n.,金属,n.,a metal box,一个金属盒,M
+1199,41,41,fat,,n.,肥胖的；脂肪,n.,too much fat in food,食物里脂肪太多,F
+1200,41,41,ticket,,n.,票,n.,a ticket for the concert,一场音乐会门票,T
+1201,41,41,correct,,v.,改正,v.,correct my spelling,改我的拼写,C
+1202,41,41,urban,,adj.,城市的,adj.,urban life today,如今的城市生活,U
+1203,41,41,bottle,,n.,瓶子,n.,a bottle of water,一瓶水,B
+1204,41,41,lunch,,n.,午餐,n.,have lunch at school,在学校吃午饭,L
+1205,41,41,shout,,n.,喊；呼喊,n.,Don't shout at me.,别冲我喊,S
+1206,41,41,sugar,,n.,糖,n.,no sugar in my tea,我的茶不加糖,S
+1207,41,41,planet,,n.,行星,n.,a planet with water,一颗有水的行星,P
+1208,41,41,enemy,,n.,敌人,n.,our biggest enemy — laziness,我们最大的敌人是懒惰,E
+1209,41,41,scientific,,adj.,科学的,adj.,a scientific study of sleep,一项关于睡眠的科学研究,S
+1210,41,41,impossible,,adj.,不可能的,adj.,it is impossible to finish today,今天不可能做完,I
+1211,41,41,pleasure,,n.,高兴,n.,with great pleasure,非常乐意,P
+1212,41,41,pocket,,n.,（衣服的）口袋,n.,in his coat pocket,在他外套口袋里,P
+1213,41,41,thin,,adj.,瘦的；薄的,adj.,a thin ice road,一条薄冰路,T
+1214,41,41,beside,,prep.,在…旁边,prep.,sit beside me,坐我旁边,B
+1215,42,42,surprise,,v.,使惊奇,v.,to my surprise,令我吃惊的是,S
+1216,42,42,waste,,n.,浪费,n.,a waste of time; waste paper,浪费时间；废纸,W
+1217,42,42,breath,,n.,气息,n.,take a deep breath,深深吸一口气,B
+1218,42,42,connect,,v.,连接,v.,connect the TV to the wifi,把电视连上 wifi,C
+1219,42,42,double,,adj.,两倍的；双的,adj.,a double room for two,住两人的双人间,D
+1220,42,42,empty,,adj.,空的,adj.,an empty chair,一把空椅子,E
+1221,42,42,nurse,,n.,护士,n.,a nurse at our school clinic,校医室的护士,N
+1222,42,42,experiment,,n.,实验,n.,a science experiment,一个科学实验,E
+1223,42,42,silence,,n.,安静,n.,in complete silence,完全安静,S
+1224,42,42,sixty,,num.,六十,num.,sixty years old,六十岁,S
+1225,42,42,desk,,n.,书桌,n.,two books on the desk,桌上两本书,D
+1226,42,42,yellow,,adj.,黄色的,adj.,a yellow leaf,一片黄叶,Y
+1227,42,42,dance,,n.,跳舞,n.,a folk dance at the festival,节日里的民间舞,D
+1228,42,42,captain,,n.,队长；上校,n.,the captain of our team,我们队的队长,C
+1229,42,42,obvious,,adj.,明显的；显然的,adj.,It is obvious you tried.,显然你努力了,O
+1230,42,42,comfortable,,adj.,舒服的,adj.,a comfortable old chair,一把舒适的旧椅,C
+1231,42,42,angry,,adj.,生气的,adj.,be angry with your brother,生弟弟的气,A
+1232,42,42,gate,,n.,大门,n.,at the school gate,在校门口,G
+1233,42,42,cat,,n.,猫,n.,a black cat on the wall,墙上的黑猫,C
+1234,42,42,chest,,n.,胸；箱子,n.,an old wooden chest,一只旧木箱,C
+1235,42,42,neither,,adj.,（两者）都不,adj.,either side; neither of them,任一边；两个都不,N
+1236,42,42,thick,,adj.,厚的,adj.,a thick book on history,一本厚历史书,T
+1237,42,42,unique,,adj.,独特的；独一无二的,adj.,a unique chance,一个独有的机会,U
+1238,42,42,advise,,v.,忠告,v.,advise you to rest early,建议你早点休息,A
+1239,42,42,nose,,n.,鼻,n.,a runny nose,流鼻涕,N
+1240,42,42,fifteen,,num.,十五,num.,fifteen minutes late,迟到十五分钟,F
+1241,42,42,actual,,adj.,实际的,adj.,the actual cost of it,它的实际花费,A
+1242,42,42,sick,,adj.,生病的；恶心的,adj.,a sick child at home,家里生病的孩子,S
+1243,42,42,tooth,,n.,牙齿,n.,"one tooth, two teeth",一颗牙；两颗牙,T
+1244,43,43,busy,,adj.,忙的；繁忙的,adj.,a busy morning,忙碌的一上午,B
+1245,43,43,wing,,n.,翅膀；机翼,n.,the wing of a plane,机翼,W
+1246,43,43,coal,,n.,煤,n.,burn coal for heat,烧煤取暖,C
+1247,43,43,wake,,v.,唤醒；醒来,v.,The baby woke up twice.,婴儿醒了两次,W
+1248,43,43,airport,,n.,机场,n.,at the airport,在机场,A
+1249,43,43,ourselves,,pron.,我们自己,pron.,We enjoyed ourselves.,我们玩得很开心,O
+1250,43,43,brown,,n.,褐色,n.,brown paper shoes,棕色纸鞋,B
+1251,43,43,shirt,,n.,衬衫,n.,a white shirt for the show,演出用的白衬衫,S
+1252,43,43,pilot,,n.,飞行员,n.,a young pilot trainee,一名年轻的飞行学员,P
+1253,43,43,suggestion,,n.,建议,n.,a good suggestion for the trip,对这次出行的好建议,S
+1254,43,43,snow,,n.,雪,n.,a heavy snow last night,昨晚一场大雪,S
+1255,43,43,passage,,n.,（文章）一段；通道,n.,the last passage of the text,课文最后一段,P
+1256,43,43,steal,,v.,偷,v.,Someone stole my bike.,有人偷了我的车,S
+1257,43,43,funny,,adj.,有趣的,adj.,a funny story about monkeys,一个讲猴子的有趣故事,F
+1258,43,43,winner,,n.,获胜者,n.,the winner of the speech,演讲比赛的获胜者,W
+1259,43,43,basketball,,n.,篮球,n.,play basketball after class,课后打篮球,B
+1260,43,43,square,,n.,正方形；广场,n.,the town square,城市广场,S
+1261,43,43,crazy,,adj.,疯狂的,adj.,be crazy about pop music,迷恋流行音乐,C
+1262,43,43,lake,,n.,湖,n.,a clean lake in the hills,山里一个清澈的湖,L
+1263,43,43,kick,,v.,踢,v.,kick the ball into the goal,把球踢进网,K
+1264,43,43,bowl,,n.,碗,n.,a bowl of noodles,一碗面条,B
+1265,43,43,except,,prep.,除…之外,prep.,all day except Sunday,除周日本外全天,E
+1266,43,43,ocean,,n.,海洋,n.,the Pacific Ocean,太平洋,O
+1267,43,43,neighbour,,n.,邻居,n.,a kind neighbour of ours,我们一位和善的邻居,N
+1268,43,43,fix,,v.,修理,v.,fix the broken chair,修好这把坏椅子,F
+1269,43,43,mirror,,n.,镜子,n.,look in the mirror,照镜子,M
+1270,43,43,wash,,n.,洗；洗涤,n.,wash the bowl; this shirt washes well,洗碗；这件衬衫好洗,W
+1271,43,43,coast,,n.,海岸,n.,along the east coast,沿东海岸,C
+1272,43,43,smart,,adj.,聪明的；时髦的,adj.,a smart answer to it,一个巧妙的回答,S
+1273,44,44,secret,,n.,秘密,n.,keep it a secret,保守这个秘密,S
+1274,44,44,iron,,n.,铁,n.,an iron gate,一扇铁门,I
+1275,44,44,servant,,n.,仆人,n.,a loyal old servant,一位忠心的老仆人,S
+1276,44,44,anywhere,,adv.,任何地方,adv.,I can't find it anywhere.,哪儿都找不到,A
+1277,44,44,milk,,n.,牛奶,n.,a glass of warm milk,一杯热牛奶,M
+1278,44,44,fun,,n.,有趣的事,n.,It was great fun.,真是很有趣（fun 不可数）,F
+1279,44,44,engineer,,n.,工程师,n.,a software engineer,一位软件工程师,E
+1280,44,44,beach,,n.,海滨,n.,on the beach in summer,夏天在海滩,B
+1281,44,44,nineteen,,num.,十九,num.,nineteen students absent,十九个学生缺席,N
+1282,44,44,hero,,n.,英雄,n.,"one hero, two heroes",一位英雄；两位英雄,H
+1283,44,44,height,,n.,高度；身高,n.,a height of two metres,两米的高度,H
+1284,44,44,cloud,,n.,云,n.,a cloud of dust,一团灰尘,C
+1285,44,44,prisoner,,n.,囚犯,n.,a prisoner in the story,故事里的一个囚犯,P
+1286,44,44,dish,,n.,盘子；菜肴,n.,wash the dishes after supper,晚饭后洗碗,D
+1287,44,44,palace,,n.,宫殿,n.,the summer palace,颐和园,P
+1288,44,44,everywhere,,adv.,到处,adv.,looked everywhere for it,到处找它,E
+1289,44,44,eighty,,num.,八十,num.,eighty years ago,八十年前,E
+1290,44,44,ninety,,num.,九十,num.,ninety per cent of them,他们中的百分之九十,N
+1291,44,44,ill,,adj.,生病的；有害的,adj.,He is ill in bed.,他病倒在床,I
+1292,44,44,rush,,v.,冲,v.,the morning rush hour,早上高峰时间,R
+1293,44,44,knock,,n.,敲；击,n.,knock at the door,敲门,K
+1294,44,44,wheel,,n.,轮,n.,the wheel of a bike,自行车的车轮,W
+1295,44,44,passenger,,n.,乘客,n.,a passenger on the bus,车上的一名乘客,P
+1296,44,44,grass,,n.,草,n.,sit on the grass,坐在草地上,G
+1297,44,44,solid,,adj.,固体的；结实的,adj.,a solid block of ice,一大块实冰,S
+1298,44,44,hat,,n.,（有边的）帽子,n.,a sun hat for summer,夏天的太阳帽,H
+1299,44,44,breakfast,,n.,早餐,n.,have breakfast at seven,七点吃早饭,B
+1300,44,44,celebrate,,v.,庆祝,v.,celebrate the harvest,庆祝丰收,C
+1301,44,44,lab,,n.,实验室,n.,in the chemistry lab,在化学实验室,L
+1302,45,45,metre,,n.,米,n.,five hundred metres away,五百米远,M
+1303,45,45,dismiss,,v.,解散；解雇,v.,dismiss the class early,提前下课,D
+1304,45,45,cheese,,n.,奶酪,n.,bread and cheese,面包和奶酪,C
+1305,45,45,bread,,n.,面包,n.,buy a loaf of bread,买一条面包,B
+1306,45,45,prize,,n.,奖赏,n.,win a prize for writing,写作获奖,P
+1307,45,45,airline,,n.,航空公司,n.,a national airline,一家国家航空公司,A
+1308,45,45,tower,,n.,塔,n.,the old tower by the river,河边那座古塔,T
+1309,45,45,yours,,pron.,你的,pron.,Is this pen yours?,这支笔是你的吗,Y
+1310,45,45,coat,,n.,外套,n.,a rain coat for winter,一件冬天穿的雨衣,C
+1311,45,45,steel,,n.,钢,n.,a steel bridge,一座钢桥,S
+1312,45,45,inch,,n.,英寸,n.,two inches long,两英寸长,I
+1313,45,45,dear,,int.,亲爱的；昂贵的,int.,"Dear Mum,",亲爱的妈妈（书信称呼）,D
+1314,45,45,rose,,n.,玫瑰花,n.,a red rose for her,送她一朵红玫瑰,R
+1315,45,45,poem,,n.,诗,n.,a short poem about spring,一首写春天的小诗,P
+1316,45,45,sand,,n.,沙,n.,warm sand at noon,正午温热的沙子,S
+1317,45,45,discovery,,n.,发现,n.,a great discovery in space,太空上的一项重大发现,D
+1318,45,45,stream,,n.,小河,n.,a clear stream in the wood,林间一条清溪,S
+1319,45,45,hello,,int.,你好；喂,int.,"Hello, this is Li Hua.",喂，我是李华（打电话）,H
+1320,45,45,habit,,n.,习惯,n.,a good reading habit,好的阅读习惯,H
+1321,45,45,tale,,n.,故事,n.,an old tale about the moon,一个讲月亮的古老传说,T
+1322,45,45,knife,,n.,刀；餐刀,n.,a knife and fork,一副刀叉,K
+1323,45,45,friendly,,adj.,友好的,adj.,be friendly to new students,对新同学友好,F
+1324,45,45,silver,,n.,银,n.,a silver cup as prize,一个银杯作奖品,S
+1325,45,45,joke,,n.,笑话,n.,play a joke on him,跟他开个玩笑,J
+1326,45,45,countryside,,n.,乡下,n.,in the countryside,在乡下,C
+1327,45,45,autumn,,n.,秋天,n.,in autumn,在秋天,A
+1328,45,45,potato,,n.,土豆,n.,two potatoes,两个土豆（复数加 es）,P
+1329,45,45,seventy,,num.,七十,num.,seventy years of age,七十岁,S
+1330,45,45,breathe,,v.,呼吸,v.,breathe in the fresh air,呼吸新鲜空气,B
+1331,46,46,jacket,,n.,夹克；短上衣,n.,a warm jacket for winter,一件冬穿的厚夹克,J
+1332,46,46,illness,,n.,疾病,n.,a serious illness,一场大病,I
+1333,46,46,eleven,,num.,十一,num.,eleven boys,十一个男孩,E
+1334,46,46,uncle,,n.,叔叔；舅舅,n.,my uncle's shop,我叔叔的店,U
+1335,46,46,kiss,,n.,吻,n.,a kiss from his mum,妈妈的亲吻,K
+1336,46,46,cap,,n.,帽子,n.,a ball cap,一顶棒球帽,C
+1337,46,46,cake,,n.,蛋糕,n.,a birthday cake,一个生日蛋糕,C
+1338,46,46,juice,,n.,汁；果汁,n.,a glass of orange juice,一杯橙汁,J
+1339,46,46,wealth,,n.,财富；财产,n.,great wealth of knowledge,丰富的知识,W
+1340,46,46,whenever,,conj.,每当,conj.,whenever you like,随时都行,W
+1341,46,46,pale,,adj.,苍白的,adj.,a pale face after illness,病后苍白的脸,P
+1342,46,46,dollar,,n.,元,n.,fifty dollars,五十美元,D
+1343,46,46,symbol,,n.,象征,n.,a symbol of good luck,好运的象征,S
+1344,46,46,wet,,adj.,湿的,adj.,wet hair after swimming,游泳后湿的头发,W
+1345,46,46,monitor,,n.,（班级）班长；监视,n.,the class monitor,班长,M
+1346,46,46,honour,,n.,荣誉,n.,It is an honour to speak here.,能在这儿发言很荣幸,H
+1347,46,46,luck,,n.,运气,n.,Good luck with the exam!,考试顺利！,L
+1348,46,46,smell,,v.,嗅,v.,a nice smell of food,食物的香味,S
+1349,46,46,tourist,,n.,旅游者；观光客,n.,a tourist on the train,车上一位游客,T
+1350,46,46,festival,,adj.,节日的；节日,adj.,a festival food,节日食品,F
+1351,46,46,tomato,,n.,西红柿,n.,two tomatoes,两个西红柿,T
+1352,46,46,butter,,n.,黄油,n.,bread with butter,涂黄油的面包,B
+1353,46,46,bathroom,,n.,浴室,n.,in the bathroom,在洗手间,B
+1354,46,46,smoke,,n.,烟,n.,smoke from the chimney,烟囱冒出的烟,S
+1355,46,46,fifth,,num.,第五,num.,on the fifth floor,在五楼,F
+1356,46,46,toy,,n.,玩具,n.,a toy car,一辆玩具车,T
+1357,46,46,smooth,,adj.,光滑的,adj.,a smooth road to town,一条去城里的平路,S
+1358,46,46,furniture,,n.,家具（总称）,n.,buy three pieces of furniture,买三件家具（不可数）,F
+1359,46,46,birthday,,n.,生日,n.,on my birthday,我生日那天,B
+1360,47,47,flag,,n.,旗,n.,a red flag in the wind,风中一面红旗,F
+1361,47,47,apple,,n.,苹果,n.,an apple tree in the yard,院里一棵苹果树,A
+1362,47,47,moon,,n.,月亮；月球,n.,the moon was bright,那晚月亮很亮,M
+1363,47,47,swing,,v.,摆动；秋千,v.,a swing in the park,公园里一个秋千,S
+1364,47,47,dig,,v.,挖；挖掘,v.,dig a hole for the tree,给树挖个坑,D
+1365,47,47,policeman,,n.,警察,n.,two policemen,两名警察（复数特殊）,P
+1366,47,47,stomach,,n.,胃,n.,a pain in my stomach,胃疼,S
+1367,47,47,weigh,,v.,重；称重；重量为,v.,weigh sixty kilos,重六十公斤,W
+1368,47,47,concert,,n.,音乐会,n.,a free concert tonight,今晚一场免费音乐会,C
+1369,47,47,guitar,,n.,吉他,n.,play the guitar,弹吉他（乐器加 the）,G
+1370,47,47,favourite,,adj.,最喜爱的,adj.,my favourite teacher,我最喜欢的老师,F
+1371,47,47,relax,,v.,（使）放松,v.,relax with some music,听听音乐放松,R
+1372,47,47,clock,,n.,钟,n.,the clock on the wall,墙上的挂钟,C
+1373,47,47,aunt,,n.,姑妈；姨妈；伯母,n.,my aunt in Nanjing,南京的姑姑,A
+1374,47,47,mad,,adj.,疯的；生气的,adj.,be mad at him for it,为此生他的气,M
+1375,47,47,tail,,n.,（动物）尾巴,n.,a rabbit's short tail,兔子的短尾巴,T
+1376,47,47,vacation,,n.,假期,n.,on vacation with family,和家人休假,V
+1377,47,47,heaven,,n.,天堂；天空,n.,a heaven for bird lovers,爱鸟人的天堂,H
+1378,47,47,chocolate,,n.,巧克力,n.,a bar of chocolate,一块巧克力,C
+1379,47,47,ceiling,,n.,天花板,n.,a lamp on the ceiling,天花板上的灯,C
+1380,47,47,bell,,n.,铃；钟,n.,the school bell rang,上课铃响了,B
+1381,47,47,eighteen,,num.,十八,num.,eighteen students only,只有十八个学生,E
+1382,47,47,stranger,,n.,陌生人,n.,Don't talk to strangers.,别和陌生人说话,S
+1383,47,47,sheep,,n.,绵羊,n.,ten sheep on the hill,山上十只羊（单复同形）,S
+1384,47,47,cousin,,n.,堂（表）兄弟姐妹,n.,my cousin of my age,和我同龄的表哥,C
+1385,47,47,blind,,adj.,失明的；盲的,adj.,be blind in one eye,一只眼失明,B
+1386,47,47,translate,,v.,翻译,v.,translate the poem into Chinese,把诗译成中文,T
+1387,47,47,rice,,n.,米；米饭,n.,cook rice for lunch,午饭焖米饭,R
+1388,47,47,plain,,adj.,朴素的；平常的,adj.,plain food and hard work,家常饭菜和辛苦活,P
+1389,48,48,salad,,n.,色拉；沙拉,n.,a green salad,一份青菜沙拉,S
+1390,48,48,satisfy,,v.,使满意；满足,v.,satisfy the teacher's need,满足老师的需要,S
+1391,48,48,dialogue,,n.,对话,n.,a short dialogue about shopping,一段关于购物的小对话,D
+1392,48,48,pride,,n.,自豪,n.,his pride in the team,他为队伍感到自豪,P
+1393,48,48,percent,,n.,百分之…,n.,ninety percent of the water,百分之九十的水,P
+1394,48,48,freeze,,v.,结冰；冻住,v.,water freezes at zero.,水在零度结冰,F
+1395,48,48,joy,,n.,欢乐,n.,shout with joy,高兴地喊出来,J
+1396,48,48,tongue,,n.,舌,n.,a mother tongue of ten million,千万人的母语,T
+1397,48,48,till,,conj.,直到…为止,conj.,stay till dark,待到黑天,T
+1398,48,48,mouse,,n.,老鼠；鼠标,n.,a mouse in the room,屋里一只老鼠（复数 mice）,M
+1399,48,48,tennis,,n.,网球,n.,play tennis twice a week,一周打两次网球,T
+1400,48,48,swim,,n.,游泳,n.,go for a swim in the lake,去湖里游一趟,S
+1401,48,48,dirty,,adj.,脏的,adj.,dirty hands before meals,饭前脏的手,D
+1402,48,48,license,,n.,执照,n.,a driving licence,驾照,L
+1403,48,48,sail,,n.,帆；航行,n.,set sail for the island,启航去那个岛,S
+1404,48,48,fourteen,,num.,十四,num.,at fourteen years old,十四岁那年,F
+1405,48,48,gesture,,n.,姿势,n.,a friendly gesture to us,对我们友好的举动,G
+1406,48,48,sixteen,,num.,十六,num.,sixteen apples,十六个苹果,S
+1407,48,48,composition,,n.,作文,n.,write a composition about spring,写一篇春天的作文,C
+1408,48,48,pacific,,adj.,太平洋的,adj.,a voyage across the Pacific,一次横渡太平洋的航行,P
+1409,48,48,shelf,,n.,架子；搁板,n.,on the shelf of the room,在屋里的架子上,S
+1410,48,48,diary,,n.,日记,n.,keep a diary in English,用英文记日记,D
+1411,48,48,repair,,n.,修理,n.,repair my bike myself,自己修自行车,R
+1412,48,48,cow,,n.,奶牛；母牛,n.,milk the cow early,一早挤牛奶,C
+1413,48,48,coin,,n.,硬币,n.,a gold coin as a gift,一枚金币当礼物,C
+1414,48,48,grammar,,n.,语法,n.,a basic grammar rule,一条基础语法规则,G
+1415,48,48,soup,,n.,汤,n.,a bowl of hot soup,一碗热汤,S
+1416,48,48,sixth,,num.,第六,num.,in the sixth grade,上六年级,S
+1417,48,48,besides,,prep.,除…之外（还有）；此外,prep.,"besides English, also maths",除了英语还有数学,B
+1418,49,49,pig,,n.,猪,n.,a fat pig on the farm,农场上一头肥猪,P
+1419,49,49,pen,,n.,钢笔,n.,write with a pen,用钢笔写,P
+1420,49,49,friendship,,n.,友谊,n.,a friendship of ten years,十年的友谊,F
+1421,49,49,rabbit,,n.,兔,n.,a white rabbit in the garden,园里一只白兔,R
+1422,49,49,asleep,,adj.,睡着的,adj.,The baby fell asleep.,婴儿睡着了（asleep 只作表语）,A
+1423,49,49,hurry,,v.,匆忙；赶快,v.,hurry up or we are late,快点，要迟到了,H
+1424,49,49,upstairs,,adv.,在楼上,adv.,go upstairs to bed,上楼去睡,U
+1425,49,49,hers,,pron.,她的,pron.,This pen is hers.,这支笔是她的,H
+1426,49,49,tent,,n.,帐篷,n.,set up a tent by the river,在河边搭帐篷,T
+1427,49,49,menu,,n.,菜单,n.,the evening menu,晚餐菜单,M
+1428,49,49,wise,,adj.,明智的；聪明的,adj.,a wise choice of school,明智的选校,W
+1429,49,49,loud,,adj.,大声的,adj.,speak too loud in the hall,在大厅说话太大声,L
+1430,49,49,bitter,,adj.,苦的；痛苦的,adj.,a bitter cold morning,一个严寒的早晨,B
+1431,49,49,glove,,n.,手套,n.,a pair of wool gloves,一副羊毛手套,G
+1432,49,49,silk,,n.,（蚕）丝；丝绸,n.,a silk scarf,一条丝巾,S
+1433,49,49,cotton,,n.,棉花,n.,a cotton school shirt,一件棉校服衬衫,C
+1434,49,49,rat,,n.,大鼠；老鼠,n.,a rat in the kitchen,厨房里的老鼠,R
+1435,49,49,orange,,n.,橘子；橙色的,n.,an orange for the child,给孩子的一个橙子,O
+1436,49,49,excuse,,n.,借口；理由,n.,"Excuse me, can I pass?",借过一下，可以吗,E
+1437,49,49,cancel,,v.,取消,v.,cancel the trip for rain,因雨取消这次出行,C
+1438,49,49,wound,,v.,受伤；创伤,v.,a wound on his arm,他手臂上的伤口,W
+1439,49,49,shower,,n.,淋浴；阵雨,n.,take a hot shower after sport,运动后洗个热水澡,S
+1440,49,49,rubbish,,n.,垃圾,n.,sort the rubbish for recycling,把垃圾分类回收,R
+1441,49,49,brush,,v.,刷；刷子,v.,brush your teeth at night,晚上刷牙,B
+1442,49,49,basket,,n.,篮子,n.,a basket of apples,一篮苹果,B
+1443,49,49,ugly,,adj.,丑陋的,adj.,an ugly old coat,一件难看的旧外套,U
+1444,49,49,disturb,,v.,扰乱,v.,Don't disturb her rest.,别打扰她休息,D
+1445,49,49,advertisement,,n.,广告,n.,a job advertisement online,网上的一则招聘广告,A
+1446,49,49,piano,,n.,钢琴,n.,play the piano for us,为我们弹钢琴,P
+1447,50,50,rope,,n.,绳,n.,hold the rope tight,抓紧绳子,R
+1448,50,50,thirteen,,num.,十三,num.,at thirteen years old,十三岁那年,T
+1449,50,50,taxi,,n.,出租汽车,n.,take a taxi to the hospital,打车去医院,T
+1450,50,50,cinema,,n.,电影院,n.,go to the cinema on Sunday,周日去电影院,C
+1451,50,50,pie,,n.,派；馅饼,n.,a meat pie for lunch,午饭一个肉馅饼,P
+1452,50,50,courage,,n.,勇气,n.,the courage to say sorry,道歉的勇气,C
+1453,50,50,shine,,n.,发光；光泽,n.,The sun shines on the lake.,阳光照在湖上,S
+1454,50,50,dictionary,,n.,词典,n.,look up the word in a dictionary,在词典里查这个词,D
+1455,50,50,lamp,,n.,灯,n.,a desk lamp for study,一盏学习台灯,L
+1456,50,50,pond,,n.,池塘,n.,fish in the pond,在塘里钓鱼,P
+1457,50,50,spell,,v.,拼写,v.,"Spell your name, please.",请拼一下你的名字,S
+1458,50,50,lion,,n.,狮子,n.,a lion in the story,故事里的一头狮子,L
+1459,50,50,invent,,v.,发明,v.,invent a new machine,发明一台新机器,I
+1460,50,50,magic,,adj.,有魔力的,adj.,magic tricks at the show,演出里的魔术,M
+1461,50,50,physics,,n.,物理（学）,n.,physics and chemistry class,物理和化学课,P
+1462,50,50,jeans,,n.,牛仔裤,n.,a pair of blue jeans,一条蓝牛仔裤,J
+1463,50,50,candy,,n.,糖果,n.,too much candy for kids,孩子糖吃太多,C
+1464,50,50,snake,,n.,蛇,n.,a snake in the grass,草里的一条蛇,S
+1465,50,50,beef,,n.,牛肉,n.,a piece of beef,一块牛肉,B
+1466,50,50,airplane,,n.,飞机,n.,take an airplane to Chengdu,坐飞机去成都,A
+1467,50,50,duck,,n.,鸭子,n.,a duck in the pond,塘里一只鸭子,D
+1468,50,50,sandwich,,n.,三明治,n.,a chicken sandwich,一个鸡肉三明治,S
+1469,50,50,toilet,,n.,厕所,n.,the toilet next to the hall,大厅旁边的厕所,T
+1470,50,50,chemistry,,n.,化学,n.,a chemistry test tomorrow,明天一次化学测验,C
+1471,50,50,skirt,,n.,裙子,n.,a long skirt for the party,聚会穿的长裙,S
+1472,50,50,spare,,adj.,空闲的；多余的,adj.,in my spare time,在我空闲时,S
+1473,50,50,shame,,n.,羞耻；遗憾,n.,What a shame!,真遗憾！,S
+1474,50,50,towel,,n.,毛巾,n.,a clean towel for hands,一条擦手的净毛巾,T
+1475,50,50,accent,,n.,口音；重音,n.,a British accent in the film,片子里的英式口音,A
+1476,50,50,fisherman,,n.,渔民,n.,a fisherman by the sea,海边一位渔夫,F
+1477,51,51,praise,,n.,赞美,n.,praise the boy for honesty,表扬这男孩诚实,P
+1478,51,51,fork,,n.,叉,n.,eat with a fork,用餐叉吃,F
+1479,51,51,regret,,n.,遗憾,n.,regret telling him; regret to say,后悔告诉了他；遗憾地说,R
+1480,51,51,seventeen,,num.,十七,num.,seventeen years old,十七岁,S
+1481,51,51,brave,,adj.,勇敢的,adj.,a brave little girl,一个勇敢的小女孩,B
+1482,51,51,twentieth,,num.,第二十,num.,in the twentieth century,在二十世纪,T
+1483,51,51,pity,,n.,怜悯；可惜,n.,Feel pity for the blind.,同情盲人,P
+1484,51,51,swimming,,n.,游泳,n.,go swimming this afternoon,今天下午去游泳,S
+1485,51,51,noon,,n.,中午,n.,at noon,在正午,N
+1486,51,51,doll,,n.,玩偶,n.,a cloth doll from grandma,奶奶给的布娃娃,D
+1487,51,51,punish,,v.,惩罚,v.,punish him for cheating,因作弊罚他,P
+1488,51,51,purple,,n.,紫色,n.,a purple school bag,一个紫色的书包,P
+1489,51,51,stamp,,n.,邮票,n.,collect old stamps,集旧邮票,S
+1490,51,51,candle,,n.,蜡烛,n.,a candle in the dark,黑暗中的一支蜡烛,C
+1491,51,51,ton,,n.,吨,n.,two tons of rice,两吨大米,T
+1492,51,51,ours,,pron.,我们的,pron.,The bike is ours.,这辆自行车是我们的,O
+1493,51,51,geography,,n.,地理,n.,a good grade in geography,地理取得好成绩,G
+1494,51,51,downstairs,,adv.,在楼下,adv.,come downstairs for dinner,下楼吃晚饭,D
+1495,51,51,pardon,,n.,原谅,n.,I beg your pardon?,请再说一遍（没听清）,P
+1496,51,51,elder,,n.,年长的；长辈,n.,my elder sister again,我的姐姐（长辈/年长）,E
+1497,51,51,bye,,int.,再见,int.,Bye for now.,先这样，再见,B
+1498,51,51,treasure,,n.,财富；珍宝,n.,a treasure of old coins,一批古钱币的财宝,T
+1499,51,51,supermarket,,n.,超级市场,n.,at the supermarket,在超市,S
+1500,51,51,seventh,,num.,第七,num.,on the seventh day,在第七天,S
+1501,51,51,drum,,n.,鼓,n.,beat the drum loudly,大声击鼓,D
+1502,51,51,ruler,,n.,统治者；尺子,n.,a long ruler for maths,一把长尺子,R
+1503,51,51,wolf,,n.,狼,n.,a wolf in the story,故事里的一匹狼,W
+1504,51,51,supper,,n.,晚餐,n.,have supper at home,在家吃晚饭,S
+1505,51,51,lamb,,n.,羔羊,n.,a young lamb in the field,田里一只小羊羔,L
+1506,51,51,drawer,,n.,抽屉,n.,in the desk drawer,在书桌抽屉里,D
+1507,51,51,biscuit,,n.,饼干,n.,two biscuits with tea,两块茶点饼干,B
+1508,51,51,whale,,n.,鲸,n.,the biggest animal — a whale,最大的动物——鲸,W
+1509,51,51,bee,,n.,蜜蜂,n.,a busy bee in the garden,园里忙碌的蜜蜂,B
+1510,51,51,pork,,n.,猪肉,n.,a kilo of pork,一公斤猪肉,P
+1511,52,52,trick,,n.,诡计；把戏,n.,play a trick on your friend,跟朋友开个玩笑,T
+1512,52,52,fool,,n.,傻子,n.,Don't be a fool.,别犯傻,F
+1513,52,52,administration,★,n.,管理,n.,the school administration,学校管理层,A
+1514,52,52,goal,★,n.,球门；目标；目的,n.,score a goal in the final,决赛进一球,G
+1515,52,52,royal,★,adj.,皇家的,adj.,the royal palace,王宫,R
+1516,52,52,author,★,n.,作者,n.,the author of the novel,这本小说的作者,A
+1517,52,52,pressure,★,n.,压力；压迫,n.,high exam pressure,很大的考试压力,P
+1518,52,52,focus,★,v.,聚焦,v.,focus on your own work,专注于自己的功课,F
+1519,52,52,agency,★,n.,代理；机构,n.,a travel agency near school,学校附近的旅行社,A
+1520,52,52,basis,★,n.,基础；根据,n.,on the basis of facts,以事实为根据,B
+1521,52,52,analysis,★,n.,分析,n.,a careful analysis of the data,对数据的仔细分析,A
+1522,52,52,concern,★,v.,与…有关,v.,concern about food safety,对食品安全的关注,C
+1523,52,52,statement,★,n.,声明,n.,a school statement on it,学校就此发的声明,S
+1524,52,52,principle,★,n.,原则；准则,n.,a basic principle of fairness,公平的基本原则,P
+1525,52,52,demand,★,v.,要求,v.,in high demand this year,今年需求很大,D
+1526,52,52,refer,★,v.,谈到,v.,refer to the notes,查一下笔记,R
+1527,52,52,decade,★,n.,十年期,n.,in the past decade,过去十年,D
+1528,52,52,shoot,★,v.,射击,v.,He shot the ball in.,他把球投了进去,S
+1529,52,52,artist,★,n.,艺术家,n.,a young folk artist,一位民间艺术家,A
+1530,52,52,scene,★,n.,（一）场；场景,n.,the final scene of the film,影片的最后一幕,S
+1531,52,52,association,★,n.,协会,n.,a student association,一个学生协会,A
+1532,52,52,income,★,n.,收入,n.,a family income of little,很低的家庭收入,I
+1533,52,52,relate,★,v.,有关,v.,relate it to real life,把它和实际生活联系,R
+1534,52,52,exactly,★,adv.,精确地,adv.,exactly what I need,正是我需要的,E
+1535,52,52,following,★,adj.,接着的,adj.,in the following days,在接下来的几天里,F
+1536,52,52,affect,★,v.,影响,v.,affect our daily sleep,影响我们每天的睡眠,A
+1537,52,52,media,★,n.,大众传播媒介,n.,social media today,如今的社会媒体,M
+1538,52,52,sign,★,n.,符号,n.,a road sign ahead,前方的路牌,S
+1539,52,52,cell,★,n.,细胞；小牢房,n.,a cell phone use,手机的使用,C
+1540,53,53,growth,★,n.,生长,n.,the growth of the city,城市的增长,G
+1541,53,53,function,★,n.,功能；作用,n.,the brain's main function,大脑的主要功能,F
+1542,53,53,indicate,★,v.,表明,v.,signs that indicate danger,表明危险的迹象,I
+1543,53,53,character,★,n.,人物；性格；（汉）字,n.,the main character of the play,这出戏的主要人物,C
+1544,53,53,defence,★,n.,防卫,n.,national defence education,国防教育,D
+1545,53,53,style,★,n.,风格；方式,n.,a clear writing style,清晰的写作风格,S
+1546,53,53,attack,★,v.,攻击,v.,heart attack in old people,老人的心脏病发作,A
+1547,53,53,physical,★,adj.,身体的,adj.,physical exercise every day,每天的身体锻炼,P
+1548,53,53,user,★,n.,使用者；用户,n.,a user of this app,这个应用的用户,U
+1549,53,53,sex,★,n.,性,n.,differences between the sexes,两性之间的差别,S
+1550,53,53,lawyer,★,n.,律师,n.,a lawyer for the worker,工人的律师,L
+1551,53,53,suffer,★,v.,受苦；遭受,v.,suffer from poor sleep,受睡眠差之苦,S
+1552,53,53,professor,★,n.,教授,n.,a history professor,一位历史教授,P
+1553,53,53,crime,★,n.,罪；罪行,n.,a drop in youth crime,青少年犯罪率下降,C
+1554,53,53,responsibility,★,n.,责任,n.,take responsibility for it,为此承担责任,R
+1555,53,53,argument,★,n.,争论,n.,a heated argument with him,和他激烈的争论,A
+1556,53,53,blue,★,n.,蓝色,n.,a sky of deep blue,深蓝色的天,B
+1557,53,53,tend,★,v.,往往会；倾向,v.,tend to stay up late,往往熬夜,T
+1558,53,53,title,★,n.,标题,n.,the title of the song,这首歌的曲名,T
+1559,53,53,throughout,★,prep.,遍及,prep.,throughout the whole term,贯穿整个学期,T
+1560,53,53,aspect,★,n.,方面,n.,another aspect of the plan,计划的另一方面,A
+1561,53,53,remove,★,v.,移开；去掉,v.,remove your shoes here,在这儿脱鞋,R
+1562,53,53,entire,★,adj.,整个的,adj.,the entire second half,整个下半场,E
+1563,53,53,exist,★,v.,存在,v.,few animals exist here,这里几乎没这种动物,E
+1564,53,53,customer,★,n.,顾客；客户,n.,a regular customer of ours,我们的常客,C
+1565,53,53,institution,★,n.,机构；制度,n.,an educational institution,一个教育机构,I
+1566,53,53,network,★,n.,网络,n.,a bus network in the city,城市的公交网络,N
+1567,53,53,specific,★,adj.,具体的；特定的,adj.,a specific time to meet,一个具体的见面时间,S
+1568,53,53,religious,★,adj.,宗教的,adj.,religious traditions here,当地的宗教传统,R
+1569,54,54,reflect,★,v.,反映,v.,reflect the parents' values,反映家长的价值观,R
+1570,54,54,assume,★,v.,假定,v.,Don't assume it is easy.,别以为它容易,A
+1571,54,54,measure,★,v.,测量；措施,v.,measure the room's length,量房间的长度,M
+1572,54,54,division,★,n.,分开；分割；除法,n.,a division of labour in class,班里的分工,D
+1573,54,54,replace,★,v.,取代,v.,replace the old bulbs,换掉旧灯泡,R
+1574,54,54,procedure,★,n.,程序,n.,a safe lab procedure,一个安全的实验步骤,P
+1575,54,54,trial,★,n.,审判,n.,on trial for the crime,因这罪受审,T
+1576,54,54,expert,★,n.,专家,n.,a weather expert on TV,电视上的气象专家,E
+1577,54,54,circumstance,,n.,情况；环境,n.,In no circumstance should we quit.,绝不能放弃（倒装）,C
+1578,54,54,attitude,,n.,态度,n.,a positive attitude to study,积极的学习态度,A
+1579,54,54,onto,,prep.,到…的上面,prep.,jump onto the wall,跳上墙,O
+1580,54,54,affair,,n.,事件；事务,n.,a private affair of his,他自己的私事,A
+1581,54,54,appeal,,v.,呼吁；有吸引力,v.,appeal to young readers,吸引年轻读者,A
+1582,54,54,technique,,n.,技术,n.,a useful memory technique,一个有用的记忆技巧,T
+1583,54,54,medium,,n.,媒体,n.,a medium of exchange,一种交换手段,M
+1584,54,54,politics,,n.,政治,n.,a politics class on Tuesday,周二的政治课,P
+1585,54,54,version,,n.,版本；说法,n.,a shorter version of the text,课文的缩写版,V
+1586,54,54,candidate,,n.,候选人,n.,a candidate for monitor,班长的候选人,C
+1587,54,54,press,,v.,压,v.,press the start button,按开始键,P
+1588,54,54,adult,,n.,成年人,n.,adults and children,成人与孩子,A
+1589,54,54,variety,,n.,多样；种类,n.,a variety of after-class clubs,各种课后社团,V
+1590,54,54,majority,,n.,大多数；多数,n.,the majority of parents,大多数家长,M
+1591,54,54,bar,,n.,酒吧；条；棒,n.,a bar of soap,一块肥皂,B
+1592,54,54,access,,n.,使用机会；进入,n.,have access to the library,可以进图书馆,A
+1593,54,54,easily,,adv.,容易地,adv.,pass the test easily,轻松通过测验,E
+1594,54,54,tough,,adj.,坚韧的；艰难的,adj.,a tough decision to make,一个难做的决定,T
+1595,54,54,independent,,adj.,独立的,adj.,live independently of parents,不依赖父母独立生活,I
+1596,54,54,reference,,n.,提及；参考,n.,a reference book for writing,写作用的工具书,R
+1597,54,54,skin,,n.,皮肤；外皮,n.,dry skin in winter,冬天的干皮肤,S
+1598,55,55,agent,,n.,代理人,n.,a ticket agent at school,学校里的票务代理,A
+1599,55,55,gas,,n.,煤气；汽油,n.,save gas and water,省煤气和水,G
+1600,55,55,ahead,,adv.,在前；向前,adv.,a week ahead of time,提前一周,A
+1601,55,55,importance,,n.,重要性,n.,the importance of early sleep,早睡的重要性,I
+1602,55,55,generation,,n.,一代人；一代,n.,our young generation,我们年轻一代,G
+1603,55,55,possibility,,n.,可能,n.,a real possibility to try,一个可尝试的可能,P
+1604,55,55,reality,,n.,现实,n.,the reality of farm life,农家生活的现实,R
+1605,55,55,means,,n.,方法,n.,by all means come in,务必请进,M
+1606,55,55,violence,,n.,暴力,n.,say no to school violence,对校园暴力说不,V
+1607,55,55,collection,,n.,收集；收藏品,n.,a collection of folk songs,一批民歌收藏,C
+1608,55,55,partner,,n.,搭档,n.,my partner in the game,游戏里的搭档,P
+1609,55,55,document,,n.,文件,n.,an official school document,一份学校正式文件,D
+1610,55,55,shot,,n.,射击；开枪,n.,a good shot at the goal,一次好的射门,S
+1611,55,55,budget,,n.,预算,n.,a tight budget for the trip,出行的紧预算,B
+1612,55,55,painting,,n.,绘画；油画,n.,a Chinese painting of birds,一幅花鸟画,P
+1613,55,55,victim,,n.,受害者,n.,victims of the flood,洪水的受灾者,V
+1614,55,55,software,,n.,软件,n.,educational software for kids,儿童教育软件,S
+1615,55,55,bear,,v.,忍受；承担,v.,I can't bear the noise.,我受不了这噪音,B
+1616,55,55,opinion,,n.,看法,n.,in my opinion,在我看来,O
+1617,55,55,district,,n.,区,n.,an old business district,一个老商业区,D
+1618,55,55,audience,,n.,观众,n.,a young audience for the play,这出戏的年轻观众,A
+1619,55,55,damage,,n.,损害,n.,do no damage to the crops,对庄稼没损害,D
+1620,55,55,recognise,,v.,认出,v.,recognise his voice at once,一下听出他的声音,R
+1621,55,55,requirement,,n.,需要,n.,met the entry requirement,符合入学要求,R
+1622,55,55,vote,,v.,投票；选举,v.,vote for the class plan,为班级方案投票,V
+1623,55,55,extra,,adj.,额外的,adj.,ten extra minutes,额外十分钟,E
+1624,55,55,debate,,n.,辩论,n.,a class debate about homework,关于作业的班级辩论,D
+1625,55,55,citizen,,n.,公民,n.,a good citizen of the city,城市的好公民,C
+1626,55,55,exchange,,n.,交换,n.,exchange ideas with us,和我们交流想法,E
+1627,56,56,senior,,adj.,年长的；高年级的,adj.,senior high school students,高中生,S
+1628,56,56,arrangement,,n.,安排,n.,make an arrangement for Friday,为周五做个安排,A
+1629,56,56,target,,n.,目标,n.,hit the target of sixty,达到六十的目标,T
+1630,56,56,concept,,n.,概念,n.,a new concept in teaching,教学上的新概念,C
+1631,56,56,reform,,v.,改革,v.,reform the exam system,改革考试制度,R
+1632,56,56,judge,,n.,法官；判断,n.,a fair judge of the contest,这场比赛公正的裁判,J
+1633,56,56,equipment,,n.,装备,n.,lab equipment for school,学校的实验设备,E
+1634,56,56,credit,,n.,信用；赊账；学分,n.,pay by credit card,用信用卡付,C
+1635,56,56,male,,adj.,男性的；雄性,adj.,male and female students,男女学生,M
+1636,56,56,otherwise,,adv.,要不然,adv.,"hurry, otherwise we'll wait",快点，不然要等,O
+1637,56,56,status,,n.,地位；身份,n.,high social status of teachers,教师的社会地位高,S
+1638,56,56,troop,,n.,部队,n.,a troop of dancers,一队舞者,T
+1639,56,56,expression,,n.,表达,n.,a facial expression of joy,一种高兴的表情,E
+1640,56,56,track,,n.,跑道；轨道；踪迹,n.,run on the school track,在跑道跑,T
+1641,56,56,band,,n.,乐队,n.,the school music band,学校乐队,B
+1642,56,56,strike,,v.,打；敲；罢工,v.,Workers went on strike.,工人们举行了罢工,S
+1643,56,56,failure,,n.,失败,n.,a failure in the first test,第一次测验的失败,F
+1644,56,56,freedom,,n.,自由,n.,freedom to choose a club,选择社团的自由,F
+1645,56,56,confirm,,v.,证实,v.,confirm the time again,再确认一下时间,C
+1646,56,56,adopt,,v.,采纳；收养,v.,adopt a pet dog,领养一只狗,A
+1647,56,56,file,,n.,档案；文件,n.,a file of old photos,一夹旧照片,F
+1648,56,56,length,,n.,长度,n.,a rope of two metres in length,一根两米长的绳子,L
+1649,56,56,balance,,n.,平衡,n.,keep a balance between study and rest,在学习与休息间平衡,B
+1650,56,56,branch,,n.,树枝；分支；分部,n.,a branch of the city library,市图书馆的分馆,B
+1651,56,56,conflict,,n.,冲突,n.,a conflict between two friends,两个朋友间的冲突,C
+1652,56,56,league,,n.,联盟,n.,a league match this weekend,本周末的联赛,L
+1653,56,56,studio,,n.,工作室,n.,a TV recording studio,一个电视演播室,S
+1654,56,56,strength,,n.,力量,n.,lose strength after illness,病后体力下降,S
+1655,56,56,insurance,,n.,保险,n.,buy travel insurance,买旅游保险,I
+1656,57,57,battle,,n.,战斗,n.,a hard battle for us,对我们一场硬仗,B
+1657,57,57,beginning,,n.,开始,n.,at the beginning of this term,本学期初,B
+1658,57,57,contribution,,n.,贡献,n.,make a contribution to the team,为团队作贡献,C
+1659,57,57,annual,,adj.,每年的,adj.,the school's annual sports day,学校一年一度的运动会,A
+1660,57,57,associate,,v.,联想；结交,v.,associate the colour with joy,把这颜色和欢乐联想,A
+1661,57,57,protection,,n.,保护,n.,strong protection for birds,对鸟类的有力保护,P
+1662,57,57,spot,,n.,地点；斑点,n.,a spot of ink on the page,纸上一点墨渍,S
+1663,57,57,distance,,n.,距离,n.,at a distance of ten metres,在十米远处,D
+1664,57,57,handle,,n.,处理；把手,n.,handle the problem calmly,冷静处理这个问题,H
+1665,57,57,tradition,,n.,传统,n.,a family tradition of reading,家庭的阅读传统,T
+1666,57,57,consideration,,n.,考虑,n.,take his advice into consideration,把他的建议考虑在内,C
+1667,57,57,assessment,,n.,评价；评估,n.,a fair assessment of the work,对这份工作的公正评价,A
+1668,57,57,roll,,v.,滚动,v.,roll the ball slowly,把球慢慢滚过来,R
+1669,57,57,potential,,adj.,潜在的,adj.,a potential risk in the plan,计划里的潜在风险,P
+1670,57,57,understanding,,n.,领会,n.,a lack of understanding,缺少理解,U
+1671,57,57,aim,,n.,目标；瞄准,n.,aim to pass the exam,目标是通过考试,A
+1672,57,57,crowd,,n.,人群,n.,a crowd of students,一群学生,C
+1673,57,57,appoint,,v.,任命,v.,appoint him as our monitor,任命他当班长,A
+1674,57,57,merely,,adv.,仅仅,adv.,merely a small test,只是个小测验,M
+1675,57,57,regular,,adj.,定期的；规律的,adj.,take regular exercise,经常锻炼,R
+1676,57,57,link,,v.,连接,v.,link the two ideas together,把两个想法联系起来,L
+1677,57,57,comment,,n.,评论,n.,make a comment on the film,评论这部电影,C
+1678,57,57,due,,adj.,到期的；应有的,adj.,the delay due to rain,由于下雨造成的延误,D
+1679,57,57,content,,adj.,满足的；内容,adj.,be content with his marks,对自己的分数满意,C
+1680,57,57,conclusion,,n.,结论,n.,come to a safe conclusion,得出可靠的结论,C
+1681,57,57,chief,,adj.,主要的；首席的,adj.,the chief reason for it,最主要的原因,C
+1682,57,57,reporter,,n.,记者,n.,a reporter for the school paper,校报的记者,R
+1683,57,57,justice,,n.,正义,n.,a sense of justice,正义感,J
+1684,57,57,observe,,v.,观察；遵守,v.,observe the traffic rules,遵守交通规则,O
+1685,58,58,belief,,n.,信念；相信,n.,a firm belief in himself,对自己的坚定信念,B
+1686,58,58,wild,,adj.,野生的；荒野的,adj.,wild birds in the forest,林中的野鸟,W
+1687,58,58,flight,,n.,航班,n.,a late-night flight,一班深夜航班,F
+1688,58,58,settle,,v.,解决；定居,v.,settle down in a small town,在小城定居,S
+1689,58,58,ignore,,v.,忽视,v.,Don't ignore his advice.,别不理他的建议,I
+1690,58,58,average,,adj.,平均的；普通的,adj.,above the average height,高于平均身高,A
+1691,58,58,contribute,,v.,贡献,v.,contribute to better health,有助于健康,C
+1692,58,58,block,,n.,块；街区；阻塞,n.,a block of wood,一大块木头,B
+1693,58,58,debt,,n.,债务,n.,Be out of debt.,别欠债（in debt 负债）,D
+1694,58,58,identity,,n.,身份,n.,show an identity card,出示身份证,I
+1695,58,58,survive,,v.,幸存；比…活得长,v.,survive the heavy flood,在大洪水中活下来,S
+1696,58,58,faith,,n.,信仰,n.,lose faith in the plan,对这个计划失去信心,F
+1697,58,58,promote,,v.,促进,v.,promote local farm products,推广本地农产品,P
+1698,58,58,living,,adj.,活着的,adj.,living costs in a big city,大城市的生活开支,L
+1699,58,58,injury,,n.,伤害；受伤,n.,a knee injury in the game,比赛中膝盖受伤,I
+1700,58,58,colleague,,n.,同事,n.,my colleagues at work,我的同事们,C
+1701,58,58,complex,,adj.,复杂的,adj.,a complex math problem,一道复杂的数学题,C
+1702,58,58,folk,,adj.,民间的,adj.,folk tales of our village,我们村的民间故事,F
+1703,58,58,concentrate,,v.,集中；专心,v.,concentrate on your own paper,专注于你自己的卷子,C
+1704,58,58,border,,n.,边界；边缘,n.,a town on the border,边境上的一座城,B
+1705,58,58,gather,,v.,聚集,v.,gather round the teacher,围在老师身边,G
+1706,58,58,limit,,v.,限制,v.,limit screen time to one hour,把看屏幕限在一小时,L
+1707,58,58,commitment,,n.,承诺,n.,make a commitment to the team,向团队作出承诺,C
+1708,58,58,plus,,prep.,加,prep.,ten plus five equals fifteen,十加五等于十五,P
+1709,58,58,manner,,n.,方式,n.,in a polite manner,以礼貌的方式,M
+1710,58,58,entry,,n.,进入,n.,the entry to the hall,大厅的入口,E
+1711,58,58,engine,,n.,发动机,n.,a car engine,汽车发动机,E
+1712,58,58,religion,,n.,宗教,n.,freedom of religion,宗教信仰自由,R
+1713,58,58,editor,,n.,编辑,n.,an editor of the school paper,校报的编辑,E
+1714,59,59,ordinary,,adj.,普通的,adj.,an ordinary working day,一个平常的工作日,O
+1715,59,59,extremely,,adv.,极其,adv.,extremely useful for us,对我们极有用,E
+1716,59,59,relief,,n.,宽慰；缓解,n.,a sigh of relief,松了口气,R
+1717,59,59,commit,,v.,犯（罪、错）；承诺,v.,commit a careless error,犯了个粗心的错,C
+1718,59,59,female,,adj.,女的,adj.,female workers in the plant,厂里的女工人,F
+1719,59,59,youth,,n.,青春；年轻人,n.,the youth of today,今天的年轻人,Y
+1720,59,59,wave,,n.,波浪；挥手,n.,a wave of cold air,一股冷空气,W
+1721,59,59,regulation,,n.,规则,n.,school safety regulations,校园安全规章,R
+1722,59,59,native,,adj.,本土的,adj.,a native speaker of English,以英语为母语的人,N
+1723,59,59,broad,,adj.,宽的,adj.,broad shoulders,宽肩膀,B
+1724,59,59,acquire,,v.,获得,v.,acquire new knowledge daily,每天获取新知识,A
+1725,59,59,fairly,,adv.,相当；公平地,adv.,treat us fairly,公平对待我们,F
+1726,59,59,construction,,n.,建造,n.,a bridge under construction,一座在建的桥,C
+1727,59,59,intelligence,,n.,智力,n.,artificial intelligence now,如今的人工智能,I
+1728,59,59,destroy,,v.,破坏,v.,destroy the local forest,毁坏当地的森林,D
+1729,59,59,category,,n.,类别,n.,three main categories of it,它主要的三类,C
+1730,59,59,connection,,n.,联系；连接,n.,in connection with the case,与这件事有关,C
+1731,59,59,exhibition,,n.,展览,n.,an art exhibition at school,学校一场美术展,E
+1732,59,59,hey,,int.,嘿；嗨（引起注意）,int.,"Hey, wait for me!",嘿，等等我！,H
+1733,59,59,sheet,,n.,（一）张；被单,n.,a sheet of white paper,一张白纸,S
+1734,59,59,appearance,,n.,出现,n.,his sudden appearance at the door,他突然出现在门口,A
+1735,59,59,description,,n.,描述,n.,a vivid description of the lake,对湖的生动描写,D
+1736,59,59,bone,,n.,骨头,n.,a broken bone in his arm,他胳膊上断的一根骨头,B
+1737,59,59,session,,n.,一场；学期；会议,n.,a two-hour training session,一次两小时的训练,S
+1738,59,59,combine,,v.,结合；联合,v.,combine study with sport,把学习跟运动结合,C
+1739,59,59,lip,,n.,嘴唇,n.,bite one's lip in pain,疼得咬嘴唇,L
+1740,59,59,existence,,n.,存在,n.,its existence is unclear,它的存在还不清楚,E
+1741,59,59,moral,,adj.,道德的,adj.,a good moral story for kids,对孩子有好道德意义的故事,M
+1742,59,59,academic,,adj.,学术的；学院的,adj.,an academic year at school,学校一学年,A
+1743,60,60,representative,,n.,代表,n.,a student representative meeting,学生代表会,R
+1744,60,60,belong,,v.,属于,v.,This book belongs to me.,这本书是我的（无被动）,B
+1745,60,60,respect,,v.,尊敬,v.,show respect for old teachers,尊敬老教师,R
+1746,60,60,attract,,v.,吸引,v.,attract our attention,引起我们的注意,A
+1747,60,60,participate,,v.,参加,v.,participate in the class debate,参加班级辩论,P
+1748,60,60,writing,,n.,书写,n.,improve your writing skill,提高写作技巧,W
+1749,60,60,assess,,v.,评价,v.,assess the students' work,评价学生的作业,A
+1750,60,60,pension,,n.,养老金,n.,a monthly pension for grandma,奶奶每月的退休金,P
+1751,60,60,hire,,v.,租用；雇用,v.,hire a bike for a day,租一天自行车,H
+1752,60,60,explanation,,n.,解释,n.,a clear explanation of it,对它的清楚解释,E
+1753,60,60,familiar,,adj.,熟悉的,adj.,be familiar with this word,熟悉这个词（人作主语）,F
+1754,60,60,consist,,v.,由…组成；在于,v.,the team consists of ten,这支队伍由十人组成（无被动）,C
+1755,60,60,unemployment,,n.,失业,n.,youth unemployment,青年失业,U
+1756,60,60,actor,,n.,男演员,n.,a young film actor,一位年轻电影演员,A
+1757,60,60,eastern,,adj.,东方的,adj.,eastern coastal cities,东部沿海城市,E
+1758,60,60,finance,,n.,资金,n.,family finance planning,家庭理财,F
+1759,60,60,initial,,adj.,开始的,adj.,in the initial stage,在最初阶段,I
+1760,60,60,declare,,v.,声明,v.,declare the result publicly,公开宣布结果,D
+1761,60,60,abuse,,v.,滥用；辱骂,v.,drug and alcohol abuse,毒品和酒精的滥用,A
+1762,60,60,ought,,v. & aux.,应该,v. & aux.,You ought to rest now.,你现在该休息了,O
+1763,60,60,equal,,adj.,平等的,adj.,be equal to the task,能胜任这项任务,E
+1764,60,60,literature,,n.,文学,n.,a list of English literature,一份英国文学的书单,L
+1765,60,60,offence,,n.,违法行为,n.,He took offence at it.,他为此生气了,O
+1766,60,60,leading,,adj.,主要的；领先的,adj.,play a leading role in the show,在演出里担任主角,L
+1767,60,60,appointment,,n.,任命；约会,n.,make an appointment with the doctor,跟医生约时间,A
+1768,60,60,fuel,,n.,燃料,n.,fossil fuels like coal,煤一类的化石燃料,F
+1769,60,60,enterprise,,n.,企业；事业心,n.,a small family enterprise,一家小私营企业,E
+1770,60,60,expand,,v.,扩大,v.,expand the reading list,扩大书单,E
+1771,60,60,disappear,,v.,消失,v.,He disappeared from view.,他消失在视野里,D
+1772,61,61,recommend,,v.,推荐,v.,recommend the film to us,把这片子推荐给我们,R
+1773,61,61,reading,,n.,阅读,n.,daily reading for thirty minutes,每天读三十分钟,R
+1774,61,61,mental,,adj.,精神的,adj.,good mental health in exams,考试时心理状态好,M
+1775,61,61,absence,,n.,缺席；缺乏,n.,his absence from yesterday's class,他昨天缺课,A
+1776,61,61,explore,,v.,探索；勘探,v.,explore deep space,探索深空,E
+1777,61,61,error,,n.,错误,n.,an error in the spelling,拼写上的一处错误,E
+1778,61,61,straight,,adj.,笔直的；直接地,adj.,go straight ahead for 200m,一直向前走两百米,S
+1779,61,61,surround,,v.,围绕,v.,be surrounded by hills,被群山环绕,S
+1780,61,61,athlete,,n.,运动员,n.,a young track athlete,一位年轻的田径运动员,A
+1781,61,61,settlement,,n.,定居点；解决；协议,n.,an early human settlement,一处早期人类聚居地,S
+1782,61,61,soul,,n.,灵魂,n.,a nourishing food for the soul,心灵的食粮,S
+1783,61,61,undertake,,v.,承担,v.,undertake a hard project,承担一个难的项目,U
+1784,61,61,totally,,adv.,完全地；彻底,adv.,totally wrong about it,完全弄错了,T
+1785,61,61,instrument,,n.,乐器,n.,a musical instrument to learn,要学的一件乐器,I
+1786,61,61,predict,,v.,预言,v.,predict the weather for Friday,预报周五的天气,P
+1787,61,61,channel,,n.,频道,n.,change to another channel,换一个频道,C
+1788,61,61,fee,,n.,费,n.,a small library fee,一点图书馆费用,F
+1789,61,61,supreme,,adj.,至高无上的,adj.,the supreme court of the country,该国的最高法院,S
+1790,61,61,component,,n.,组成部分,n.,a key component of the plan,计划的关键部分,C
+1791,61,61,minority,,n.,少数,n.,protect ethnic minorities,保护少数民族,M
+1792,61,61,properly,,adv.,适当地,adv.,behave properly in public,在公众场合举止得体,P
+1793,61,61,partly,,adv.,部分地,adv.,partly true of us,对我们部分适用,P
+1794,61,61,breast,,n.,乳房,n.,hold the baby to her breast,把婴儿抱在怀里喂奶,B
+1795,61,61,acknowledge,,v.,承认,v.,acknowledge his help openly,公开感谢他的帮助,A
+1796,61,61,secure,,adj.,安全的；牢固的,adj.,feel secure about the exam,对这次考试有把握,S
+1797,61,61,theme,,n.,主题,n.,the theme of this term,这学期的主题,T
+1798,61,61,shadow,,n.,影子,n.,sit in the shadow of a tree,坐在树荫下,S
+1799,61,61,conclude,,v.,下结论；结束,v.,conclude with a song,以一首歌结束,C
+1800,61,61,organise,,v.,组织,v.,organise a book sale,组织一次售书活动,O
+1801,62,62,assumption,,n.,假定,n.,on the assumption that it is true,假定这是真的,A
+1802,62,62,curriculum,,n.,（学校）全部课程,n.,the school curriculum reform,学校课程改革,C
+1803,62,62,thinking,,n.,思索,n.,critical thinking in class,课堂上的批判性思维,T
+1804,62,62,escape,,n.,逃跑；逃脱,n.,escape from the wild fire,从山火中逃出,E
+1805,62,62,trend,,n.,趋势,n.,a rising trend in reading,阅读上升的趋势,T
+1806,62,62,crew,,n.,全体船员；机组人员,n.,the whole flight crew,全体机组人员,C
+1807,62,62,hearing,,n.,听力,n.,a loss of hearing in old age,年老时听力下降,H
+1808,62,62,truly,,adv.,真正地,adv.,truly grateful for it,对此真心感激,T
+1809,62,62,beauty,,n.,美丽,n.,the quiet beauty of the lake,湖的静美,B
+1810,62,62,emergency,,n.,紧急情况；突发事件,n.,an emergency exit of the hall,大厅的紧急出口,E
+1811,62,62,narrow,,adj.,狭窄的,adj.,a narrow path uphill,一条上山的小窄路,N
+1812,62,62,opening,,n.,开始；开放,n.,the opening of the new library,新图书馆的开放,O
+1813,62,62,stress,,n.,压力；强调,n.,under great exam stress,承受很大的考试压力,S
+1814,62,62,rely,,v.,依赖,v.,rely on your own notes,依靠你自己的笔记,R
+1815,62,62,appreciate,,v.,欣赏；感激,v.,I'd appreciate your help.,我会很感谢你的帮助,A
+1816,62,62,upper,,adj.,较高的,adj.,on the upper floor,在楼上那层,U
+1817,62,62,outcome,,n.,结果,n.,the outcome of the vote,投票的结果,O
+1818,62,62,defend,,v.,防守,v.,defend the school's good name,维护学校的好名声,D
+1819,62,62,alternative,,adj.,可供替代的；选择,adj.,an alternative way home,回家的另一种走法,A
+1820,62,62,catholic,,adj.,天主教的,adj.,the Catholic church in town,镇上的天主教堂,C
+1821,62,62,flow,,v.,流动,v.,the water flows fast here,这儿水流很快,F
+1822,62,62,mix,,v.,混合,v.,mix the oil with water,把油和水混起来,M
+1823,62,62,approve,,v.,赞成,v.,approve of his choice,赞成他的选择,A
+1824,62,62,zone,,n.,区域,n.,a quiet zone near hospital,医院附近的安静区,Z
+1825,62,62,persuade,,v.,说服,v.,persuade her to join us,说服她加入我们,P
+1826,62,62,politician,,n.,政治家,n.,a speech by a politician,一位政治家的演说,P
+1827,62,62,incident,,n.,事件,n.,a strange incident on the bus,公交上的一件怪事,I
+1828,62,62,slip,,n.,滑倒；失误,n.,a slip of paper,一张小纸条,S
+1829,62,62,percentage,,n.,百分率,n.,a high percentage of girls,很高的女生比例,P
+1830,63,63,soil,,n.,土壤,n.,rich soil in the valley,谷地肥沃的土壤,S
+1831,63,63,elect,,v.,（投票）选举；选出,v.,elect him as our leader,选他当我们的头,E
+1832,63,63,blame,,n.,责备；过错,n.,blame him for the mistake,为这个错怪他,B
+1833,63,63,golf,,n.,高尔夫球,n.,a golf club outside town,城外一个高尔夫俱乐部,G
+1834,63,63,recover,,v.,恢复；找回,v.,recover from the flu,从流感中恢复,R
+1835,63,63,chain,,n.,链,n.,a chain of shops,一连串商店,C
+1836,63,63,characteristic,,adj.,特征；典型的,adj.,a typical city characteristic,这座城市的典型特点,C
+1837,63,63,ancient,,adj.,古代的,adj.,"an ancient town of 1,000 years",一座千年古镇,A
+1838,63,63,golden,,adj.,金色的；金黄的,adj.,a golden autumn evening,金色的秋日傍晚,G
+1839,63,63,used,,adj.,用过的；过去常常,adj.,used books for the class,课上用的旧书,U
+1840,63,63,rare,,adj.,罕见的,adj.,a rare bird in this area,这一带一种罕见的鸟,R
+1841,63,63,typical,,adj.,典型的,adj.,a typical student of our class,我们班典型的一名学生,T
+1842,63,63,conservative,,adj.,保守的,adj.,a conservative view on it,对此保守的看法,C
+1843,63,63,host,,n.,主人,n.,the host of the evening show,这档晚间节目的主持人,H
+1844,63,63,impression,,n.,印象,n.,a deep impression on me,给我留下深刻印象,I
+1845,63,63,meanwhile,,adv.,同时,adv.,meanwhile I will wait here,同时我先在这儿等,M
+1846,63,63,attach,,v.,附上；系上,v.,attach importance to reading,重视阅读,A
+1847,63,63,atmosphere,,n.,大气,n.,a relaxed atmosphere at home,家里轻松的气氛,A
+1848,63,63,mass,,n.,大量；群众,n.,mass media today,如今的大众媒体,M
+1849,63,63,revolution,,n.,革命,n.,an industrial revolution,一次工业革命,R
+1850,63,63,topic,,n.,话题；题目,n.,a hot topic among us,我们中间的热门话题,T
+1851,63,63,tear,,n.,眼泪；撕破,n.,tears ran down her face,泪水流下她的脸,T
+1852,63,63,brief,,adj.,简洁的,adj.,a brief introduction to it,对它的简短介绍,B
+1853,63,63,distinction,,n.,差别,n.,a clear distinction between them,两者明显的区别,D
+1854,63,63,tank,,n.,水箱；坦克,n.,a water tank on the roof,屋顶的水箱,T
+1855,63,63,aside,,adv.,在旁边,adv.,set the money aside for books,把钱留着买书,A
+1856,63,63,roof,,n.,屋顶,n.,a repair on the roof,对屋顶的一次修理,R
+1857,63,63,advance,,v.,前进；促进,v.,in advance of the meeting,提前于会议,A
+1858,63,63,bond,,n.,债券；纽带,n.,a close bond with her parents,和父母的紧密关系,B
+1859,64,64,welfare,,n.,福利；幸福,n.,child welfare work,儿童福利工作,W
+1860,64,64,beneath,,prep.,在…下方；低于,prep.,beneath the old bridge,老桥下方,B
+1861,64,64,expectation,,n.,期望；预期,n.,live up to our expectations,不辜负我们的期望,E
+1862,64,64,drawing,,n.,图画,n.,a pencil drawing of a horse,一幅画马的铅笔素描,D
+1863,64,64,accuse,,v.,指责,v.,accuse him of taking it,指责他拿了它,A
+1864,64,64,pour,,v.,倾泻,v.,pour the tea into a cup,把茶倒进杯子,P
+1865,64,64,accompany,,v.,陪同,v.,accompany the guests to the door,送客人到门口,A
+1866,64,64,beer,,n.,啤酒,n.,a bottle of cold beer,一瓶冰啤酒,B
+1867,64,64,unfortunately,,adv.,不幸地,adv.,Unfortunately the bus left.,不巧车走了,U
+1868,64,64,warning,,n.,警报,n.,a storm warning on TV,电视上的暴风雨警报,W
+1869,64,64,constant,,adj.,不断的；恒定的,adj.,a constant rain all week,一周不停的雨,C
+1870,64,64,expense,,n.,费用；开销,n.,at my own expense,自费,E
+1871,64,64,seed,,n.,种子,n.,plant seeds in spring,春天播种,S
+1872,64,64,withdraw,,v.,撤回；取款；退出,v.,withdraw money from a bank,从银行取钱,W
+1873,64,64,significance,,n.,重要性,n.,a matter of great significance,一件意义重大之事,S
+1874,64,64,pepper,,n.,胡椒粉,n.,a little salt and pepper,加点盐和胡椒粉,P
+1875,64,64,tip,,n.,提示；小费；尖端,n.,a helpful tip for the test,对考试有用的建议,T
+1876,64,64,terrible,,adj.,可怕的,adj.,a terrible storm last week,上周可怕的风暴,T
+1877,64,64,oppose,,v.,反对,v.,oppose the new rule,反对这条新规定,O
+1878,64,64,contemporary,,adj.,当代的；同时代的,adj.,contemporary Chinese art,中国当代艺术,C
+1879,64,64,careful,,adj.,小心,adj.,be careful with the glass,小心这杯子,C
+1880,64,64,criminal,,n.,罪犯,n.,a criminal in the news,新闻里的一个罪犯,C
+1881,64,64,tired,,adj.,疲劳的,adj.,be tired of the same food,吃腻了同样的菜,T
+1882,64,64,signal,,n.,信号,n.,a clear signal of change,一个明确的信号,S
+1883,64,64,vast,,adj.,巨大的,adj.,a vast desert in the west,西部广阔的沙漠,V
+1884,64,64,abortion,,v.,人工流产,v.,a sad incident about abortion,关于堕胎的一件憾事,A
+1885,64,64,witness,,v.,目击；证人,v.,witness the accident myself,我亲眼目击这场事故,W
+1886,64,64,apart,,adj.,相隔,adj.,"apart from English, also maths",除英语外还有数学,A
+1887,64,64,mine,,n.,矿；矿藏,n.,a coal mine in Shanxi,山西的一座煤矿,M
+1888,65,65,achievement,,n.,成就,n.,a great achievement of the team,团队的一项大成就,A
+1889,65,65,proud,,adj.,自豪的,adj.,be proud of his progress,为他的进步自豪,P
+1890,65,65,bomb,,n.,炸弹,n.,a bomb in the film,电影里的一个炸弹,B
+1891,65,65,permanent,,adj.,永久的,adj.,a permanent job in a town,镇上一份固定的工作,P
+1892,65,65,shock,,v.,使震惊,v.,I was shocked by the news.,我被这消息震惊了,S
+1893,65,65,decline,,v.,下降；拒绝,v.,a decline in farm income,农业收入的下降,D
+1894,65,65,expose,,v.,使暴露；揭露,v.,be exposed to sunlight daily,每天接触阳光,E
+1895,65,65,cream,,n.,奶油,n.,a box of ice cream,一盒冰淇淋,C
+1896,65,65,independence,,n.,独立,n.,live in independence from parents,离开父母独立生活,I
+1897,65,65,corporation,,n.,（大）公司；企业,n.,a big train corporation,一家大型铁路公司,C
+1898,65,65,talent,,n.,天才,n.,a talent for drawing,绘画的天赋,T
+1899,65,65,fundamental,,adj.,基本的；根本的,adj.,a fundamental question of life,一个人生的根本问题,F
+1900,65,65,cast,,v.,投；扔；选派角色,v.,cast seeds on the field,把种子撒在地里,C
+1901,65,65,sharp,,adj.,锋利的,adj.,a sharp knife for fruit,一把切水果的快刀,S
+1902,65,65,unusual,,adj.,不平常的,adj.,an unusual cold spring,一个不寻常的冷春,U
+1903,65,65,convince,,v.,使确信；说服,v.,convince us of the truth,让我们相信这是真的,C
+1904,65,65,physician,,n.,医生,n.,a family physician nearby,附近的一位家庭医生,P
+1905,65,65,accommodation,,n.,住宿,n.,cheap accommodation near school,学校附近便宜的住处,A
+1906,65,65,addition,,n.,增加,n.,in addition to the books,除了这些书之外,A
+1907,65,65,gay,,adj.,快乐的；同性恋的,adj.,gay people's rights,同性恋者的权益,G
+1908,65,65,abandon,,v.,抛弃,v.,abandon the old plan,放弃旧计划,A
+1909,65,65,construct,,v.,建造；构筑,v.,construct a new bridge here,在这儿建一座新桥,C
+1910,65,65,guilty,,adj.,有罪的；内疚的,adj.,feel guilty about the lie,对这个谎感到愧疚,G
+1911,65,65,technical,,adj.,技术的,adj.,technical problems in the lab,实验里的技术问题,T
+1912,65,65,kingdom,,n.,王国,n.,the animal kingdom,动物界,K
+1913,65,65,illegal,,adj.,非法的,adj.,illegal hunting of birds,非法猎鸟,I
+1914,65,65,hi,,int.,你好（打招呼）,int.,"Hi, long time no see.",嗨，好久不见,H
+1915,65,65,badly,,adv.,严重地；很；差,adv.,rain badly needed in spring,春天急需的雨,B
+1916,65,65,assistance,,n.,帮助,n.,give me some assistance,给我些帮助,A
+1917,66,66,forever,,adv.,永远,adv.,a memory to keep forever,一段要永远记住的回忆,F
+1918,66,66,quantity,,n.,量,n.,large quantities of rain,大量的雨水,Q
+1919,66,66,unknown,,adj.,未知的；不出名的,adj.,an unknown writer of the letter,这封信不知名的作者,U
+1920,66,66,preparation,,n.,准备,n.,in preparation for the exam,为考试做准备,P
+1921,66,66,tension,,n.,紧张；张力,n.,rising tension between us,我们之间加剧的紧张,T
+1922,66,66,spiritual,,adj.,精神的,adj.,spiritual life of old people,老人的精神生活,S
+1923,66,66,musical,,adj.,音乐的,adj.,a musical evening at school,学校的音乐之夜,M
+1924,66,66,prayer,,n.,祈祷,n.,say a prayer before meals,饭前做祷告,P
+1925,66,66,journalist,,n.,记者,n.,a young journalist for the paper,报社的年轻记者,J
+1926,66,66,suspect,,n.,怀疑；嫌疑人,n.,suspect him of lying,怀疑他撒谎,S
+1927,66,66,scholar,,n.,学者,n.,a history scholar at college,大学的一位历史学者,S
+1928,66,66,childhood,,n.,童年；幼年,n.,a happy childhood in the village,在村里的快乐童年,C
+1929,66,66,cigarette,,n.,纸烟,n.,buy a packet of cigarettes,买一包香烟,C
+1930,66,66,currency,,n.,货币,n.,the Chinese currency,人民币（货币）,C
+1931,66,66,scream,,n.,尖叫,n.,a loud scream for help,一声求助的尖叫,S
+1932,66,66,universe,,n.,宇宙,n.,the whole universe,整个宇宙,U
+1933,66,66,deeply,,adv.,深深地,adv.,be deeply moved by it,被深深感动,D
+1934,66,66,excellent,,adj.,极好的,adj.,excellent results in maths,数学的优异成绩,E
+1935,66,66,extension,,n.,延伸；电话分机,n.,an extension of the library,图书馆的扩建部分,E
+1936,66,66,drag,,v.,拖,v.,drag the box to the door,把箱子拖到门口,D
+1937,66,66,possess,,v.,占有,v.,possess two bikes,拥有两辆自行车（不用进行时）,P
+1938,66,66,arrest,,v.,逮捕,v.,be arrested for drunk driving,因醉驾被捕,A
+1939,66,66,unable,,adj.,不能的,adj.,I was unable to come.,我当时没能来,U
+1940,66,66,communist,,n.,共产主义者,n.,a communist party member,一名共产党员,C
+1941,66,66,pollution,,n.,污染,n.,air pollution in winter,冬天的空气污染,P
+1942,66,66,constitution,,n.,宪法,n.,the constitution of the country,这个国家的宪法,C
+1943,66,66,purchase,,v.,购买,v.,purchase the books online,在网上买这些书,P
+1944,66,66,heavily,,adv.,大量地；沉重地,adv.,rain heavily all night,整夜下大雨,H
+1945,66,66,visual,,adj.,视觉的；视力的,adj.,visual aids in class,课上的直观教具,V
+1946,67,67,violent,,adj.,暴力的,adj.,a violent storm at sea,海上一场猛烈的风暴,V
+1947,67,67,depth,,n.,深度,n.,a depth of ten metres,十米的深度,D
+1948,67,67,silent,,adj.,无声的,adj.,keep silent about it,对此保持沉默,S
+1949,67,67,self,,n.,自己,n.,lose self-control in anger,生气时失去自控,S
+1950,67,67,port,,n.,港口,n.,a busy port city in the east,东部一个繁忙的港口城市,P
+1951,67,67,command,,n.,命令,n.,obey the teacher's command,听老师的命令,C
+1952,67,67,calculate,,v.,计算,v.,calculate the cost of it,算一下它的费用,C
+1953,67,67,string,,n.,细绳；一串,n.,a string of lights,一串灯,S
+1954,67,67,slide,,n.,幻灯片；滑动,n.,show us the slides,给我们看幻灯片,S
+1955,67,67,boot,,n.,长统靴,n.,rain boots for winter,冬天穿的雨靴,B
+1956,67,67,wedding,,n.,婚礼,n.,a wedding of friends in June,六月朋友的一场婚礼,W
+1957,67,67,transform,,v.,使改变；转换,v.,transform the waste into energy,把废物变成能源,T
+1958,67,67,alcohol,,n.,酒精；酒,n.,no alcohol for students,学生不许喝酒,A
+1959,67,67,bend,,v.,使弯曲,v.,bend the wire by hand,用手把铁丝掰弯,B
+1960,67,67,unlike,,prep.,不像,prep.,unlike his elder brother,和他哥哥不一样,U
+1961,67,67,desert,,n.,沙漠,n.,a hot desert road in west China,中国西部炎热的沙漠路,D
+1962,67,67,firmly,,adv.,牢牢地,adv.,hold the rail firmly,牢牢抓住扶手,F
+1963,67,67,restrict,,v.,限制,v.,restrict car use in the city,限制城里用车,R
+1964,67,67,preserve,,v.,保存；保护,v.,preserve the old buildings,保护这些老建筑,P
+1965,67,67,profession,,n.,职业,n.,the teaching profession,教师这一行,P
+1966,67,67,album,,n.,相册；唱片集,n.,a photo album of my childhood,童年的影集,A
+1967,67,67,opposite,,n.,相反的；对面,n.,on the opposite side of the road,在马路对面,O
+1968,67,67,deserve,,v.,应得；值得,v.,He deserves a rest.,他理应休息一下（不用进行时）,D
+1969,67,67,consistent,,adj.,一致的,adj.,be consistent with the rules,与规定一致,C
+1970,67,67,restriction,,n.,限制,n.,speed restrictions on this road,这条路的速度限制,R
+1971,67,67,pot,,n.,锅,n.,a clay pot of tea,一壶茶,P
+1972,67,67,reputation,,n.,名声,n.,a good reputation in town,镇上的好名声,R
+1973,67,67,grand,,adj.,宏伟的,adj.,a grand old theatre,一座宏伟的老剧院,G
+1974,67,67,racial,,adj.,种族的,adj.,racial equality among us,我们之间的种族平等,R
+1975,68,68,relative,,n.,亲戚；相对的,n.,a close relative of mine,我的一个近亲,R
+1976,68,68,submit,,v.,提交,v.,submit the form online,在网上提交表格,S
+1977,68,68,urge,,v.,敦促,v.,urge us to read daily,督促我们每天读,U
+1978,68,68,dust,,n.,灰尘,n.,wipe the dust off the desk,擦掉桌上的灰,D
+1979,68,68,voluntary,,adj.,自愿的,adj.,voluntary work on weekends,周末的志愿工作,V
+1980,68,68,distinguish,,v.,区分,v.,distinguish right from wrong,分清对错,D
+1981,68,68,glad,,adj.,高兴的,adj.,I am glad to help.,我很乐意帮忙,G
+1982,68,68,pack,,n.,包；捆；打包,n.,a pack of biscuits,一包饼干,P
+1983,68,68,agriculture,,n.,农业,n.,a college of agriculture,一所农业大学,A
+1984,68,68,shortly,,adv.,立刻；简短地,adv.,arrive shortly,很快就到,S
+1985,68,68,arrival,,n.,到来,n.,the arrival of the train,火车的到站,A
+1986,68,68,practical,,adj.,实用的；实际的,adj.,a practical tip for learners,给学习者实用的建议,P
+1987,68,68,volunteer,,n.,志愿者,n.,a volunteer at the museum,博物馆的志愿者,V
+1988,68,68,sauce,,n.,酱汁,n.,a hot pepper sauce,一种辣酱,S
+1989,68,68,amazing,,adj.,令人惊奇的；了不起的,adj.,an amazing result of the test,测验惊人的结果,A
+1990,68,68,electricity,,n.,电,n.,save electricity at school,在学校节电,E
+1991,68,68,inspire,,v.,鼓舞,v.,inspire students to try more,激励学生多尝试,I
+1992,68,68,adjust,,v.,调整,v.,adjust to the new school,适应新学校,A
+1993,68,68,temporary,,adj.,短暂的,adj.,a temporary job this summer,今年暑假的临时工,T
+1994,68,68,presentation,,n.,演示,n.,a ten-minute class presentation,十分钟的课堂展示,P
+1995,68,68,analyze,,v.,分析,v.,analyze the test data,分析实验数据,A
+1996,68,68,disaster,,n.,灾难,n.,a natural disaster in the south,南方的一次自然灾害,D
+1997,68,68,parking,,n.,停车,n.,a no-parking sign here,这儿禁止停车,P
+1998,68,68,owe,,v.,欠（债）；应归功于,v.,owe the shop ten yuan,欠小店十元,O
+1999,68,68,possession,,n.,所有物；拥有,n.,in my possession,在我手里（拥有）,P
+2000,68,68,evaluate,,v.,评估；评价,v.,evaluate his progress fairly,公正评价他的进步,E
+2001,68,68,angle,,n.,角度,n.,from every angle of it,从它的每个角度,A
+2002,68,68,entertainment,,n.,娱乐,n.,family entertainment at home,家里的娱乐活动,E
+2003,68,68,asian,,adj.,亚洲的；亚洲人,adj.,an Asian country with a long history,一个有悠久历史的亚洲国家,A
+2004,69,69,bean,,n.,豆,n.,a cup of green beans,一杯四季豆,B
+2005,69,69,digital,,adj.,数字的,adj.,a digital camera for class,一台上课用的数码相机,D
+2006,69,69,usual,,adj.,通常的,adj.,as usual at eight,照旧八点,U
+2007,69,69,anger,,n.,愤怒,n.,shout in anger,愤怒地喊,A
+2008,69,69,approximately,,adv.,大约,adv.,approximately two hours,大约两小时,A
+2009,69,69,missile,,n.,导弹,adj.,a long-range missile in the film,片中的远程导弹,M
+2010,69,69,false,,adj.,错误的；假的,adj.,a false answer to Q3,第三题的一个错答案,F
+2011,69,69,wire,,n.,电线,n.,a live wire on the wall,墙上一根带电的电线,W
+2012,69,69,holy,,adj.,神圣的,adj.,a holy place for pilgrims,朝圣者的一处圣地,H
+2013,69,69,twin,,n.,双胞胎之一；孪生的,n.,his twin brother,他的双胞胎兄弟,T
+2014,69,69,tendency,,n.,倾向,n.,a tendency to talk fast,有说话快的倾向,T
+2015,69,69,clinic,,n.,诊所,n.,a free clinic near school,学校附近的免费诊所,C
+2016,69,69,phenomenon,,n.,现象,n.,a common social phenomenon,一种常见社会现象,P
+2017,69,69,qualification,,n.,资格,n.,a teaching qualification,一个教师资格证,Q
+2018,69,69,bury,,v.,埋,v.,be buried in a book,埋头看书,B
+2019,69,69,pray,,v.,祈祷,v.,pray for a safe trip,祈祷一路平安,P
+2020,69,69,mixture,,n.,混合物,n.,a mixture of oil and water,油水混合物,M
+2021,69,69,resist,,v.,抵抗,v.,resist eating too much sugar,忍住不吃太多糖,R
+2022,69,69,absolute,,adj.,完全的；绝对的,adj.,the absolute need of sleep,睡眠的绝对必要,A
+2023,69,69,dimension,,n.,尺寸；维度；规模,n.,the dimensions of the desk,书桌的尺寸,D
+2024,69,69,fellow,,n.,同伴,n.,my old school fellow,我的老同学,F
+2025,69,69,nearby,,adj.,附近的,adj.,a nearby park for a run,附近一个跑步的公园,N
+2026,69,69,personnel,,n.,全体人员；员工,n.,all school personnel,全校职工,P
+2027,69,69,educator,,n.,教育家,n.,a famous educator of China,中国一位著名的教育家,E
+2028,69,69,belt,,n.,（皮）带；腰带,n.,fasten your seat belt,系好安全带,B
+2029,69,69,immigration,,n.,移民,n.,an immigration problem abroad,国外的移民问题,I
+2030,69,69,teenager,,n.,青少年,n.,a common problem for teenagers,青少年常见的问题,T
+2031,69,69,whisper,,v.,低语,v.,whisper to me in class,课上跟我耳语,W
+2032,69,69,corn,,n.,玉米,n.,a field of corn in July,七月一片玉米地,C
+2033,70,70,throat,,n.,喉咙,n.,a sore throat after running,跑后喉咙疼,T
+2034,70,70,junior,,adj.,年少的；初级的；下级,adj.,a junior middle school,一所初中,J
+2035,70,70,crop,,n.,庄稼,n.,a good crop of rice this year,今年稻谷好收成,C
+2036,70,70,pace,,n.,步速；一步,n.,at a steady pace,以稳定的步速,P
+2037,70,70,overcome,,v.,克服,v.,overcome the fear of speaking,克服开口说的恐惧,O
+2038,70,70,behave,,v.,表现；举止,v.,behave well in public,在公共场合守规矩,B
+2039,70,70,entrance,,n.,入口,n.,at the main entrance of the school,学校大门口,E
+2040,70,70,anxiety,,n.,担忧,n.,exam anxiety among us,我们中间的考试焦虑,A
+2041,70,70,permission,,n.,允许,n.,with your permission,经你允许,P
+2042,70,70,viewer,,n.,观看者,n.,millions of viewers of the show,这节目几百万的观众,V
+2043,70,70,pan,,n.,平底锅,n.,a hot pan on the fire,火上一只热锅,P
+2044,70,70,consultant,,n.,顾问,n.,a business consultant here,这儿的商业顾问,C
+2045,70,70,allowance,,n.,津贴,n.,a monthly allowance from parents,父母每月给的零花钱,A
+2046,70,70,judgement,,n.,判断；意见；审判,n.,in my judgement,依我看,J
+2047,70,70,platform,,n.,平台；站台；讲台,n.,wait on the platform,在站台上等,P
+2048,70,70,darkness,,n.,黑暗,n.,in the darkness of night,在夜里一片黑中,D
+2049,70,70,extreme,,adj.,极端的；极度的,adj.,in extreme heat,在酷暑中,E
+2050,70,70,essay,,n.,短文；论文；散文,n.,write an essay about health,写一篇关于健康的短文,E
+2051,70,70,edition,,n.,（出版物的）版；版本,n.,the second edition of the book,这本书的第二版,E
+2052,70,70,negotiate,,v.,谈判,v.,negotiate with the class about it,跟班级商量此事,N
+2053,70,70,chemical,,adj.,化学的,adj.,a chemical reaction in class,课堂上的化学反应,C
+2054,70,70,resign,,v.,辞职,v.,resign from the club post,从社团的岗位辞职,R
+2055,70,70,differ,,v.,相异,v.,differ from your plan,和你的计划不同,D
+2056,70,70,disability,,n.,残疾,n.,a disability that limits his walking,限制他走路的残疾,D
+2057,70,70,acquisition,,n.,获得,n.,the acquisition of new words,新词的习得,A
+2058,70,70,socialist,,adj.,社会主义的,adj.,a socialist country in Asia,亚洲一个社会主义国家,S
+2059,70,70,altogether,,adv.,总共,adv.,not cheap altogether,总的来说不便宜,A
+2060,70,70,remark,,n.,评论；言论,n.,make a rude remark about her,对她出言不逊,R
+2061,70,70,survival,,n.,存活,n.,the survival of the fittest,适者生存,S
+2062,70,70,sculpture,,n.,雕塑；雕像,n.,a stone sculpture at the gate,门口的一座石雕,S
+2063,71,71,lecture,,n.,讲座；演讲,n.,attend a lecture on AI,听一场关于人工智能的讲座,L
+2064,71,71,guidance,,n.,引导,n.,under her father's guidance,在她父亲的指导下,G
+2065,71,71,found,,v.,成立,v.,a school founded in 1900,一所建于 1900 年的学校,F
+2066,71,71,yell,,v.,喊叫,v.,yell at the player,冲着那队员喊,Y
+2067,71,71,personally,,adv.,就个人而言；亲自,adv.,"Personally, I prefer the bus.",就我个人而言更喜欢公交,P
+2068,71,71,preference,,n.,选择,n.,a strong preference for fruit,很喜欢水果,P
+2069,71,71,universal,,adj.,普遍的,adj.,a universal truth about health,一个人人都懂的健康道理,U
+2070,71,71,spin,,v.,旋转；纺（纱）,v.,the spider spun a web,蜘蛛结网,S
+2071,71,71,clothing,,n.,衣服（总称）；服装,n.,warm clothing for winter,冬天保暖的衣服,C
+2072,71,71,fence,,n.,栅栏,n.,a wooden fence round the farm,农场四周的木栅栏,F
+2073,71,71,distribute,,v.,分发,v.,distribute the books to us,把书发给我们,D
+2074,71,71,react,,v.,反应；起反应,v.,react to the news calmly,对消息平静地回应,R
+2075,71,71,ownership,,n.,所有权,n.,ownership of the school bus,校车的所有权,O
+2076,71,71,satisfaction,,n.,满意,n.,a feeling of deep satisfaction,深深的满足感,S
+2077,71,71,interval,,n.,间歇,n.,at ten-minute intervals,每隔十分钟,I
+2078,71,71,virus,,n.,病毒,n.,a computer virus on the machine,机器上的电脑病毒,V
+2079,71,71,strengthen,,v.,加强,v.,strengthen the body by walking,靠走路增强体质,S
+2080,71,71,catalogue,,n.,目录,n.,the library catalogue,图书馆目录,C
+2081,71,71,architecture,,n.,建筑学,n.,the architecture of the old town,这座古镇的建筑,A
+2082,71,71,shopping,,n.,购物；买东西,n.,go shopping with my mother,和妈妈购物,S
+2083,71,71,minimum,,adj.,最小的；最低限度,adj.,at a minimum cost of ten yuan,至少花十元,M
+2084,71,71,ha,,int.,哈（笑声）,int.,"Ha, I knew it!",哈，我就知道！,H
+2085,71,71,alongside,,adv.,在…旁边；并肩,adv.,walk alongside the river,沿河走,A
+2086,71,71,tight,,adj.,紧的,adj.,a tight lid on the jar,罐子拧紧的盖,T
+2087,71,71,import,,v.,进口；输入,v.,import fruit from abroad,从国外进口水果,I
+2088,71,71,tournament,,n.,锦标赛,n.,a tennis tournament in May,五月的一场网球锦标赛,T
+2089,71,71,fiction,,n.,小说,n.,a work of science fiction,一部科幻小说,F
+2090,71,71,admission,,n.,录取；准许进入,n.,admission to the university,大学的录取,A
+2091,71,71,innocent,,adj.,无辜的,adj.,innocent of the crime,没有犯罪,I
+2092,71,71,anniversary,,n.,周年纪念日,n.,the tenth anniversary of the school,学校十周年校庆,A
+2093,71,71,adolescent,,n.,青少年,n.,a health problem of adolescents,青少年的健康问题,A
+2094,71,71,interrupt,,v.,打扰,v.,Don't interrupt me.,别打断我,I
+2095,71,71,upset,,adj.,心烦的,adj.,I felt upset about the result.,我为成绩心烦,U
+2096,71,71,forgive,,v.,原谅,v.,Forgive me for being late.,原谅我迟到,F
+2097,72,72,favour,,n.,赞同；恩惠；帮忙,n.,in favour of the plan,赞成这个计划,F
+2098,72,72,determination,,n.,决心,n.,her determination to succeed,她必成的决心,D
+2099,72,72,deliberately,,adv.,故意地,adv.,a deliberate insult to him,故意对他的侮辱,D
+2100,72,72,bake,,v.,烤,v.,bake a cake for us,给我们烤个蛋糕,B
+2101,72,72,adapt,,v.,（使）适应,v.,adapt to new school life,适应新学校生活,A
+2102,72,72,conservation,,n.,保护；节约,n.,water conservation in the city,城市的节水,C
+2103,72,72,shooting,,n.,射击；枪声,n.,a shooting star at night,夜里的流星,S
+2104,72,72,announcement,,n.,通告,n.,a school announcement about the exam,学校关于考试的公告,A
+2105,72,72,consult,,v.,咨询,v.,consult the teacher about it,就此事请教老师,C
+2106,72,72,weakness,,n.,软弱,n.,a weakness in his writing,他写作的一个弱点,W
+2107,72,72,rid,,v.,使摆脱；除去,v.,get rid of the old habit,改掉旧习惯,R
+2108,72,72,absorb,,v.,吸收,v.,be absorbed in reading,专心读书,A
+2109,72,72,fade,,v.,褪色；逐渐消失,v.,the colour faded after washing,洗后颜色褪了,F
+2110,72,72,funeral,,n.,葬礼,n.,attend a funeral of a neighbour,参加一位邻居的葬礼,F
+2111,72,72,pretend,,v.,假装,v.,pretend to be asleep,假装睡着,P
+2112,72,72,cathedral,,n.,大教堂,n.,an old cathedral in the city,城里一座古老的大教堂,C
+2113,72,72,departure,,n.,出发；离开,n.,the departure of the train,火车的开出,D
+2114,72,72,violate,,v.,违反；侵犯,v.,violate the school rules,违反校规,V
+2115,72,72,steady,,adj.,稳固的,adj.,make steady progress every week,每周稳步进步,S
+2116,72,72,nowhere,,adv.,无处；任何地方都不,adv.,I can find it nowhere.,我哪儿都找不到,N
+2117,72,72,reception,,n.,接待；接待处,n.,a warm reception at the gate,门口热情的接待,R
+2118,72,72,flee,,v.,逃走,v.,They fled from the fire.,他们从火中逃出,F
+2119,72,72,evolution,,n.,进化；发展,n.,the theory of evolution,进化论,E
+2120,72,72,wisdom,,n.,智慧,n.,the wisdom of old people,老人的智慧,W
+2121,72,72,canal,,n.,运河,n.,a canal between two rivers,连接两河的运河,C
+2122,72,72,plot,,n.,（一块）地；情节,v.,a plot of land for the garden,一小块园子地,P
+2123,72,72,psychology,,n.,心理学,n.,a course in child psychology,儿童心理学课,P
+2124,72,72,seize,,v.,抓住；夺取,v.,seize the chance to speak,抓住发言的机会,S
+2125,72,72,celebration,,n.,庆祝,n.,the celebration of the New Year,新年的庆祝活动,C
+2126,72,72,exact,,adj.,精确的；确切的,adj.,the exact time of it,它的准确时间,E
+2127,72,72,admire,,v.,钦佩,v.,admire her for her courage,佩服她的勇气,A
+2128,72,72,greet,,v.,问候,v.,greet us with a smile,微笑迎接我们,G
+2129,72,72,prescription,,n.,药方；处方,n.,a doctor's prescription for coughs,治咳嗽的药方,P
+2130,72,72,consensus,,n.,一致意见；共识,n.,reach a consensus in class,班上取得共识,C
+2131,73,73,consume,,v.,消耗；花费,v.,consume too much electricity,耗太多电,C
+2132,73,73,privilege,,n.,特权；特别待遇,v.,a special privilege for staff,给职工的特别待遇,P
+2133,73,73,publicly,,adv.,当众,adv.,speak out publicly about it,公开谈论此事,P
+2134,73,73,wander,,v.,闲逛；漫游,v.,wander around the old town,在古镇闲逛,W
+2135,73,73,punishment,,n.,惩罚,n.,a just punishment for cheating,对作弊应得的处罚,P
+2136,73,73,educate,,v.,教育,v.,educate children to save water,教育孩子节水,E
+2137,73,73,allocate,,v.,分配；拨给,v.,allocate more time to reading,多分配时间给阅读,A
+2138,73,73,flesh,,n.,（兽）肉；果肉,n.,the flesh of wild animals,野生动物的肉,F
+2139,73,73,scholarship,,n.,奖学金,n.,a scholarship for hard work,因努力获得的奖学金,S
+2140,73,73,reservation,,n.,预订；保留,n.,make a reservation at the hotel,在酒店预订,R
+2141,73,73,govern,,v.,统治；管理,v.,a law governing school buses,管理校车的法规,G
+2142,73,73,resemble,,v.,像；类似于,v.,She resembles her mother.,她长得像她妈妈（不用进行时）,R
+2143,73,73,sympathy,,n.,同情,n.,show sympathy for the victims,同情受灾者,S
+2144,73,73,explode,,v.,（使）爆炸,v.,the gas tank exploded,煤气罐爆炸了,E
+2145,73,73,attraction,,n.,吸引力；景点,n.,a tourist attraction in town,镇上一处景点,A
+2146,73,73,frequent,,adj.,经常的,adj.,frequent absences from class,经常缺课,F
+2147,73,73,adjustment,,n.,调整,n.,make a small adjustment to the plan,对计划作点小调整,A
+2148,73,73,motivation,,n.,（做事的）动机；积极性,n.,a strong motivation to learn,很强的学习动机,M
+2149,73,73,overlook,,v.,忽略；漏看,v.,overlook a small error,忽略一个小错,O
+2150,73,73,discrimination,,n.,歧视,n.,fight against sex discrimination,反对性别歧视,D
+2151,73,73,invitation,,n.,邀请,n.,an invitation to the party,一份聚会的请柬,I
+2152,73,73,ambition,,n.,抱负；雄心,n.,a young man full of ambition,一个很有抱负的青年,A
+2153,73,73,flame,,n.,火焰,n.,the flame of a candle,蜡烛的火苗,F
+2154,73,73,bare,,adj.,裸露的；光着的,adj.,bare feet on the floor,地板上的光脚,B
+2155,73,73,wherever,,conj.,无论在哪里,conj.,wherever you go,无论你去哪儿,W
+2156,73,73,mineral,,n.,矿物；矿物质,n.,minerals in fresh water,淡水里的矿物质,M
+2157,73,73,comedy,,n.,喜剧,n.,a comedy by a young writer,一位年轻作家的喜剧,C
+2158,73,73,humour,,n.,幽默,n.,a dry sense of humour,冷幽默,H
+2159,73,73,condemn,,v.,谴责,v.,strongly condemn the violence,强烈谴责暴力,C
+2160,73,73,swear,,v.,发誓；咒骂,v.,never swear at others,别咒骂别人,S
+2161,73,73,devote,,v.,奉献；致力,v.,be devoted to teaching,献身教学,D
+2162,73,73,identification,,n.,识别；身份证明,n.,a means of identification,一种辨认的依据,I
+2163,73,73,correspond,,v.,符合；一致；通信,v.,correspond with the facts,与事实相符,C
+2164,73,73,running,,n.,跑步,n.,go running before breakfast,早饭前去跑步,R
+2165,74,74,program,★,n.,节目；程序,v.,a TV programme about birds,一档讲鸟的电视节目,P
+2166,74,74,issue,★,n.,问题；议题；发布,v.,issue a school notice,发布一则学校通知,I
+2167,74,74,guy,★,n.,家伙；人,v.,"Hey, you two guys!",嘿，你们俩！,G
+2168,74,74,claim,★,v.,声称；认领,v.,claim a lost bag here,在这儿认领失包,C
+2169,74,74,phone,★,v.,打电话,v.,give me a phone later,回头给我打电话,P
+2170,74,74,detail,★,n.,细节；详情,v.,explain it in detail,详细解释一下,D
+2171,74,74,lord,★,n.,领主；大人,v.,a lord of the manor,一位庄园领主,L
+2172,74,74,contract,★,n.,合同；契约,v.,sign a two-year contract,签一份两年合同,C
+2173,74,74,color,★,n.,颜色,v.,the colour of the school wall,学校墙的颜色,C
+2174,74,74,stock,★,n.,存货；库存,v.,in stock at the shop,店里有货,S
+2175,74,74,feature,★,n.,特点；特征,v.,a key feature of the new app,新应用的一个主要特点,F
+2176,74,74,okay,,v.,同意,v.,That's okay with me.,我没意见,O
+2177,74,74,stuff,,n.,东西；原料；塞满,v.,stuff the bag with books,往袋里塞书,S
+2178,74,74,survey,,n.,调查；问卷,v.,a survey of students' sleep,一次关于学生睡眠的调查,S
+2179,74,74,scale,,n.,规模；大小；刻度,v.,on a large scale in the city,在城市里大规模地,S
+2180,74,74,contact,,v.,接触,v.,contact me by email,用邮件联系我,C
+2181,74,74,launch,,v.,发起；发射；推出,v.,launch a new reading plan,发起一个新的阅读计划,L
+2182,74,74,contrast,,n.,对比；反差,v.,by contrast with last year,和去年相比,C
+2183,74,74,joint,,n.,关节；共同的,v.,a joint effort of the class,全班的共同努力,J
+2184,74,74,lean,,v.,倚靠；倾向,v.,lean against the wall,靠着墙,L
+2185,74,74,transfer,,v.,转移；转（学）；调动,v.,transfer to another school,转到另一所学校,T
+2186,74,74,poll,,n.,民意调查；投票,v.,a public poll on the plan,对计划的一次民意调查,P
+2187,74,74,trail,,n.,小径；踪迹,v.,a trail through the forest,一条穿林的小路,T
+2188,74,74,sum,,n.,总数；金额,v.,to sum up the text,把课文总结一下,S
+2189,74,74,shift,,n.,改变；转变；轮班,v.,a shift in working hours,工作时数的变动,S
+2190,74,74,prospect,,n.,前景；可能性,v.,a bright prospect for the team,队伍的美好前途,P
+2191,74,74,index,,n.,索引；指数,v.,the index of the book,这本书的索引,I
+2192,74,74,estimate,,v.,估计,v.,estimate the cost at 300 yuan,把费用估计为三百元,E
+2193,74,74,tone,,n.,语气；音调,v.,a warm tone in her voice,她语气温和,T
+2194,75,75,stir,,v.,搅拌；搅动,v.,stir the soup slowly,慢慢搅汤,S
+2195,75,75,stretch,,v.,伸展；延伸,v.,stretch your arms after sleep,睡醒后伸伸胳膊,S
+2196,75,75,gap,,n.,差距；缺口；间隔,v.,a generation gap between us,我们之间的代沟,G
+2197,75,75,cable,,n.,电缆；线缆,v.,a submarine cable,海底电缆,C
+2198,75,75,quote,,v.,引用；报（价）,v.,quote from a famous poem,引用一句名诗,Q
+2199,75,75,wrap,,v.,包裹；包,v.,wrap the gift in paper,用纸把礼物包起来,W
+2200,75,75,mill,,n.,磨坊；加工厂,v.,a flour mill in the village,村里一座磨坊,M
+2201,75,75,resolve,,v.,决心；解决,v.,resolve to get up early,决心早起,R
+2202,75,75,pose,,v.,摆姿势；造成（威胁）,v.,pose a real threat to health,对健康构成真正的威胁,P
+2203,75,75,convert,,v.,（使）转变；转化,v.,convert the waste into power,把废物转化成电,C
+2204,75,75,peak,,n.,高峰；达到最高点,v.,peak at noon in summer,夏天正午达到最高峰,P
+2205,75,75,toss,,v.,抛；掷；举起,v.,toss the coin to decide,掷硬币来决定,T
+2206,75,75,embrace,,v.,拥抱；包含,v.,embrace the chance to change,抓住改变的机会,E
+2207,75,75,pink,,adj.,粉红色的,adj.,a pink sky before sunset,日落前粉红的天空,P
+2208,75,75,curve,,n.,曲线；弯道,v.,a gentle curve of the road,道路的平缓弯道,C
+2209,75,75,pop,,adj.,流行的；通俗的,adj.,pop music today,如今的流行音乐,P
+2210,75,75,shell,,n.,壳；外壳,v.,the shell of an egg,蛋壳,S
+2211,75,75,stake,,n.,赌注；拿…冒险,v.,stake all his money on it,把钱全押在这上面,S
+2212,75,75,mount,,v.,登上；发起（运动）,v.,mount the hill slowly,慢慢上山,M
+2213,75,75,snap,,v.,快照；拍（照）；突然断,v.,snap a photo of the bird,给鸟拍张照,S
+2214,75,75,gear,,n.,齿轮；档位；使适应,v.,in low gear on the slope,上坡挂低速档,G
+2215,75,75,gang,,n.,一帮人；团伙,v.,a gang of boys playing ball,一群打球的男孩,G
+2216,75,75,pitch,,v.,投；掷；场地,v.,pitch the ball to me,把球传给我,P
+2217,75,75,yield,,v.,出产；让路；屈服,v.,yield to the bigger car,给大车让路,Y
+2218,75,75,pant,,v.,喘气；短裤,v.,pant after a long run,长跑后喘气,P
+2219,75,75,encounter,,v.,遭遇；遇到,v.,encounter an old friend abroad,在国外遇到老朋友,E
+2220,75,75,strain,,n.,压力；紧张；拉伤,v.,a strain on the eyes,对眼睛的负担,S
+2221,75,75,strip,,n.,条；带；剥去,v.,a strip of land by the sea,海边一条狭长的地,S
+2222,75,75,tunnel,,n.,隧道；地道,v.,a road tunnel through the hill,穿山的公路隧道,T
+2223,76,76,pole,,n.,杆；柱；极,n.,a telephone pole,一根电线杆,P
+2224,76,76,god,,n.,神,n.,a god of the sea in the tale,故事里的海神,G
+2225,76,76,reinforce,,v.,加强,v.,reinforce the old bridge,加固这座旧桥,R
+2226,76,76,trace,,n.,痕迹；追溯,v.,trace his words back to June,把他的话追溯到六月,T
+2227,76,76,rub,,v.,擦,v.,rub your hands together,搓搓手,R
+2228,76,76,pit,,v.,坑；煤矿；果核,v.,a coal pit in the north,北方的一座煤矿,P
+2229,76,76,venture,,v.,冒险；风险投资,v.,a business venture of his,他的一次商业冒险,V
+2230,76,76,confine,,v.,限制；禁闭,v.,be confined to bed with fever,发烧卧床,C
+2231,76,76,crack,,v.,（使）爆裂；裂缝,v.,a crack in the cup,杯子上的一个裂纹,C
+2232,76,76,mate,,v.,配偶；伙伴；配对,v.,a classmate of mine,我的一个同班同学,M
+2233,76,76,contest,,v.,比赛；竞赛,v.,a singing contest at school,学校一场歌唱比赛,C
+2234,76,76,rifle,,n.,步枪,v.,a rifle in the war film,战争片里的一支步枪,R
+2235,76,76,collapse,,v.,倒塌；崩溃,v.,The old wall collapsed.,老墙塌了,C
+2236,76,76,prompt,,v.,迅速的；促使；提示,v.,a prompt reply from her,她立即的回复,P
+2237,76,76,slope,,n.,斜坡；倾斜,v.,a slope covered with pines,一片长满松树的坡地,S
+2238,76,76,reverse,,v.,颠倒；相反；倒挡,v.,put the car in reverse,把车倒挡,R
+2239,76,76,dose,,n.,一剂（药）；剂量,v.,take a dose of pills twice a day,一天服两次药,D
+2240,76,76,tide,,v.,潮水；趋势,v.,a high tide at noon,正午的涨潮,T
+2241,76,76,exhibit,,v.,展出；表现,v.,exhibit students' paintings,展出学生的画,E
+2242,76,76,chase,,v.,追赶；追求,v.,chase the ball across the field,追球跑过草地,C
+2243,76,76,recruit,,v.,招募；新兵,v.,recruit ten new members,招募十名新成员,R
+2244,76,76,render,,v.,提供；给予；渲染,v.,render help to old neighbours,给老邻居帮忙,R
+2245,76,76,toe,,v.,脚趾,v.,hurt a toe on the door,脚趾撞在门上,T
+2246,76,76,grip,,v.,紧握；控制,v.,grip the rope firmly,抓紧绳子,G
+2247,76,76,stem,,n.,茎；柄；干,v.,a long stem of the flower,这花长长的茎,S
+2248,76,76,fleet,,n.,船队；车队,v.,a fleet of buses here,这儿一队公交车,F
+2249,76,76,log,,v.,原木；登录（log in）,v.,log in to the school site,登录学校网站,L
+2250,76,76,echo,,v.,回声；回响,v.,his voice echoed in the hall,他的声音在大厅回响,E
+2251,76,76,leap,,v.,跳跃,v.,leap at the chance,迫不及待地抓住机会,L
+2252,77,77,compound,,n.,化合物；混合物,v.,a chemical compound in the lab,实验里的一种化合物,C
+2253,77,77,medal,,n.,奖牌,n.,a gold medal for the team,这队获得的一枚金牌,M
+2254,77,77,beg,,v.,恳求；乞讨,v.,beg you to wait a minute,请你等一分钟,B
+2255,77,77,sponsor,,n.,赞助商；赞助,n.,the main sponsor of the match,这场比赛的主赞助商,S
+2256,77,77,slam,,v.,砰地关上；猛撞,v.,slam the door in anger,生气地砰地关门,S
+2257,77,77,retail,,v.,零售（的）,v.,the retail price of the book,这本书的零售价,R
+2258,77,77,mutter,,v.,低声说；咕哝,v.,mutter under his breath,低声自言自语,M
+2259,77,77,fold,,v.,折叠,v.,fold the letter up,把信折起来,F
+2260,77,77,flash,,n.,闪光；闪烁；闪光灯,n.,a flash of lightning,一道闪电,F
+2261,77,77,confuse,,v.,使迷惑,v.,confuse him with his twin,把他和他的双胞胎弄混,C
+2262,77,77,dock,,v.,船坞；码头,v.,the ship entered the dock,船进了船坞,D
+2263,77,77,nail,,n.,钉子；指甲,n.,bite your nails when nervous,紧张时咬指甲,N
+2264,77,77,cave,,n.,洞,n.,a cave in the hill,山里一个洞,C
+2265,77,77,filter,,v.,过滤,v.,filter the dirty water,过滤脏水,F
+2266,77,77,drain,,v.,排干；喝光；下水道,v.,drink the milk and drain the cup,喝完牛奶把杯底也喝尽,D
+2267,77,77,mud,,n.,泥,n.,a road full of mud after rain,雨后满是泥的路,M
+2268,77,77,broadcast,,n.,广播；播音,n.,a weather broadcast on the radio,收音机里的天气预报,B
+2269,77,77,suck,,v.,吸吮,v.,suck the juice of an orange,吮吸橙子的汁,S
+2270,77,77,dump,,v.,倾倒,v.,dump the waste at the corner,把废物倒在拐角,D
+2271,77,77,merit,,v.,优点；价值；值得,v.,the plan merits a try,这个计划值得一试,M
+2272,77,77,tune,,n.,曲调,n.,sing a folk tune,唱一支民歌曲子,T
+2273,77,77,railroad,,v.,铁路；铁轨,v.,a railroad across the plain,一条穿过平原的铁路,R
+2274,77,77,pad,,v.,垫；簿本；填空,v.,a pad of plain paper,一沓白纸,P
+2275,77,77,spill,,v.,使溢出,v.,Don't spill the tea.,别把茶洒了,S
+2276,77,77,twist,,v.,扭；拧；弯曲,v.,twist the lid to open,拧开盖子,T
+2277,77,77,compromise,,v.,妥协,v.,reach a compromise with them,和他们达成折中,C
+2278,77,77,bat,,n.,球棒；蝙蝠,n.,a baseball bat,一根棒球棒,B
+2279,77,77,sweat,,n.,汗,n.,wipe the sweat from his face,擦掉他脸上的汗,S
+2280,77,77,web,,n.,网,n.,a spider's web on the wall,墙上的蜘蛛网,W
+2281,78,78,apologize,,v.,道歉,v.,apologize to her for it,为此向她道歉,A
+2282,78,78,beam,,n.,（光）束；横梁,n.,a beam of sunlight through the window,一束从窗户透进的光,B
+2283,78,78,scatter,,v.,撒；散开,v.,scatter the seeds by hand,用手撒种子,S
+2284,78,78,convey,,v.,表达；传达；运送,v.,convey my thanks to him,把我的谢意转达给他,C
+2285,78,78,frown,,v.,皱眉头,v.,frown at the hard question,对着难题皱眉,F
+2286,78,78,resume,,v.,重新开始；恢复,v.,resume the talk after lunch,午饭后继续谈,R
+2287,78,78,rebuild,,v.,重建,v.,rebuild the old bridge after flood,洪水后重建旧桥,R
+2288,78,78,hook,,n.,钩,n.,hang the bag on a hook,把包挂在钩上,H
+2289,78,78,bounce,,v.,弹起；反弹,v.,the ball bounced twice,球弹了两下,B
+2290,78,78,click,,v.,点击；咔哒声,v.,click on the picture,点击这张图,C
+2291,78,78,insert,,v.,插入,v.,insert the card into the machine,把卡插进机器,I
+2292,78,78,exit,,n.,出口；退出,n.,the fire exit of the hall,大厅的太平门,E
+2293,78,78,carve,,v.,刻,v.,carve the wood into a bird,把木头刻成一只鸟,C
+2294,78,78,belly,,n.,肚子,n.,a full belly after supper,晚饭后饱饱的肚子,B
+2295,78,78,scare,,v.,使害怕,v.,The loud noise scared the child.,大声音把孩子吓着了,S
+2296,78,78,rescue,,v.,营救,v.,rescue the boy from the water,把男孩从水里救起,R
+2297,78,78,tutor,,n.,家庭教师,n.,a private maths tutor,一位数学家教,T
+2298,78,78,damp,,adj.,潮湿的,adj.,a damp wall after rain,雨后才湿的墙,D
+2299,78,78,jazz,,n.,爵士音乐,n.,listen to a jazz record,听一张爵士唱片,J
+2300,78,78,hug,,v.,拥抱,v.,hug your little brother,抱抱你弟弟,H
+2301,78,78,fancy,,adj.,花式的；想不想；讲究,adj.,fancy a cup of tea?,想不想来杯茶（口语）,F
+2302,78,78,ray,,n.,光线；（光）线,n.,a ray of morning sun,一缕晨光,R
+2303,78,78,nest,,n.,巢,n.,a bird nest in the tree,树上的一个鸟巢,N
+2304,78,78,statue,,n.,雕像；塑像,n.,a bronze statue of a horse,一尊铜马雕像,S
+2305,78,78,fist,,n.,拳头,n.,shake hands with a firm fist,握紧拳头,F
+2306,78,78,pat,,v.,轻拍,v.,pat the dog gently,轻拍那条狗,P
+2307,78,78,peel,,v.,削…皮,v.,peel the apple for me,给我削个苹果,P
+2308,78,78,chop,,v.,剁碎,v.,chop the meat small,把肉剁碎,C
+2309,78,78,prohibit,,v.,禁止,v.,prohibit students from using phones,禁止学生用手机,P
+2310,78,78,thread,,n.,线,n.,a needle and thread,一针一线,T
+2311,78,78,exhaust,,v.,耗尽；使疲惫；排气,v.,exhaust oneself on the road,在路上累垮自己,E
+2312,78,78,blast,,v.,一阵（风）；爆炸,v.,a blast of cold air,一股冷空气,B
+2313,79,79,stumble,,v.,绊倒；蹒跚,v.,stumble over a stone,被石头绊一下,S
+2314,79,79,dawn,,n.,黎明,n.,at dawn we set off,天亮我们就出发了,D
+2315,79,79,pillow,,n.,枕头,n.,a soft pillow for sleep,一个松软的枕头,P
+2316,79,79,seal,,n.,海豹；印章；密封,n.,a seal on the north ice,北冰洋冰上的海豹,S
+2317,79,79,scan,,v.,浏览；扫描,v.,scan the text for names,快速浏览课文找人名,S
+2318,79,79,rear,,v.,后部；养育；饲养,v.,a mother rearing three kids,养育三个孩子的母亲,R
+2319,79,79,cart,,v.,驾运货马车,v.,a small cart of vegetables,一小车蔬菜,C
+2320,79,79,sacrifice,,v.,牺牲；献出,v.,sacrifice her free time for study,为学习牺牲空闲时间,S
+2321,79,79,jaw,,n.,下巴,n.,a broken jaw after the fall,摔倒后摔碎的下巴,J
+2322,79,79,rocket,,n.,火箭,n.,a rocket to the moon,一枚奔月的火箭,R
+2323,79,79,bow,,v.,鞠躬；弓；琴弓,v.,bow to the audience after the show,演出后向观众鞠躬,B
+2324,79,79,bubble,,v.,冒泡,v.,bubbles of soap in the sun,阳光里的肥皂泡,B
+2325,79,79,glory,,n.,光荣；壮丽,n.,win glory for the school,为学校争光,G
+2326,79,79,shield,,v.,保护,v.,shield your eyes from sun,用手挡住阳光护眼睛,S
+2327,79,79,tuck,,v.,把…塞入；打褶,v.,tuck your shirt in,把衬衫下摆塞进去,T
+2328,79,79,hedge,,v.,树篱；用树篱围,v.,a hedge between two yards,两院之间的树篱,H
+2329,79,79,dot,,n.,点,n.,a small dot on the map,地图上的一个小点,D
+2330,79,79,cage,,v.,关进笼内,v.,a bird cage by the window,窗边的一个鸟笼,C
+2331,79,79,rack,,v.,架子；行李架,v.,a luggage rack in the train,火车上的行李架,R
+2332,79,79,orbit,,n.,（天体）轨道；绕轨道行,n.,the earth's orbit around the sun,地球绕太阳的轨道,O
+2333,79,79,calm,,adj.,镇静的；使平静,adj.,calm down before the test,考前先冷静,C
+2334,79,79,ruin,,v.,毁坏；摧毁；废墟,v.,the ruins of an old temple,一座古庙的废墟,R
+2335,79,79,tender,,v.,嫩的；柔软的；投标,v.,tender young leaves to eat,嫩得可吃的幼叶,T
+2336,79,79,loop,,v.,使成环,v.,a loop of rope on a nail,钉子上一个绳圈,L
+2337,79,79,whip,,v.,鞭打,v.,whip the eggs with a fork,用叉子把蛋打匀,W
+2338,79,79,puzzle,,n.,难题,n.,a real puzzle to me,对我来说真是难题,P
+2339,79,79,jar,,n.,罐子,n.,a jar of honey,一瓶蜂蜜,J
+2340,79,79,sock,,n.,短袜,n.,a pair of warm socks,一双暖袜子,S
+2341,79,79,spoil,,v.,破坏；宠坏,v.,Don't spoil the child.,别惯坏这孩子,S
+2342,79,79,scratch,,v.,抓；搔；从零开始,v.,start from scratch,从零开始,S
+2343,79,79,sprinkle,,v.,洒,v.,sprinkle water on the plants,给植物洒水,S
+2344,79,79,dictate,,v.,口述；命令,v.,dictate a letter to us,口述一封信让我们写,D
+2345,79,79,fur,,n.,毛皮,n.,a coat lined with fur,一件皮里子的外套,F
+2346,79,79,poke,,v.,戳,v.,poke the fire with a stick,用棍子拨火,P
+2347,80,80,lump,,v.,块；团；肿块,v.,a lump of sugar in tea,茶里一块糖,L
+2348,80,80,blank,,n.,空格；空白（的）,n.,fill in the blanks,填空,B
+2349,80,80,crush,,v.,压破,v.,crush the empty can,把空罐压扁,C
+2350,80,80,discharge,,v.,排出；释放；出院,v.,discharge the waste into river,把废水排进河里（错误做法）,D
+2351,80,80,pulse,,n.,脉搏,n.,feel a fast pulse,摸到脉搏很快,P
+2352,80,80,punch,,v.,用拳猛击；穿孔,v.,punch a hole in the card,在卡上打一个孔,P
+2353,80,80,smash,,v.,打碎,v.,smash the world record,打破世界纪录,S
+2354,80,80,halt,,v.,使停止,v.,come to a sudden halt,突然停了下来,H
+2355,80,80,shed,,v.,棚；小屋；流出（泪）,v.,a shed behind the house,屋后的一个棚子,S
+2356,80,80,shy,,v.,害羞的；怕生的,v.,be too shy to speak,害羞不敢说话,S
+2357,80,80,lounge,,n.,休息厅,n.,wait in the airport lounge,在机场休息室等,L
+2358,80,80,spray,,n.,（水）雾；喷雾,n.,a spray of sea water,一片溅起的海水,S
+2359,80,80,tag,,v.,标签；标记,v.,a price tag on the coat,外套上的价格标签,T
+2360,80,80,scent,,v.,气味；香味；闻到,v.,scent the food in the kitchen,闻到厨房里食物的香,S
+2361,80,80,stack,,v.,摞；堆；堆放,v.,a stack of old newspapers,一摞旧报纸,S
+2362,80,80,pioneer,,n.,先锋；开拓者,n.,a pioneer of modern medicine,现代医学的开拓者,P
+2363,80,80,shrink,,v.,收缩；缩水,v.,my shirt shrank in hot water,衬衫在热水里缩了,S
+2364,80,80,manufacture,,v.,制造；生产,v.,manufacture toys in this town,在本镇制造玩具,M
+2365,80,80,skip,,v.,跳绳；跳过；不做,v.,skip rope after class,课后跳绳,S
+2366,80,80,feather,,n.,羽毛,n.,a white feather on the ground,地上一根白羽毛,F
+2367,80,80,boast,,v.,自夸；吹嘘,v.,boast about his exam score,吹嘘自己的考试分数,B
+2368,80,80,plunge,,v.,跳入；猛地投入,v.,plunge into the cold river,跳进冰冷的河里,P
+2369,80,80,weed,,n.,杂草,n.,pull weeds in the garden,在园里拔草,W
+2370,80,80,substitute,,v.,代替品；替补队员,v.,substitute fish for meat,用鱼代替肉,S
+2371,80,80,glimpse,,v.,一瞥；看一眼,v.,catch a glimpse of the sea,隐约看见一眼大海,G
+2372,80,80,bang,,int.,砰,int.,Bang! The door shut.,砰，门关了,B
+2373,80,80,worship,,v.,做礼拜；崇拜,v.,worship in the church on Sunday,周日在教堂做礼拜,W
+2374,80,80,thrust,,v.,猛插；推进,v.,thrust the key into the lock,把钥匙插进锁里,T
+2375,80,80,hunger,,n.,饥饿,n.,die of hunger in the story,故事里饿死,H
+2376,80,80,fox,,n.,狐狸,n.,a sly old fox in the tale,故事里一只狡猾的老狐狸,F
+2377,80,80,refuge,,n.,避难所；躲避,v.,take refuge from the rain,找个地方避雨,R
+2378,80,80,chill,,v.,寒意；使变冷,v.,chill me to the bone,冻得我刺骨地冷,C
+2379,80,80,steer,,v.,驾驶；引导；绕开,v.,steer clear of the hole,绕开那个坑,S
+2380,80,80,chew,,v.,咀嚼,v.,chew your food slowly,把饭嚼慢点,C

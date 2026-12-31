@@ -1,0 +1,450 @@
+<template>
+  <div class="page" onswipe="onSwipe">
+    <progress class="ring" type="arc" percent="{{view==='pick' ? pickPercent : 0}}" style="{{sRing}}"></progress>
+
+    <div class="stack">
+      <text if="{{!ready}}" class="hint">载入中</text>
+
+      <!-- 视图一：设置列表。点一下进对应动作，下滑回首页 -->
+      <div if="{{ready && view==='list'}}" class="body">
+        <text class="top">设置</text>
+        <div class="menu">
+          <div class="srow" onclick="onPick">
+            <text class="srow-t">背诵天数</text>
+            <text class="srow-v">{{totalDays}} 天</text>
+          </div>
+          <div class="srow" onclick="onDay">
+            <text class="srow-t">今天是第几天</text>
+            <text class="srow-v">第 {{dc}} 天</text>
+          </div>
+          <div class="srow">
+            <text class="srow-t">周期</text>
+            <text class="srow-v">7 天 · 末天复习</text>
+          </div>
+          <div class="srow" onclick="onBrowse">
+            <text class="srow-t">平时背</text>
+            <text class="srow-v">生词本 {{marked}} 词</text>
+          </div>
+          <div class="srow" onclick="onWipe">
+            <text class="srow-t">清空重来</text>
+            <text class="srow-v">{{wipeText}}</text>
+          </div>
+        </div>
+        <text class="foot">点一下改 · 下滑返回</text>
+      </div>
+
+      <!-- 视图二：选天数滚轮。固定 5 行，中间那行高亮 = 当前值。
+           上下滑移光标，点任意一行直接存那一天。行用 for 会依赖 $item / $idx
+           在 S3 固件上的行为，这里只有 5 行，写死更稳 -->
+      <div if="{{ready && view==='pick'}}" class="body">
+        <text class="top">选背诵天数</text>
+        <div class="dlist">
+          <div class="drow" style="{{st1}}" onclick="pick0">
+            <text class="dno">{{l1}}</text>
+            <text class="dmeta">{{m1}}</text>
+          </div>
+          <div class="drow" style="{{st2}}" onclick="pick1">
+            <text class="dno">{{l2}}</text>
+            <text class="dmeta">{{m2}}</text>
+          </div>
+          <div class="drow" style="{{st3}}" onclick="pick2">
+            <text class="dno">{{l3}}</text>
+            <text class="dmeta">{{m3}}</text>
+          </div>
+          <div class="drow" style="{{st4}}" onclick="pick3">
+            <text class="dno">{{l4}}</text>
+            <text class="dmeta">{{m4}}</text>
+          </div>
+          <div class="drow" style="{{st5}}" onclick="pick4">
+            <text class="dno">{{l5}}</text>
+            <text class="dmeta">{{m5}}</text>
+          </div>
+        </div>
+        <text class="foot">只能 7 的倍数 · 上下滑选</text>
+      </div>
+
+      <!-- 视图三：挪「今天是第几天」。换包名等于换了一块存储，进度清零以后
+           计划会退回第 1 天，而已经背过的词还在 —— 这里就是用来对上的。
+           ±1 / ±10 四下改到位，中间那行实时显示落在第几周期第几天 -->
+      <div if="{{ready && view==='day'}}" class="body">
+        <text class="top">今天是第几天</text>
+        <div class="dlist">
+          <div class="drow" onclick="dayM10">
+            <text class="dno">往前 10 天</text>
+          </div>
+          <div class="drow" onclick="dayM1">
+            <text class="dno">往前 1 天</text>
+          </div>
+          <div class="drow" style="{{dtOn}}" onclick="dayNow">
+            <text class="dno">第 {{dc}} 天</text>
+            <text class="dmeta">起始 {{epText}}</text>
+          </div>
+          <div class="drow" onclick="dayP1">
+            <text class="dno">往后 1 天</text>
+          </div>
+          <div class="drow" onclick="dayP10">
+            <text class="dno">往后 10 天</text>
+          </div>
+        </div>
+        <text class="foot">第 {{cyc}} 周期 · 第 {{cd}} 天 · 背过的词不动</text>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style>
+/* 466 圆屏，环 r=226、描边 12 → 环内缘 220。
+   列表 / 滚轮 / 挪日子都是「顶部一行 + 5 行 ×46 + 底部一行」，
+   块宽 264（半宽 132）、整块高 306（半高 153）→ 角点离圆心 201.8，留 18px。
+   上一版正文带取 336×400，角点 222.9 已经在环上，越界只剩 3.6px。 */
+.page {
+  position: relative;
+  width: 466px;
+  height: 466px;
+  background-color: #000000;
+}
+
+.ring {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+  transform: rotate(-90deg);
+}
+
+.stack {
+  position: absolute;
+  left: 101px;
+  top: 80px;
+  width: 264px;
+  height: 306px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.body {
+  flex-direction: column;
+  align-items: center;
+  width: 264px;
+}
+
+.hint {
+  font-size: 24px;
+  color: #636366;
+}
+
+.top {
+  font-size: 18px;
+  color: #0a84ff;
+  lines: 1;
+}
+
+.menu {
+  flex-direction: column;
+  align-items: center;
+  width: 264px;
+  margin-top: 4px;
+}
+
+.srow {
+  width: 264px;
+  height: 46px;
+  border-radius: 16px;
+  background-color: #1c1c1e;
+  border-width: 2px;
+  border-color: #3a3a3c;
+  align-items: center;
+  padding-left: 16px;
+  padding-right: 16px;
+  margin-top: 6px;
+}
+
+.srow-t {
+  font-size: 21px;
+  color: #ffffff;
+  lines: 1;
+}
+
+.srow-v {
+  font-size: 19px;
+  color: #0a84ff;
+  flex: 1;
+  text-align: right;
+  lines: 1;
+}
+
+.dlist {
+  flex-direction: column;
+  align-items: center;
+  width: 264px;
+  margin-top: 4px;
+}
+
+.drow {
+  width: 264px;
+  height: 46px;
+  border-radius: 16px;
+  background-color: #141417;
+  border-width: 2px;
+  border-color: #26262b;
+  align-items: center;
+  padding-left: 16px;
+  padding-right: 16px;
+  margin-top: 6px;
+}
+
+.dno {
+  font-size: 21px;
+  font-weight: bold;
+  color: #ffffff;
+  lines: 1;
+}
+
+.dmeta {
+  font-size: 16px;
+  color: #8e8e93;
+  flex: 1;
+  text-align: right;
+  lines: 1;
+}
+
+.foot {
+  font-size: 17px;
+  color: #636366;
+  margin-top: 10px;
+  lines: 1;
+}
+</style>
+
+<script>
+import router from '@system.router'
+import vibrator from '@system.vibrator'
+import prompt from '@system.prompt'
+import * as store from '../../common/store.js'
+import * as queue from '../../common/queue.js'
+import { PICKS, planOf } from '../../common/plan.js'
+
+const RING = '#4a5568'
+const ON = 'background-color:#0d2233;border-width:2px;border-color:#0a84ff'
+const OFF = 'background-color:#141417;border-width:2px;border-color:#26262b'
+
+// 纪元是 2020-01-01（store.js 里那个 EPOCH0），这里只用来把 ep 反算成日期给人看
+const EPOCH0 = Date.UTC(2020, 0, 1)
+
+function dateText(dayIndex) {
+  const d = new Date(EPOCH0 + dayIndex * 86400000)
+  const m = d.getUTCMonth() + 1
+  const day = d.getUTCDate()
+  return (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day
+}
+
+export default {
+  private: {
+    ready: false,
+    view: 'list',
+    totalDays: 84,
+    perDay: 34,
+    marked: 0,
+    dc: 1,
+    cyc: 1,
+    cd: 1,
+    epText: '',
+    wipeText: '确认一下',
+    l1: '', l2: '', l3: '', l4: '', l5: '',
+    m1: '', m2: '', m3: '', m4: '', m5: '',
+    st1: OFF, st2: OFF, st3: OFF, st4: OFF, st5: OFF,
+    dtOn: ON,
+    pickPercent: 0,
+    sRing: ''
+  },
+
+  onInit() {
+    this.sRing = 'color:' + RING + ';radius:226px;stroke-width:12px'
+    this.cursor = PICKS.indexOf(store.state().td)
+    this.refresh()
+  },
+
+  onShow() { if (this.ready) this.refresh() },
+  onHide() { store.flush() },
+  onDestroy() { store.flush() },
+
+  refresh() {
+    store.load((st) => {
+      this.ready = true
+      this.st = st
+      const p = planOf(st.td)
+      this.totalDays = p.total
+      this.perDay = p.perDay
+      this.marked = queue.markedCount(st)
+      if (!(this.cursor >= 0)) this.cursor = PICKS.indexOf(p.total)
+      this.setDay(store.today() + 1)
+      this.buildRows()
+    })
+  },
+
+  // 只算显示值，不写盘
+  setDay(n) {
+    this.dc = Math.max(1, Math.min(1296, n))
+    this.cyc = Math.ceil(this.dc / 7)
+    this.cd = ((this.dc - 1) % 7) + 1
+    this.epText = dateText(store.dayNo() - (this.dc - 1))
+  },
+
+  // 5 行窗口，中间那行是光标所指。滚到顶/底时空行只留底色，不跳版
+  buildRows() {
+    const at = this.cursor
+    for (let i = 0; i < 5; i += 1) {
+      const k = at + i - 2
+      const d = PICKS[k]
+      const on = k >= 0 && i === 2
+      const p = k >= 0 ? planOf(d) : null
+      this['l' + (i + 1)] = p ? p.total + ' 天' : ''
+      this['m' + (i + 1)] = p ? '每天 ' + p.perDay + ' 个 · 复习 ' + p.cycles + ' 天' : ''
+      this['st' + (i + 1)] = on ? ON : OFF
+    }
+    this.pickPercent = Math.round(((at + 1) / PICKS.length) * 100)
+  },
+
+  move(dir) {
+    const next = this.cursor + dir
+    if (next < 0 || next >= PICKS.length) return
+    this.cursor = next
+    this.tap()
+    this.buildRows()
+  },
+
+  // 点滚轮上任意一行 = 直接选那一天，不必先把光标滑过去
+  pickAt(i) {
+    const k = this.cursor + i - 2
+    const d = PICKS[k]
+    if (d === undefined) return
+    this.tap()
+    this.cursor = k
+    this.buildRows()
+    this.commit(d)
+  },
+  pick0() { this.pickAt(0) },
+  pick1() { this.pickAt(1) },
+  pick2() { this.pickAt(2) },
+  pick3() { this.pickAt(3) },
+  pick4() { this.pickAt(4) },
+
+  commit(d) {
+    const p = planOf(d)
+    this.st.td = p.total
+    const self = this
+    store.saveMeta({ td: p.total }, () => {
+      self.totalDays = p.total
+      self.perDay = p.perDay
+      self.view = 'list'
+      self.say('改为 ' + p.total + ' 天，每天 ' + p.perDay + ' 个新词')
+    })
+  },
+
+  // 挪日子。写盘以后重读一遍，确认屏幕上显示的就是存下来的
+  adj(k) {
+    this.tap()
+    const self = this
+    store.setPlanDay(this.dc + k, () => {
+      self.setDay(store.today() + 1)
+    })
+  },
+  dayM10() { this.adj(-10) },
+  dayM1() { this.adj(-1) },
+  dayP1() { this.adj(1) },
+  dayP10() { this.adj(10) },
+  // 点中间那行 = 认了，回列表
+  dayNow() {
+    this.tap()
+    this.view = 'list'
+  },
+
+  tap() {
+    try { vibrator.vibrate({ mode: 'short' }) } catch (e) { /* 无震动不影响 */ }
+  },
+
+  say(msg) {
+    try {
+      prompt.showToast({ message: msg, duration: 1600 })
+    } catch (e) { /* 没 toast 也能用 */ }
+  },
+
+  onSwipe(ev) {
+    const d = ev && ev.direction
+    if (this.view === 'pick') {
+      if (d === 'up') this.move(1)
+      else if (d === 'down') this.move(-1)
+      else if (d === 'left') this.view = 'list'
+      return
+    }
+    if (this.view === 'day') {
+      if (d === 'up') this.adj(1)
+      else if (d === 'down') this.adj(-1)
+      else if (d === 'left') this.view = 'list'
+      return
+    }
+    // 列表视图：下滑回首页
+    if (d === 'down') this.back()
+  },
+
+  onPick() {
+    this.tap()
+    if (!(this.cursor >= 0)) this.cursor = PICKS.indexOf(this.totalDays)
+    this.buildRows()
+    this.view = 'pick'
+  },
+
+  onDay() {
+    this.tap()
+    this.setDay(store.today() + 1)
+    this.view = 'day'
+  },
+
+  onBrowse() {
+    this.tap()
+    this.go('/pages/browse')
+  },
+
+  // 清空是不可逆的，所以两下：第一下只把右侧文案变成「再点一次」，
+  // 10 秒内补第二下才真删。任何离开都会解除
+  onWipe() {
+    this.tap()
+    if (this.wipeText !== '再点一次就清') {
+      this.wipeText = '再点一次就清'
+      const self = this
+      if (this.wt) clearTimeout(this.wt)
+      this.wt = setTimeout(() => { self.wipeText = '确认一下' }, 10000)
+      return
+    }
+    if (this.wt) clearTimeout(this.wt)
+    this.wt = null
+    const self = this
+    store.wipe(() => {
+      self.wipeText = '确认一下'
+      self.ready = false
+      self.cursor = PICKS.indexOf(store.state().td)
+      self.refresh()
+      self.say('已清空')
+    })
+  },
+
+  go(uri) {
+    try {
+      router.push({ uri })
+    } catch (e) {
+      console.error('[words] router.push failed ' + uri)
+    }
+  },
+
+  back() {
+    this.tap()
+    try {
+      router.back()
+    } catch (e) {
+      console.error('[words] router.back failed')
+    }
+  }
+}
+</script>

@@ -1,0 +1,444 @@
+<template>
+  <div class="page" onswipe="onSwipe" onlongpress="onMark">
+
+    <!-- 这条环表示的是「你在 2380 词的哪个位置」，不是今日进度。
+         翻阅不改动任何复习状态，所以环的颜色始终是灰蓝，不跟着变色。 -->
+    <progress class="ring" type="arc" percent="{{percent}}" style="{{sRing}}"></progress>
+
+    <div class="stack">
+
+      <div if="{{!ready}}" class="body">
+        <text class="kicker">翻阅</text>
+        <text class="hint">载入中</text>
+      </div>
+
+      <div if="{{ready && empty}}" class="body">
+        <text class="top">{{scopeName}} · 空</text>
+        <text class="hint">{{emptyText}}</text>
+        <text class="foot">点这行换范围 · 左右滑换词</text>
+      </div>
+
+      <div if="{{ready && !empty}}" class="body">
+
+        <!-- 顶部这行：点它切范围（全部 / 今天 / 生词本），末尾的星是生词本状态 -->
+        <text class="top" onclick="onScope">{{scopeName}} · {{curNo}}/{{shown}} {{starOn ? '★' : '☆'}}</text>
+
+        <!-- 单词常驻。音标删了 —— S3 的字体缺 ɪ ə ɜ 这类 IPA 字形，会画成方框。
+             整块内容区挂 onclick，点哪儿都是往下走一层 -->
+        <div class="tapzone" onclick="onScreen">
+          <text class="word" style="{{sWord}}">{{word}}</text>
+
+          <!-- 第 0 层：释义收着，先自己回忆 -->
+          <text if="{{detail===0}}" class="fold">点屏幕看意思</text>
+
+          <!-- 第 1 层：必背义 + 只需认的义 -->
+          <div if="{{detail===1}}" class="layer">
+            <text class="cn" style="{{sCn}}">{{posCn}}</text>
+            <text if="{{cnRec}}" class="rec" style="{{sRec}}">{{cnRec}}</text>
+          </div>
+
+          <!-- 第 2 层：搭配 / 熟词生义 / 不规则变形 -->
+          <div if="{{detail===2}}" class="layer">
+            <text if="{{colloc}}" class="colloc">{{colloc}}</text>
+            <text if="{{kao}}" class="kao">{{kao}}</text>
+            <text if="{{forms}}" class="forms">{{forms}}</text>
+            <text if="{{!hasExtra}}" class="none">这个词没有搭配和变形</text>
+          </div>
+
+          <!-- 第 3 层：例句 -->
+          <div if="{{detail===3}}" class="layer">
+            <text class="exen">{{exEn}}</text>
+            <text if="{{exCn}}" class="excn">{{exCn}}</text>
+          </div>
+
+        </div>
+
+        <text if="{{flash}}" class="flash">{{flash}}</text>
+        <text if="{{!flash}}" class="foot">{{layerHint}}</text>
+      </div>
+
+    </div>
+
+  </div>
+</template>
+
+<style>
+/* 翻阅屏不放屏上键。量过：三颗 108×76 的键加进来，留给内容的高度只剩 77px
+   —— 两行 24px 的字，搭配/考点/变形/例句根本放不下。换成手势以后内容区
+   能用到 4 层、每层 4 行。字号同样出自 test/fit.mjs 的全库排版测量。
+   这页没有弧钮，正文带可以比背诵页宽一点、长一点：288×290，角点 204.4。 */
+
+.page {
+  position: relative;
+  width: 466px;
+  height: 466px;
+  background-color: #000000;
+}
+
+.ring {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+}
+
+.stack {
+  position: absolute;
+  left: 89px;
+  top: 88px;
+  width: 288px;
+  height: 290px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.body {
+  flex-direction: column;
+  align-items: center;
+  width: 288px;
+}
+
+.kicker {
+  font-size: 20px;
+  color: #8e8e93;
+  lines: 1;
+}
+
+.hint {
+  font-size: 24px;
+  color: #636366;
+  margin-top: 24px;
+}
+
+/* 范围 + 位置 + 生词本状态。整行 18px，最长约 250px，居中放在偏上的窄带里 */
+.top {
+  font-size: 18px;
+  color: #0a84ff;
+  lines: 1;
+}
+
+.tapzone {
+  flex-direction: column;
+  align-items: center;
+  width: 288px;
+}
+
+.word {
+  font-size: 54px;
+  font-weight: bold;
+  color: #ffffff;
+  lines: 1;
+  margin-top: 6px;
+}
+
+.fold {
+  font-size: 22px;
+  color: #636366;
+  lines: 1;
+  margin-top: 26px;
+  height: 88px;
+  text-align: center;
+}
+
+.layer {
+  flex-direction: column;
+  align-items: center;
+  width: 288px;
+  margin-top: 10px;
+}
+
+.cn {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ffffff;
+  width: 288px;
+  text-align: center;
+  lines: 2;
+}
+
+/* 只需认的义项。释义长的时候只给它一行，别去挤圆角 */
+.rec {
+  font-size: 19px;
+  color: #8e8e93;
+  width: 288px;
+  text-align: center;
+  lines: 2;
+  margin-top: 6px;
+}
+
+.colloc {
+  font-size: 20px;
+  color: #ffffff;
+  width: 288px;
+  text-align: center;
+  lines: 2;
+}
+
+.kao {
+  font-size: 19px;
+  color: #ff9f0a;
+  width: 288px;
+  text-align: center;
+  lines: 2;
+  margin-top: 6px;
+}
+
+.forms {
+  font-size: 19px;
+  color: #8e8e93;
+  width: 288px;
+  text-align: center;
+  lines: 1;
+  margin-top: 6px;
+}
+
+.none {
+  font-size: 20px;
+  color: #636366;
+  lines: 1;
+}
+
+.exen {
+  font-size: 21px;
+  color: #c7c7cc;
+  width: 288px;
+  text-align: center;
+  lines: 2;
+}
+
+.excn {
+  font-size: 19px;
+  color: #8e8e93;
+  width: 288px;
+  text-align: center;
+  lines: 1;
+  margin-top: 4px;
+}
+
+.foot {
+  font-size: 17px;
+  color: #636366;
+  lines: 1;
+  margin-top: 16px;
+}
+
+/* 长按收词以后的回执，1.2 秒后自己消失 */
+.flash {
+  font-size: 18px;
+  color: #34c759;
+  lines: 1;
+  margin-top: 16px;
+}
+</style>
+
+<script>
+import router from '@system.router'
+import vibrator from '@system.vibrator'
+import * as store from '../../common/store.js'
+import { F, WORDS, wordByNo } from '../../common/words.js'
+import { planDay, markedCount } from '../../common/queue.js'
+import { dayNos } from '../../common/plan.js'
+
+const RING = '#4a5568'
+
+// 范围三档。只一人用，档位写死，不做自定义
+const SCOPE_ALL = 0
+const SCOPE_TODAY = 1
+const SCOPE_MARKS = 2
+const SCOPE_NAME = ['全部', '今天', '生词本']
+
+// 四层。点一下走一层，第四层再点回到折叠
+const HINT = ['点一下看意思 · 左右滑换词', '再点看搭配和变形', '再点看例句', '长按收进生词本 · 下滑回设置']
+
+export default {
+  private: {
+    ready: false,
+    empty: false,
+    emptyText: '',
+    scope: SCOPE_ALL,
+    scopeName: '全部',
+    detail: 0,
+    percent: 0,
+    curNo: 1,
+    shown: WORDS,
+    totalWords: WORDS,
+    word: '',
+    posCn: '',
+    cnRec: '',
+    colloc: '',
+    kao: '',
+    forms: '',
+    exEn: '',
+    exCn: '',
+    hasExtra: false,
+    starOn: false,
+    layerHint: '',
+    flash: '',
+    sWord: '',
+    sCn: '',
+    sRec: '',
+    sRing: ''
+  },
+
+  onInit() {
+    this.sRing = 'color:' + RING + ';radius:226px;stroke-width:12px'
+    this.refresh()
+  },
+
+  onShow() {
+    if (this.ready) this.rebuild()
+  },
+
+  onHide() { store.flush() },
+  onDestroy() { store.flush() },
+
+  refresh() {
+    store.load((st) => {
+      this.st = st
+      this.td = store.today()
+      this.ready = true
+      // 书签落在哪个范围就回到哪一档；越界就退回全部
+      this.scope = st.br >= 0 && st.br <= 2 ? st.br : SCOPE_ALL
+      this.start = st.bk >= 1 && st.bk <= WORDS ? st.bk : 1
+      this.rebuild()
+    })
+  },
+
+  buildList() {
+    const st = this.st
+    if (this.scope === SCOPE_TODAY) {
+      // 「今天」按当前总天数现算，不再用生成时烘死的 80 天平铺。
+      // 复习日没有新词，就回到上一批
+      const pd = planDay(this.td)
+      let list = dayNos(pd, st.td)
+      if (!list.length) list = dayNos(pd - 1, st.td)
+      return list
+    }
+    if (this.scope === SCOPE_MARKS) {
+      const out = []
+      for (let i = 0; i < WORDS; i += 1) if (st.marks[i]) out.push(i + 1)
+      return out
+    }
+    const out = new Array(WORDS)
+    for (let i = 0; i < WORDS; i += 1) out[i] = i + 1
+    return out
+  },
+
+  rebuild() {
+    this.scopeName = SCOPE_NAME[this.scope]
+    this.list = this.buildList()
+    if (!this.list || this.list.length === 0) {
+      this.empty = true
+      this.emptyText = this.scope === SCOPE_MARKS ? '还没收进生词本' : '这一档没有词'
+      this.percent = this.scope === SCOPE_TODAY ? 100 : 0
+      return
+    }
+    this.empty = false
+    this.shown = this.list.length
+    // 定位到书签，找不到就从头
+    let at = this.list.indexOf(this.start)
+    if (at < 0) at = 0
+    this.at = at
+    this.detail = 0
+    this.show()
+  },
+
+  show() {
+    const no = this.list[this.at]
+    const item = wordByNo(no)
+    if (!item) { this.at = 0; return this.show() }
+    const r = item.r
+    this.curNo = no
+    this.word = r[F.W]
+    this.posCn = r[F.CN]
+    this.cnRec = r[F.CN_REC]
+    this.colloc = r[F.COLLOC]
+    this.kao = r[F.KAO]
+    this.forms = r[F.FORMS]
+    this.hasExtra = !!(this.colloc || this.kao || this.forms)
+    this.exEn = r[F.EX_EN]
+    this.exCn = r[F.EX_CN]
+    this.starOn = this.st.marks[no - 1] === 1
+    this.percent = Math.round((no / WORDS) * 100)
+    const wl = this.word.length
+    const cl = this.posCn.length
+    this.sWord = 'font-size:' + (wl <= 6 ? 54 : wl <= 8 ? 48 : wl <= 11 ? 42 : 36) + 'px'
+    this.sCn = 'font-size:' + (cl <= 8 ? 26 : cl <= 14 ? 23 : 20) + 'px'
+    // 必背义占到两行时，只需认的那行字号再降一档，两行加起来才不会顶进圆角
+    this.sRec = 'font-size:' + (cl > 14 ? 18 : 19) + 'px'
+    this.setHint()
+  },
+
+  setHint() { this.layerHint = HINT[this.detail] },
+
+  tap() {
+    try { vibrator.vibrate({ mode: 'short' }) } catch (e) { /* 无震动不影响 */ }
+  },
+
+  // 点屏幕 = 往下走一层，第四层再点回到折叠
+  onScreen() {
+    this.tap()
+    this.detail = (this.detail + 1) % 4
+    this.setHint()
+  },
+
+  onSwipe(e) {
+    const d = e && e.direction
+    if (d === 'left') this.onNext()
+    else if (d === 'right') this.onPrev()
+    else if (d === 'up') this.onScreen()
+    else if (d === 'down') router.back()
+  },
+
+  onNext() {
+    if (this.empty) return
+    this.tap()
+    if (this.at < this.list.length - 1) {
+      this.at += 1
+      this.detail = 0
+      this.show()
+      this.save()
+    }
+  },
+
+  onPrev() {
+    if (this.empty) return
+    this.tap()
+    if (this.at > 0) {
+      this.at -= 1
+      this.detail = 0
+      this.show()
+      this.save()
+    }
+  },
+
+  onScope() {
+    this.tap()
+    this.scope = (this.scope + 1) % 3
+    this.start = this.scope === SCOPE_ALL ? this.curNo : 1
+    this.rebuild()
+    this.save()
+  },
+
+  // 生词本是翻阅里唯一会写数据的地方。长按即切，给一行回执，不占额外按键
+  onMark() {
+    if (this.empty) return
+    this.tap()
+    const no = this.list[this.at]
+    const on = this.st.marks[no - 1] !== 1
+    store.commitMark(no, on)
+    this.st.marks[no - 1] = on ? 1 : 0
+    this.starOn = on
+    this.flash = on ? '已收进生词本 · 共 ' + markedCount(this.st) + ' 词' : '已移出生词本'
+    const self = this
+    setTimeout(() => { self.flash = '' }, 1200)
+  },
+
+  // 书签只记位置，攒着写；退出页面时 flush
+  save() {
+    store.saveSoon({ bk: this.curNo, br: this.scope })
+  }
+}
+</script>

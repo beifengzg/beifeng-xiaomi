@@ -1,0 +1,554 @@
+<template>
+  <div class="page" onlongpress="onMark" onswipe="onSwipe">
+    <progress if="{{mode!=='done'}}" class="ring" type="arc" percent="{{percent}}" style="{{sRing}}"></progress>
+    <progress if="{{mode==='done'}}" class="ring" type="arc" percent="100" style="{{sRingDone}}"></progress>
+
+    <!-- 顶部这行永远钉在 125,48：216 宽、24 高，角点离圆心 197，环内缘 220。
+         上一版它是流式排的第一行，内容一高就顶到进度环上（真机照片里那一下）。 -->
+    <text if="{{ready}}" class="kicker">{{kicker}}</text>
+
+    <!-- 背词三屏。每一行都是写死坐标的槽位：换词时只有字号在档内变，
+         槽位、行高、行距一个都不动，所以字不会跳。 -->
+    <div if="{{card}}" class="slot s-sub"><text class="sub">{{sub}}</text></div>
+    <div if="{{card}}" class="slot s-word"><text class="word" style="{{sWord}}">{{word}}</text></div>
+    <div if="{{card}}" class="slot s-pos">
+      <text if="{{flash}}" class="flash">{{flash}}</text>
+      <text if="{{!flash}}" class="pos">{{pos}}</text>
+    </div>
+    <div if="{{mode==='learn' || mode==='answer'}}" class="slot s-rec">
+      <text class="rec" style="{{sRec}}">{{rec}}</text>
+    </div>
+    <div if="{{mode==='ask'}}" class="slot s-rec">
+      <text class="hint2">心里先想一下意思</text>
+    </div>
+
+    <!-- 弧钮删了。翻页改成左右滑动，底部只留一行手势提示。
+         左滑 = 前进 / 肯定，右滑 = 后退 / 否定，和翻阅页一致 -->
+    <text if="{{mode==='learn'}}" class="swipehint">左滑下一个 · 右滑上一个</text>
+    <text if="{{mode==='ask'}}" class="swipehint">左滑看答案 · 右滑上一个</text>
+    <text if="{{mode==='answer'}}" class="swipehint">左滑记住了 · 右滑还没</text>
+
+    <!-- 复习日开场：这天没有新词，只有前 6 天欠下的账。没有弧钮，整块居中排 -->
+    <div if="{{mode==='gate'}}" class="stack">
+      <text class="gate-big">{{gateCount}}</text>
+      <text class="done-lab">个复习 · 今天不学新词</text>
+      <text class="gate-note">欠账按前 6 天自动排</text>
+      <div class="btn-main" style="{{sStart}}" onclick="onStart">
+        <text class="btn-main-t" style="{{sStartT}}">开始复习</text>
+      </div>
+      <div class="btn-ghost" onclick="onBrowseAll">
+        <text class="btn-ghost-t">查看生词本</text>
+      </div>
+    </div>
+
+    <!-- 今天完了。加查看入口：背完不是看不着了 -->
+    <div if="{{mode==='done'}}" class="stack">
+      <text class="done-title">{{doneTitle}}</text>
+      <text class="done-big">{{doneBig}}</text>
+      <text class="done-lab">{{doneLab}}</text>
+      <text class="done-stat">{{doneStat}}</text>
+      <div class="btn-main" style="{{sView}}" onclick="onBrowse">
+        <text class="btn-main-t">查看今天背的</text>
+      </div>
+      <div class="btn-ghost" onclick="onBack">
+        <text class="btn-ghost-t">返回</text>
+      </div>
+    </div>
+
+    <div if="{{!ready}}" class="stack">
+      <text class="hint">载入中</text>
+    </div>
+  </div>
+</template>
+
+<style>
+/* 466 圆屏。环 r=226、描边 12 → 环内缘 220。
+   底部两颗弧钮吃掉左右两侧 y>=228 的地方，所以正文带是 288 宽（x 89..377）、
+   底边到 y=292 —— 这一行的角点半径 155.6，比弧带内缘 158 还小，撞不上。
+   几何出自 tools/make-arcs.py，字号表出自 tools/measure-font.mjs。 */
+.page {
+  position: relative;
+  width: 466px;
+  height: 466px;
+  background-color: #000000;
+}
+
+.ring {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+  transform: rotate(-90deg);
+}
+
+.kicker {
+  position: absolute;
+  left: 125px;
+  top: 48px;
+  width: 216px;
+  height: 24px;
+  font-size: 18px;
+  color: #8e8e93;
+  text-align: center;
+  lines: 1;
+}
+
+.slot {
+  position: absolute;
+  justify-content: center;
+  align-items: center;
+}
+
+.s-sub {
+  left: 113px;
+  top: 74px;
+  width: 240px;
+  height: 22px;
+}
+
+.s-word {
+  left: 89px;
+  top: 100px;
+  width: 288px;
+  height: 84px;
+}
+
+.s-pos {
+  left: 153px;
+  top: 186px;
+  width: 160px;
+  height: 24px;
+}
+
+.s-rec {
+  left: 89px;
+  top: 210px;
+  width: 288px;
+  height: 82px;
+}
+
+.sub {
+  width: 240px;
+  font-size: 17px;
+  color: #636366;
+  text-align: center;
+  lines: 1;
+}
+
+/* 字号由 script 按长度分档给行内 style，槽高按最大那档留的 */
+.word {
+  width: 288px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  lines: 1;
+}
+
+.rec {
+  width: 288px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  lines: 1;
+}
+
+.pos {
+  width: 160px;
+  font-size: 20px;
+  color: #8e8e93;
+  text-align: center;
+  lines: 1;
+}
+
+.flash {
+  width: 160px;
+  font-size: 18px;
+  color: #34c759;
+  text-align: center;
+  lines: 1;
+}
+
+.hint2 {
+  width: 288px;
+  font-size: 21px;
+  color: #636366;
+  text-align: center;
+  lines: 1;
+}
+
+.hint {
+  font-size: 24px;
+  color: #636366;
+}
+
+.swipehint {
+  position: absolute;
+  left: 113px;
+  top: 330px;
+  width: 240px;
+  font-size: 17px;
+  color: #636366;
+  text-align: center;
+  lines: 1;
+}
+
+/* 开场 / 完成这两屏没有弧钮，能用到 y=390，居中流式排。
+   264 宽 × 314 高，角点离圆心 204.8，环内缘留 15px */
+.stack {
+  position: absolute;
+  left: 101px;
+  top: 76px;
+  width: 264px;
+  height: 314px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.done-title {
+  font-size: 30px;
+  font-weight: bold;
+  color: #ffffff;
+  lines: 1;
+}
+
+.done-big {
+  font-size: 84px;
+  font-weight: bold;
+  color: #ffffff;
+  lines: 1;
+}
+
+.gate-big {
+  font-size: 84px;
+  font-weight: bold;
+  color: #ff9f0a;
+  lines: 1;
+}
+
+.done-lab {
+  font-size: 22px;
+  color: #8e8e93;
+  margin-top: -4px;
+  lines: 1;
+}
+
+.gate-note {
+  font-size: 19px;
+  color: #636366;
+  margin-top: 2px;
+  lines: 1;
+}
+
+.done-stat {
+  font-size: 21px;
+  color: #ffffff;
+  margin-top: 4px;
+  lines: 1;
+}
+
+.btn-main {
+  width: 252px;
+  height: 58px;
+  border-radius: 29px;
+  background-color: #0a84ff;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.btn-main-t {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.btn-ghost {
+  width: 252px;
+  height: 46px;
+  border-radius: 23px;
+  background-color: #1c1c1e;
+  border-width: 2px;
+  border-color: #3a3a3c;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.btn-ghost-t {
+  font-size: 22px;
+  color: #8e8e93;
+}
+</style>
+
+<script>
+import router from '@system.router'
+import vibrator from '@system.vibrator'
+import * as store from '../../common/store.js'
+import * as queue from '../../common/queue.js'
+import { F, WORDS, wordByNo } from '../../common/words.js'
+import { nextStage, sinceLabel } from '../../common/srs.js'
+import { wordPx, recPx } from '../../common/layout.js'
+
+const ACCENT = '#0a84ff'
+const OK = '#34c759'
+const KAO = '#ff9f0a'
+
+export default {
+  private: {
+    ready: false,
+    mode: 'learn',
+    card: false,
+    percent: 0,
+    kicker: '',
+    sub: '',
+    word: '',
+    pos: '',
+    rec: '',
+    flash: '',
+    gateCount: 0,
+    todayNew: 0,
+    todayReview: 0,
+    streak: 0,
+    learned: 0,
+    totalWords: WORDS,
+    doneTitle: '今天背完了',
+    doneBig: '0',
+    doneLab: '',
+    doneStat: '',
+    sWord: '',
+    sRec: '',
+    sRing: '',
+    sRingDone: '',
+    sStart: '',
+    sStartT: '',
+    sView: ''
+  },
+
+  onInit() {
+    this.sRing = 'color:' + ACCENT + ';radius:226px;stroke-width:12px'
+    this.sRingDone = 'color:' + OK + ';radius:226px;stroke-width:12px'
+    this.sStart = 'background-color:' + KAO
+    this.sStartT = 'color:#3a2200'
+    this.sView = 'background-color:' + ACCENT
+    this.refresh()
+  },
+
+  onShow() { if (this.ready) this.refresh() },
+  onHide() { store.flush() },
+  onDestroy() { store.flush() },
+
+  refresh() {
+    store.load((st) => {
+      const td = store.today()
+      const q = queue.build(st, td, st.td)
+      this.ready = true
+      this.st = st
+      this.td = td
+      this.items = q.review.concat(q.learn)
+      this.reviewDay = q.reviewDay
+      this.pd = q.pd
+      this.pos0 = 0
+      this.learnAll = q.learn.length
+      this.learned = queue.learnedCount(st)
+      if (st.dd === td) {
+        this.todayNew = st.dn
+        this.todayReview = st.dr
+      } else {
+        this.todayNew = 0
+        this.todayReview = 0
+      }
+      this.streak = queue.streakNow(st, td)
+      this.kicker = '第 ' + Math.ceil(this.pd / 7) + ' 周期 · 第 ' + ((this.pd - 1) % 7 + 1) + ' 天'
+      if (this.items.length === 0) { this.finish(); return }
+      // 复习日先给一屏开场：这天没有新词，只有前 6 天欠下的账
+      if (q.reviewDay) {
+        this.mode = 'gate'
+        this.card = false
+        this.gateCount = this.items.length
+        this.percent = 0
+        this.sRing = 'color:' + KAO + ';radius:226px;stroke-width:12px'
+        return
+      }
+      this.sRing = 'color:' + ACCENT + ';radius:226px;stroke-width:12px'
+      this.show()
+    })
+  },
+
+  show() {
+    const no = this.items[this.pos0]
+    const item = wordByNo(no)
+    if (!item) { this.step(1); return }
+    const r = item.r
+    const stage = this.st.stages[no - 1]
+    this.word = r[F.W]
+    this.pos = r[F.POS]
+    this.rec = r[F.REC]
+    // 字号只按长度分档。同一档内换任何词都不会顶破 288 的槽宽，
+    // 所以槽位和行高都不用动 —— 这就是「字不跳」
+    this.sWord = 'font-size:' + wordPx(this.word.length) + 'px'
+    this.sRec = 'font-size:' + recPx(this.rec.length) + 'px'
+    const left = this.items.length - this.pos0
+    this.mode = stage === 0 ? 'learn' : (this.mode === 'answer' ? 'answer' : 'ask')
+    this.card = true
+    if (stage === 0) {
+      let done = 0
+      for (let i = 0; i < this.items.length; i += 1) {
+        if (this.st.stages[this.items[i] - 1] !== 0) done += 1
+      }
+      // 第一个词那一下顺带教长按收词，之后只报数。整行最长约 220，槽宽 240
+      this.sub = this.pos0 === 0
+        ? '新词 ' + done + '/' + this.learnAll + ' · 长按屏幕收词'
+        : '新词 ' + done + '/' + this.learnAll + ' · 还剩 ' + left
+    } else if (this.mode === 'answer') {
+      this.sub = '记住 → ' + queue.nextGap(this.st, no) + ' 天后再来 · 还剩 ' + left
+    } else {
+      this.sub = '复习 · ' + sinceLabel(this.st.lasts[no - 1], this.td) + ' · 还剩 ' + left
+    }
+    this.percent = Math.round((this.pos0 / this.items.length) * 100)
+  },
+
+  tap() {
+    try { vibrator.vibrate({ mode: 'short' }) } catch (e) { /* 没震动不影响 */ }
+  },
+
+  // 首学：下一个 = 认了，记 stage 1（明天再来）。上一个 = 纯回看，不改状态
+  onNextWord() {
+    const no = this.items[this.pos0]
+    this.tap()
+    if (this.st.stages[no - 1] === 0) {
+      store.commitWord(no, 1, this.td)
+      this.st.stages[no - 1] = 1
+      this.st.lasts[no - 1] = this.td
+      this.todayNew += 1
+    }
+    this.step(1)
+  },
+
+  onPrev() {
+    this.tap()
+    if (this.pos0 > 0) { this.pos0 -= 1; this.show() }
+  },
+
+  onPeek() {
+    this.tap()
+    this.mode = 'answer'
+    this.show()
+  },
+
+  onGot() {
+    const no = this.items[this.pos0]
+    const up = nextStage(this.st.stages[no - 1], queue.isStar(no))
+    this.tap()
+    store.commitWord(no, up, this.td)
+    this.todayReview += 1
+    this.step(1)
+  },
+
+  onForgot() {
+    const no = this.items[this.pos0]
+    this.tap()
+    store.commitWord(no, 1, this.td)
+    this.todayReview += 1
+    this.step(1)
+  },
+
+  // 左右滑动翻页。左 = 前进 / 肯定，右 = 后退 / 否定。开场 / 完成屏不响应
+  onSwipe(ev) {
+    const d = ev && ev.direction
+    if (this.mode === 'learn') {
+      if (d === 'left') this.onNextWord()
+      else if (d === 'right') this.onPrev()
+    } else if (this.mode === 'ask') {
+      if (d === 'left') this.onPeek()
+      else if (d === 'right') this.onPrev()
+    } else if (this.mode === 'answer') {
+      if (d === 'left') this.onGot()
+      else if (d === 'right') this.onForgot()
+    }
+  },
+
+  step(dir) {
+    const st = this.st
+    st.st = queue.afterAction(st, this.td)
+    st.la = this.td
+    store.saveSoon({ st: st.st, la: this.td, dd: this.td, dn: this.todayNew, dr: this.todayReview })
+    this.pos0 += dir
+    this.mode = 'ask'
+    if (this.pos0 >= this.items.length) { store.flush(); this.finish(); return }
+    this.show()
+  },
+
+  finish() {
+    this.learned = queue.learnedCount(this.st)
+    this.streak = this.st.st
+    this.card = false
+    this.doneTitle = this.reviewDay ? '复习完了' : '今天背完了'
+    if (this.reviewDay) {
+      this.doneBig = String(this.todayReview)
+      this.doneLab = '个复习'
+    } else {
+      this.doneBig = String(this.todayNew)
+      this.doneLab = '个新词 · 复习 ' + this.todayReview + ' 个'
+    }
+    this.doneStat = '已背 ' + this.learned + ' · 连续 ' + this.streak + ' 天'
+    this.mode = 'done'
+    this.percent = 100
+  },
+
+  onStart() {
+    this.tap()
+    this.sRing = 'color:' + ACCENT + ';radius:226px;stroke-width:12px'
+    this.show()
+  },
+
+  // 生词本入口。翻阅键去掉以后，收词就靠这一下长按
+  onMark() {
+    if (this.mode === 'done' || this.mode === 'gate' || !this.items || !this.items.length) return
+    const no = this.items[this.pos0]
+    const on = this.st.marks[no - 1] !== 1
+    this.tap()
+    store.commitMark(no, on)
+    this.st.marks[no - 1] = on ? 1 : 0
+    this.flash = on ? '已收进生词本 · 共 ' + queue.markedCount(this.st) + ' 词' : '已移出生词本'
+    const self = this
+    if (this.ft) clearTimeout(this.ft)
+    this.ft = setTimeout(() => { self.flash = '' }, 1200)
+  },
+
+  // 背完以后从头看今天这批。书签落在队列第一个词，范围切「今天」
+  onBrowse() {
+    this.tap()
+    this.goBrowse(this.items && this.items.length ? this.items[0] : 1, 1)
+  },
+
+  onBrowseAll() {
+    this.tap()
+    this.goBrowse(1, 2)
+  },
+
+  goBrowse(no, scope) {
+    store.flush()
+    const self = this
+    store.saveMeta({ bk: no, br: scope }, () => { self.go('/pages/browse') })
+  },
+
+  go(uri) {
+    try {
+      router.push({ uri })
+    } catch (e) {
+      console.error('[words] router.push failed ' + uri)
+    }
+  },
+
+  onBack() {
+    this.tap()
+    try {
+      router.back()
+    } catch (e) {
+      console.error('[words] router.back failed')
+    }
+  }
+}
+</script>

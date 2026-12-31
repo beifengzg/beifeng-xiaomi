@@ -1,0 +1,57 @@
+{
+  "package": "com.beifengzg.danci",
+  "name": "背单词",
+  "versionName": "0.3.0",
+  "versionCode": 3,
+  "minPlatformVersion": 1200,
+  "icon": "/common/icon.png",
+  "deviceTypeList": [
+    "watch"
+  ],
+  "features": [
+    {
+      "name": "system.router"
+    },
+    {
+      "name": "system.storage"
+    },
+    {
+      "name": "system.device"
+    },
+    {
+      "name": "system.prompt"
+    },
+    {
+      "name": "system.vibrator"
+    }
+  ],
+  "config": {
+    "logLevel": "log",
+    "designWidth": 466
+  },
+  "router": {
+    "entry": "pages/home",
+    "pages": {
+      "pages/home": {
+        "component": "home",
+        "launchMode": "singleTask"
+      },
+      "pages/study": {
+        "component": "study",
+        "launchMode": "singleTop"
+      },
+      "pages/test": {
+        "component": "test",
+        "launchMode": "singleTop"
+      },
+      "pages/setting": {
+        "component": "setting",
+        "launchMode": "singleTop"
+      },
+      "pages/browse": {
+        "component": "browse",
+        "launchMode": "singleTop"
+      }
+    }
+  }
+}
